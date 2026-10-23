@@ -101,8 +101,11 @@ la demo: `llama3.1:8b`.
   unidad y moneda) idéntica; la clave incluye color y versión del modelo. Solo respuestas
   informativas; se consulta antes de clasificar con el LLM. Ollama con `OLLAMA_NUM_PARALLEL=4`.
   Capacidad medida con la mezcla de la sección 5: p95 de ttft ≤ 1,5 s hasta 5 usuarios a la vez.
-- **TLS 1.3 en la demo:** Cloudflare Tunnel termina el TLS en Cloudflare. Evaluar `adb reverse` con un
-  certificado local para que la prueba de TLS 1.3 sea verificable de punta a punta.
+- ~~TLS 1.3 en la demo~~ **Decidido (23/10/2026):** `adb reverse tcp:8443 tcp:8443` por el mismo
+  cable USB de scrcpy; la app usa `https://localhost:8443` contra Caddy (solo TLS 1.3) de punta a
+  punta. El APK debe confiar en el certificado de Caddy (frontend). Cloudflare Tunnel = plan B.
+- **Asesor (23/10/2026):** bandeja con sesión + header `X-Asesor-Key` (`ASESOR_CLAVE_B64`), igual
+  que el admin. Limitación documentada: clave compartida, no un usuario por asesor.
 - **RNF-05:** el ejemplo del documento usa 700 consultas, pero las críticas del set de prueba serían unas
   560 (800 críticas de 1 000, con 70 % en prueba). Calcular el acierto sobre las críticas reales.
 - Nombre definitivo del banco, nombre del repositorio y quién es Backend 1 y Backend 2.

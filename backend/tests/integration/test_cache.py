@@ -1,5 +1,7 @@
 """Caché semántica (RNF-01): acierta lo repetido y NUNCA mezcla preguntas distintas."""
 
+import json
+
 import httpx
 import pytest
 
@@ -28,7 +30,9 @@ async def test_misma_pregunta_y_otra_muy_parecida_aciertan(redis_pruebas):
         "¿Qué tasa paga el plazo fijo a 360 días?",
         "que tasa paga el plazo fijo a 360 dias",
     ):
-        assert await cache.buscar(redis_pruebas, await consulta(parecida)) == "La TEA es 4,5 %."
+        assert (await cache.buscar(redis_pruebas, await consulta(parecida))).respuesta == (
+            "La TEA es 4,5 %."
+        )
 
 
 @pytest.mark.parametrize(
@@ -68,7 +72,7 @@ async def test_maximo_de_entradas(redis_pruebas, monkeypatch):
         await guardada(redis_pruebas, f"pregunta numero {i} sobre tasas", f"respuesta {i}")
     assert await redis_pruebas.zcard("cache:informativa:azul:1.0:indice") == 3
     entradas = [await redis_pruebas.get(k) for k in await redis_pruebas.keys("cache:*:e:*")]
-    respuestas = sorted(e.split('"respuesta": "')[1].rstrip('"}') for e in entradas)
+    respuestas = sorted(json.loads(e)["respuesta"] for e in entradas)
     assert respuestas == ["respuesta 2", "respuesta 3", "respuesta 4"]  # salen las más antiguas
 
 

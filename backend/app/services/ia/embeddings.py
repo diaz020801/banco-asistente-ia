@@ -23,6 +23,8 @@ class EmbeddingsNoDisponiblesError(Exception):
 
 
 class ModeloEmbeddings(Protocol):
+    nombre: str  # entra en la versión del RAG: vectores de modelos distintos no se comparan
+
     async def embeber(self, texto: str) -> list[float]: ...
 
 
@@ -32,7 +34,8 @@ def _normalizar_vector(vector: list[float]) -> list[float]:
 
 
 class EmbeddingsFalso:
-    DIMENSION = 256
+    DIMENSION = 1024  # la misma columna vector(1024) del RAG que bge-m3
+    nombre = "falso-bolsa-de-palabras"
 
     def __init__(self) -> None:
         self.textos: list[str] = []
@@ -55,6 +58,7 @@ class EmbeddingsOllama:
         transporte: httpx.AsyncBaseTransport | None = None,
     ) -> None:
         self.modelo = modelo
+        self.nombre = modelo
         self.opciones = {"num_gpu": 0} if en_cpu else {}
         self._http = httpx.AsyncClient(
             base_url=url, timeout=httpx.Timeout(10, connect=3), transport=transporte

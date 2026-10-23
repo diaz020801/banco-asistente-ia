@@ -37,6 +37,10 @@ class Settings(BaseSettings):
     cache_ttl_s: int = 24 * 3600
     cache_max_entradas: int = 500
     precalentar: bool = True  # al iniciar: carga el modelo y cachea las preguntas frecuentes
+    # RAG (pgvector): fragmentos por pregunta y distancia coseno máxima para considerarlo relevante
+    rag_k: int = 3
+    # Calibrado con bge-m3 el 23/10/2026: con respuesta ≤ 0,400; sin respuesta ≥ 0,425.
+    rag_distancia_maxima: float = 0.41
     # El modelo de cada conversación sale de la tabla modelo_ia (Blue-Green), no de aquí.
     ollama_keep_alive: str = "30m"  # modelo residente en la GPU: sin arranque en frío (RNF-01)
     ollama_max_tokens: int = 150  # respuestas informativas cortas (RNF-01)

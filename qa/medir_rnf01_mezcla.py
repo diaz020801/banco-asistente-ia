@@ -67,11 +67,15 @@ async def esperar_precalentamiento(minimo: int, segundos: int = 300) -> int:
     from app.config import get_settings
 
     redis = Redis.from_url(get_settings().redis_url, decode_responses=True)
-    claves = [k async for k in redis.scan_iter("cache:informativa:*:indice")]
+    total, quieto = 0, 0
     for _ in range(segundos):
         claves = [k async for k in redis.scan_iter("cache:informativa:*:indice")]
-        total = sum([await redis.zcard(k) for k in claves])
-        if total >= minimo:
+        nuevo = sum([await redis.zcard(k) for k in claves])
+        # Con RAG no todas se cachean (las que los documentos no cubren): basta con que deje de
+        # crecer durante 20 s.
+        quieto = quieto + 1 if nuevo == total and nuevo > 0 else 0
+        total = nuevo
+        if total >= minimo or quieto >= 20:
             break
         await asyncio.sleep(1)
     await redis.aclose()
@@ -145,7 +149,6 @@ def filas(usuarios: int, resultados: list[dict]) -> list[str]:
 
 async def principal() -> str:
     await limpiar_cache()
-    cabeceras = {"Authorization": f"Bearer {await token_de_carlos()}"}
     proceso = await levantar_backend(PRECALENTAR="true")
     lineas = [
         "# RNF-01: mezcla de la sección 5 con usuarios simultáneos",
@@ -157,6 +160,8 @@ async def principal() -> str:
     ]
     try:
         cacheadas = await esperar_precalentamiento(len(frecuentes()))
+        # El token se pide DESPUÉS: la sesión vence a los 5 min sin actividad (RNF-03).
+        cabeceras = {"Authorization": f"Bearer {await token_de_carlos()}"}
         lineas += [
             f"Caché precalentada al iniciar: {cacheadas} respuestas.",
             "",

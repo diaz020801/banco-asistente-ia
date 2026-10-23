@@ -83,10 +83,14 @@ async def test_lo_critico_y_lo_personal_nunca_se_cachea(cliente_con_sesion, llm,
     assert await redis_pruebas.keys("cache:*") == []
 
 
-async def test_sin_embeddings_el_chat_sigue_sin_cache(cliente_con_sesion, llm):
+async def test_sin_embeddings_no_inventa_responde_con_plantilla(cliente_con_sesion, llm):
+    """Sin embeddings no hay caché ni RAG: el modelo NO responde sin documentos oficiales."""
     app.dependency_overrides[obtener_embeddings] = EmbeddingsCaidos
     for _ in range(2):
-        assert (await preguntar(cliente_con_sesion, PREGUNTA))["done"]["origen"] == "llm"
+        respuesta = await preguntar(cliente_con_sesion, PREGUNTA)
+        assert respuesta["done"]["origen"] == "plantilla"
+        assert "No tengo información oficial" in respuesta["texto"]
+    assert [ll for ll in llm.llamadas if ll.operacion == "generar"] == []
 
 
 async def test_si_el_modelo_falla_no_se_cachea_el_aviso(cliente_con_sesion, llm, redis_pruebas):

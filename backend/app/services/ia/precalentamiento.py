@@ -2,8 +2,9 @@
 
 1. Carga el modelo activo en la GPU: evita el arranque en frío (5-7 s medidos) en la primera
    pregunta real.
-2. Genera y guarda en la caché las preguntas informativas más frecuentes: en la demo, una
-   pregunta larga frecuente responde completa al instante.
+2. Genera (con RAG) y guarda en la caché las preguntas informativas más frecuentes: en la demo,
+   una pregunta larga frecuente responde completa al instante. Las que los documentos no cubren
+   no se cachean.
 
 Corre en segundo plano: no retrasa el arranque. Si Ollama no está, no pasa nada (se reintenta
 en el próximo arranque).
@@ -18,7 +19,11 @@ from app.services.ia import cache
 from app.services.ia.embeddings import ModeloEmbeddings
 from app.services.ia.llm import RESPUESTA_SIN_MODELO, FabricaLLM
 from app.services.ia.modelos import modelo_activo
-from app.services.ia.orquestador import SISTEMA_PRODUCTOS, clave_de_modelo, consulta_de_cache
+from app.services.ia.orquestador import (
+    clave_de_cache,
+    consulta_de_cache,
+    preparar_informativa,
+)
 
 PREGUNTAS_FRECUENTES = [
     "¿Qué tasa paga el plazo fijo a 180 días?",
@@ -44,22 +49,29 @@ PREGUNTAS_FRECUENTES = [
 ]
 
 
+async def _responder(db, llm, consulta: cache.Consulta) -> tuple[str, list[str]]:
+    stream, fuentes = await preparar_informativa(db, llm, consulta.texto, consulta.vector)
+    if stream is None:  # los documentos no cubren la pregunta: no se cachea nada
+        return "", []
+    return "".join([f async for f in stream]), fuentes
+
+
 async def precalentar(fabrica: FabricaLLM, embeddings: ModeloEmbeddings, redis: Redis) -> int:
-    """Devuelve cuántas respuestas nuevas guardó en la caché."""
+    """Devuelve cuántas respuestas nuevas (con RAG) guardó en la caché."""
     async with SesionLocal() as db:
         modelo = await modelo_activo(db)
-    if modelo is None:
-        return 0
-    llm, clave = fabrica(modelo.nombre), clave_de_modelo(modelo)
-    guardadas = 0
-    for pregunta in PREGUNTAS_FRECUENTES:
-        consulta = await consulta_de_cache(embeddings, clave, pregunta)
-        if consulta is None or await cache.buscar(redis, consulta) is not None:
-            continue
-        respuesta = "".join([f async for f in llm.generar(SISTEMA_PRODUCTOS, pregunta)])
-        if respuesta.strip() and respuesta != RESPUESTA_SIN_MODELO:
-            await cache.guardar(redis, consulta, respuesta)
-            guardadas += 1
+        if modelo is None:
+            return 0
+        llm, clave = fabrica(modelo.nombre), await clave_de_cache(db, modelo)
+        guardadas = 0
+        for pregunta in PREGUNTAS_FRECUENTES:
+            consulta = await consulta_de_cache(embeddings, clave, pregunta)
+            if consulta is None or await cache.buscar(redis, consulta) is not None:
+                continue
+            respuesta, fuentes = await _responder(db, llm, consulta)
+            if respuesta.strip() and respuesta != RESPUESTA_SIN_MODELO:
+                await cache.guardar(redis, consulta, respuesta, fuentes)
+                guardadas += 1
     return guardadas
 
 

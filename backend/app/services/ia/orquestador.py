@@ -32,7 +32,7 @@ from app.models import Asesor, Conversacion, Derivacion, Mensaje, ModeloIA
 from app.schemas.cuentas import CuentaSalida
 from app.services import acciones, cuentas, tarjetas, transferencias
 from app.services.errores import NoEncontradoError
-from app.services.ia import cache, plantillas
+from app.services.ia import cache, plantillas, rag
 from app.services.ia.clasificador import (
     CONFIANZA_REGLA,
     Clasificacion,
@@ -86,6 +86,7 @@ class Plan:
     stream: AsyncIterator[str] | None = None
     extras: list[Evento] = field(default_factory=list)
     cachear: cache.Consulta | None = None  # si viene del modelo y se puede cachear
+    fuentes: list[str] = field(default_factory=list)  # documentos del RAG usados
 
 
 @dataclass(frozen=True)
@@ -269,11 +270,38 @@ async def consulta_de_cache(
     return cache.Consulta(modelo, texto, cache.firma_entidades(texto), vector)
 
 
+async def _vector(embeddings: ModeloEmbeddings, texto: str) -> list[float] | None:
+    try:
+        return await embeddings.embeber(texto)
+    except EmbeddingsNoDisponiblesError:
+        return None
+
+
+async def preparar_informativa(
+    db: AsyncSession, llm: ModeloLenguaje, texto: str, vector: list[float] | None
+) -> tuple[AsyncIterator[str] | None, list[str]]:
+    """RAG: busca los fragmentos oficiales y arma la respuesta del modelo con ellos.
+
+    Devuelve (None, []) si no hay ningún fragmento relevante: el asistente no inventa."""
+    fragmentos = await rag.buscar(db, vector) if vector is not None else []
+    if not fragmentos:
+        return None, []
+    mensaje = rag.mensaje_con_contexto(texto, fragmentos)
+    return llm.generar(rag.SISTEMA_RAG, mensaje), rag.fuentes(fragmentos)
+
+
 async def _producto(ctx: Contexto) -> Plan:
-    """La caché ya se consultó en `_planificar`: aquí siempre responde el modelo."""
+    """La caché ya se consultó en `_planificar`: aquí responde el modelo con RAG."""
     c = ctx.clasificacion
-    stream = ctx.llm.generar(SISTEMA_PRODUCTOS, ctx.texto)
-    return Plan(c.intencion, c.confianza, "llm", stream=stream, cachear=ctx.consulta)
+    vector = (
+        ctx.consulta.vector if ctx.consulta else await _vector(ctx.servicios.embeddings, ctx.texto)
+    )
+    stream, fuentes = await preparar_informativa(ctx.db, ctx.llm, ctx.texto, vector)
+    if stream is None:
+        return ctx.plan(plantillas.sin_informacion())
+    return Plan(
+        c.intencion, c.confianza, "llm", stream=stream, cachear=ctx.consulta, fuentes=fuentes
+    )
 
 
 async def _saludo(ctx: Contexto) -> Plan:
@@ -321,8 +349,10 @@ async def decidir(ctx: Contexto) -> Plan:
 # ---------------------------------------------------------------- flujo y SSE
 
 
-def clave_de_modelo(modelo: ModeloIA) -> str:
-    return f"{modelo.color}:{modelo.version}"
+async def clave_de_cache(db: AsyncSession, modelo: ModeloIA) -> str:
+    """Modelo + versión de los documentos: un cambio Blue-Green o una recarga del RAG invalida
+    la caché."""
+    return f"{modelo.color}:{modelo.version}:{await rag.version_documentos(db)}"
 
 
 async def _planificar(
@@ -335,17 +365,18 @@ async def _planificar(
     if conversacion.estado == "derivada":
         return Plan(None, None, "asesor", plantillas.conversacion_derivada())
     reglas = por_reglas(texto)
+    clave = await clave_de_cache(db, modelo)
     consulta = None
     if reglas is None or reglas.intencion == "consulta_producto":
-        consulta = await consulta_de_cache(servicios.embeddings, clave_de_modelo(modelo), texto)
-        if consulta and (guardada := await cache.buscar(servicios.redis, consulta)):
-            return Plan("consulta_producto", CONFIANZA_REGLA, "cache", guardada)
+        consulta = await consulta_de_cache(servicios.embeddings, clave, texto)
+        if consulta and (acierto := await cache.buscar(servicios.redis, consulta)):
+            return Plan(
+                "consulta_producto", CONFIANZA_REGLA, "cache", acierto.respuesta,
+                fuentes=acierto.fuentes,
+            )  # fmt: skip
     llm = servicios.fabrica(modelo.nombre)
     clasificacion = reglas or await clasificar(texto, llm)
-    contexto = Contexto(
-        db, entrada, clasificacion, texto, valores, llm, servicios, clave_de_modelo(modelo),
-        consulta,
-    )  # fmt: skip
+    contexto = Contexto(db, entrada, clasificacion, texto, valores, llm, servicios, clave, consulta)
     return await decidir(contexto)
 
 
@@ -393,7 +424,7 @@ async def _guardar(
 
 async def _guardar_en_cache(servicios: Servicios, plan: Plan, respuesta: str) -> None:
     if plan.cachear and respuesta.strip() and respuesta != RESPUESTA_SIN_MODELO:
-        await cache.guardar(servicios.redis, plan.cachear, respuesta)
+        await cache.guardar(servicios.redis, plan.cachear, respuesta, plan.fuentes)
 
 
 async def _atender(
@@ -429,7 +460,15 @@ async def _atender(
     respuesta = "".join(partes)
     await _guardar(db, entrada, enmascarado.texto, plan, respuesta, ttft_ms, total_ms)
     await _guardar_en_cache(servicios, plan, respuesta)
-    yield evento("done", {"latencia_ms": total_ms, "ttft_ms": ttft_ms, "origen": plan.origen})
+    yield evento(
+        "done",
+        {
+            "latencia_ms": total_ms,
+            "ttft_ms": ttft_ms,
+            "origen": plan.origen,
+            "fuentes": plan.fuentes,
+        },
+    )
 
 
 async def atender(entrada: EntradaChat, servicios: Servicios) -> AsyncIterator[Evento]:

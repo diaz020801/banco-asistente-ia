@@ -17,9 +17,10 @@ pip install -r requirements-dev.txt
 # 3. Variables de entorno: copiar y poner claves reales (ver comentarios del archivo)
 Copy-Item .env.example .env
 
-# 4. Crear las tablas y cargar los datos de prueba
+# 4. Crear las tablas, cargar los datos de prueba y los documentos del RAG
 alembic upgrade head
 python -m scripts.semilla
+python -m scripts.cargar_rag
 
 # 5. Levantar la API → http://127.0.0.1:8000/docs
 uvicorn app.main:app --reload
@@ -111,6 +112,17 @@ python ..\qa\medir_latencia_llm.py --modelos llama3.1:8b llama3.2:3b --n 50 --gu
 python ..\qa\evaluar_intenciones.py ..\qa\dataset\consultas_desarrollo.jsonl --llm ollama
 ```
 
+## RAG: documentos oficiales del banco (RNF-05)
+
+- Documentos ficticios en `backend/docs_rag/` (tarifario, preguntas frecuentes, condiciones).
+  Cargarlos (idempotente; se recarga solo si cambian o si cambia el modelo de embeddings):
+  `python -m scripts.cargar_rag` (con `LLM_PROVEEDOR=ollama` usa bge-m3).
+- Las preguntas informativas se responden **solo** con los 3 fragmentos más cercanos (pgvector)
+  y citan la fuente; el evento `done` trae `fuentes`. Si ningún fragmento está a menos de 0,41
+  de distancia (calibrado: `python ..\qa\calibrar_rag.py --guardar`), el asistente responde que no
+  tiene esa información en vez de inventar. Sin embeddings, tampoco responde el modelo.
+- La versión de los documentos entra en la clave de la caché: recargarlos la invalida.
+
 ## Latencia con carga: caché semántica (RNF-01)
 
 - **Caché semántica** (`services/ia/cache.py`): respuestas informativas en Redis, similitud
@@ -123,7 +135,7 @@ python ..\qa\evaluar_intenciones.py ..\qa\dataset\consultas_desarrollo.jsonl --l
   cachea 20 preguntas frecuentes, en segundo plano.
 - **Ollama:** `setx OLLAMA_NUM_PARALLEL 4` y reiniciar Ollama; `ollama pull bge-m3`.
 - **Capacidad medida** (laptop RTX 5060, mezcla de la sección 5: 50 % críticas, 25 % repetidas,
-  25 % nuevas): p95 de ttft 315 ms con 1 usuario, 1 099 ms con 5 ✅, 4 763 ms con 10 ❌.
+  25 % nuevas, con RAG): p95 de ttft 293 ms con 1 usuario, 657 ms con 5 ✅, 1 750 ms con 10 ❌.
   Evidencia: `python ..\qa\medir_rnf01_mezcla.py --guardar`.
 
 ## Enmascarado de datos personales (RNF-02, capa 5)

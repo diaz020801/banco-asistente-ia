@@ -91,6 +91,13 @@ def conversacion_derivada() -> str:
     return "Un asesor está atendiendo esta conversación. En breve te responde."
 
 
+def sin_informacion() -> str:
+    return (
+        'No tengo información oficial del banco sobre eso. Si quieres, escribe "asesor" y te '
+        "comunico con una persona."
+    )
+
+
 def saludo() -> str:
     return (
         "¡Hola! Soy el asistente del Banco Amazónico. Puedo consultar tu saldo y movimientos, "

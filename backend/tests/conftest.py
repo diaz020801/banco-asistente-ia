@@ -24,6 +24,9 @@ os.environ["REDIS_URL"] = os.environ.get("REDIS_URL_PRUEBAS", "redis://localhost
 os.environ["CORS_ORIGENES"] = "http://localhost:5173,https://localhost"
 os.environ["LLM_PROVEEDOR"] = "falso"  # las pruebas NUNCA llaman al LLM real (CLAUDE.md)
 os.environ["PRECALENTAR"] = "false"  # sin tareas en segundo plano; se prueba de forma explícita
+# EmbeddingsFalso (bolsa de palabras) tiene otra escala de distancias que bge-m3 (calibrado en
+# 0,41): en pruebas se acepta casi cualquier fragmento; las pruebas de "sin información" lo bajan.
+os.environ["RAG_DISTANCIA_MAXIMA"] = "0.95"
 
 import asyncpg  # noqa: E402
 import pytest  # noqa: E402
@@ -122,10 +125,13 @@ async def cliente_http(redis_pruebas) -> AsyncIterator[AsyncClient]:
 async def token_sesion(sesion, redis_pruebas) -> str:
     """Banco sembrado + sesión válida de Carlos creada directamente (sin pasar por el TOTP)."""
     from app.models import Cliente
+    from app.services.ia.embeddings import EmbeddingsFalso
+    from app.services.ia.rag import cargar_documentos
     from app.services.sesiones import crear_sesion
     from scripts.semilla import sembrar
 
     await sembrar(sesion)
+    await cargar_documentos(sesion, EmbeddingsFalso())  # RAG con los documentos reales del banco
     id_carlos = await sesion.scalar(select(Cliente.id_cliente).where(Cliente.nombres == "Carlos"))
     return (await crear_sesion(sesion, redis_pruebas, id_carlos, "totp")).token
 

@@ -8,7 +8,8 @@ Reglas:
 - No se cachea una pregunta con marcadores de datos personales ([DNI_1]…).
 - Hay acierto solo si la similitud ≥ umbral (0.92) Y la FIRMA de entidades es idéntica: los
   números con su unidad y la moneda deben coincidir ("plazo fijo a 180 días" ≠ "a 360 días").
-- La clave incluye color y versión del modelo: el cambio Blue-Green invalida la caché solo.
+- La clave incluye color y versión del modelo y la versión de los documentos del RAG: el cambio
+  Blue-Green o una recarga de documentos invalida la caché sola.
 - Cada entrada vence a las 24 h; si hay más de 500, se descartan las más antiguas.
 """
 
@@ -82,19 +83,29 @@ async def _entradas(redis: Redis, modelo: str) -> list[dict]:
     return [json.loads(v) for v in valores if v is not None]
 
 
-async def buscar(redis: Redis, consulta: Consulta) -> str | None:
+@dataclass(frozen=True)
+class Acierto:
+    respuesta: str
+    fuentes: list[str]
+
+
+async def buscar(redis: Redis, consulta: Consulta) -> Acierto | None:
     umbral = get_settings().cache_umbral
-    mejor, respuesta = umbral, None
+    mejor, encontrada = umbral, None
     for entrada in await _entradas(redis, consulta.modelo):
         if entrada["firma"] != consulta.firma:
             continue
         similitud = _similitud(consulta.vector, entrada["vector"])
         if similitud >= mejor:
-            mejor, respuesta = similitud, entrada["respuesta"]
-    return respuesta
+            mejor, encontrada = similitud, entrada
+    if encontrada is None:
+        return None
+    return Acierto(encontrada["respuesta"], encontrada.get("fuentes", []))
 
 
-async def guardar(redis: Redis, consulta: Consulta, respuesta: str) -> None:
+async def guardar(
+    redis: Redis, consulta: Consulta, respuesta: str, fuentes: list[str] | None = None
+) -> None:
     ajustes = get_settings()
     indice, prefijo = _claves(consulta.modelo)
     id_entrada = uuid.uuid4().hex
@@ -103,6 +114,7 @@ async def guardar(redis: Redis, consulta: Consulta, respuesta: str) -> None:
         "firma": consulta.firma,
         "vector": consulta.vector,
         "respuesta": respuesta,
+        "fuentes": fuentes or [],
     }
     await redis.set(f"{prefijo}{id_entrada}", json.dumps(entrada), ex=ajustes.cache_ttl_s)
     await redis.zadd(indice, {id_entrada: time.time()})
