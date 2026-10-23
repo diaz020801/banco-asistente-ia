@@ -46,6 +46,9 @@ en la laptop de la demo (NVIDIA RTX 5060 Laptop de 8 GB, Windows 11), con el có
 2. **TLS 1.3:** Caddy solo acepta TLS 1.3 (`TLS_AES_128_GCM_SHA256`); TLS 1.2 se rechaza con la
    alerta *protocol version*, comprobado con Python y con `openssl s_client`. En la demo el celular
    llega por `adb reverse` a `https://localhost:8443`, así el TLS 1.3 es de punta a punta.
+   **Probado en el celular real** (Redmi Note 12S, Android 14, 23/10/2026): sin la CA de Caddy,
+   Chrome rechaza el certificado (`ERR_CERT_AUTHORITY_INVALID`); con la CA instalada responde
+   `{"ok":true}` (`rnf02_tls13_celular_sin_ca_*.png` y `rnf02_tls13_celular_con_ca_*.png`).
 3. **AES-256:** documento, secreto TOTP y clave del dispositivo cifrados con AES-256-GCM; de la
    tarjeta solo se guardan los últimos 4 dígitos y un HMAC. Los logs no contienen datos personales.
 
@@ -100,4 +103,4 @@ sin hallazgos medios ni altos · pip-audit sin vulnerabilidades · **340 pruebas
 | Set de prueba de RNF-05 (700 consultas) y su medición | Integrante que no ajustó el clasificador |
 | ~~k6 (F-11)~~ hecho: `qa/k6/correr_k6.ps1` | - |
 | APK que confíe en la CA de Caddy (`docs/guia_frontend.md`, sección 7) y prueba con `infra\demo.ps1` | Frontend |
-| Primera ejecución del CI en GitHub (requiere subir el repositorio) | Equipo |
+| ~~Primera ejecución del CI en GitHub~~ hecho: verde el 23/10/2026 (repositorio privado `diaz020801/banco-asistente-ia`) | - |
