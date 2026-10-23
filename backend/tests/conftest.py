@@ -23,6 +23,7 @@ os.environ["ADMIN_CLAVE_B64"] = CLAVE_ADMIN_PRUEBAS
 os.environ["REDIS_URL"] = os.environ.get("REDIS_URL_PRUEBAS", "redis://localhost:6379/15")
 os.environ["CORS_ORIGENES"] = "http://localhost:5173,https://localhost"
 os.environ["LLM_PROVEEDOR"] = "falso"  # las pruebas NUNCA llaman al LLM real (CLAUDE.md)
+os.environ["PRECALENTAR"] = "false"  # sin tareas en segundo plano; se prueba de forma explícita
 
 import asyncpg  # noqa: E402
 import pytest  # noqa: E402

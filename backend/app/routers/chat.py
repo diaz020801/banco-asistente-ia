@@ -24,6 +24,7 @@ from app.schemas.comunes import PruebaMFA
 from app.seguridad.dependencias import usuario_actual
 from app.services import acciones, conversaciones
 from app.services.ia import orquestador
+from app.services.ia.embeddings import ModeloEmbeddings, obtener_embeddings
 from app.services.ia.llm import FabricaLLM, obtener_fabrica_llm
 
 router = APIRouter(prefix="/chat", tags=["chat"])
@@ -46,6 +47,8 @@ async def enviar_mensaje(
     cliente: Cliente = Depends(usuario_actual),
     db: AsyncSession = Depends(get_db),
     fabrica: FabricaLLM = Depends(obtener_fabrica_llm),
+    embeddings: ModeloEmbeddings = Depends(obtener_embeddings),
+    redis: Redis = Depends(get_redis),
 ) -> EventSourceResponse:
     """Responde en streaming SSE. `entidades` lleva los valores reales que la app enmascaró."""
     inicio = time.perf_counter()
@@ -61,7 +64,8 @@ async def enviar_mensaje(
         trace_id=request.state.trace_id,
         inicio=inicio,
     )
-    return EventSourceResponse(orquestador.atender(entrada, fabrica))
+    servicios = orquestador.Servicios(fabrica, embeddings, redis)
+    return EventSourceResponse(orquestador.atender(entrada, servicios))
 
 
 @router.post("/acciones/{id_accion}/confirmar", response_model=AccionSalida)

@@ -31,6 +31,12 @@ class Settings(BaseSettings):
     # "falso" (pruebas y desarrollo sin GPU) u "ollama" (capa 6)
     llm_proveedor: Literal["falso", "ollama"] = "falso"
     ollama_url: str = "http://localhost:11434"
+    embeddings_modelo: str = "bge-m3"  # en CPU: ver services/ia/embeddings.py
+    # Caché semántica de respuestas informativas (RNF-01)
+    cache_umbral: float = 0.92
+    cache_ttl_s: int = 24 * 3600
+    cache_max_entradas: int = 500
+    precalentar: bool = True  # al iniciar: carga el modelo y cachea las preguntas frecuentes
     # El modelo de cada conversación sale de la tabla modelo_ia (Blue-Green), no de aquí.
     ollama_keep_alive: str = "30m"  # modelo residente en la GPU: sin arranque en frío (RNF-01)
     ollama_max_tokens: int = 150  # respuestas informativas cortas (RNF-01)

@@ -16,6 +16,7 @@ qrcode[png]==8.2
 slowapi==0.1.10
 redis==8.1.0
 httpx==0.28.1
+numpy==2.4.6
 # Enmascarado de datos personales (RNF-02): Presidio + spaCy en español
 presidio-analyzer==2.2.364
 spacy==3.8.16

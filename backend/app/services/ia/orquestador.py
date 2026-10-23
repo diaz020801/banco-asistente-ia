@@ -4,7 +4,8 @@
       - confianza < 0.80          → derivación a un asesor humano
       - crítica (saldo, movimientos, transferencia, bloqueo)
                                   → plantilla con datos reales; si cambia datos, ACCIÓN PENDIENTE
-      - informativa               → el modelo redacta en streaming (RAG en la capa 6)
+      - informativa               → caché semántica; si no está, el modelo redacta en streaming
+                                    y la respuesta se guarda en la caché (RAG en la capa 6)
     → eventos SSE (meta, token, accion, derivar, done) → se guarda solo texto enmascarado.
 
 La IA nunca ejecuta nada. Los valores reales que la app mandó en `entidades` (y los que el
@@ -22,6 +23,7 @@ from dataclasses import dataclass, field
 from decimal import Decimal
 from typing import Any
 
+from redis.asyncio import Redis
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -30,10 +32,17 @@ from app.models import Asesor, Conversacion, Derivacion, Mensaje, ModeloIA
 from app.schemas.cuentas import CuentaSalida
 from app.services import acciones, cuentas, tarjetas, transferencias
 from app.services.errores import NoEncontradoError
-from app.services.ia import plantillas
-from app.services.ia.clasificador import Clasificacion, clasificar, normalizar
+from app.services.ia import cache, plantillas
+from app.services.ia.clasificador import (
+    CONFIANZA_REGLA,
+    Clasificacion,
+    clasificar,
+    normalizar,
+    por_reglas,
+)
+from app.services.ia.embeddings import EmbeddingsNoDisponiblesError, ModeloEmbeddings
 from app.services.ia.enmascarado import enmascarar
-from app.services.ia.llm import FabricaLLM, ModeloLenguaje
+from app.services.ia.llm import RESPUESTA_SIN_MODELO, FabricaLLM, ModeloLenguaje
 
 Evento = dict[str, str]
 LIMITE_MOVIMIENTOS = 5
@@ -57,16 +66,26 @@ class EntradaChat:
     inicio: float  # time.perf_counter() al recibir la petición
 
 
+@dataclass(frozen=True)
+class Servicios:
+    """Dependencias externas del orquestador (las pruebas las reemplazan)."""
+
+    fabrica: FabricaLLM
+    embeddings: ModeloEmbeddings
+    redis: Redis
+
+
 @dataclass
 class Plan:
     """Qué responder: texto de plantilla o streaming del modelo, más eventos extra."""
 
     intencion: str | None
     confianza: float | None
-    origen: str  # plantilla | llm | asesor
+    origen: str  # plantilla | cache | llm | asesor
     texto: str = ""
     stream: AsyncIterator[str] | None = None
     extras: list[Evento] = field(default_factory=list)
+    cachear: cache.Consulta | None = None  # si viene del modelo y se puede cachear
 
 
 @dataclass(frozen=True)
@@ -77,6 +96,9 @@ class Contexto:
     texto: str  # ya enmascarado
     valores: dict[str, str]  # marcador → valor real (nunca sale de aquí)
     llm: ModeloLenguaje
+    servicios: Servicios
+    modelo: str  # "azul:1.0": clave de la caché
+    consulta: cache.Consulta | None = None  # ya calculada si la pregunta es cacheable
 
     def plan(self, texto: str, extras: list[Evento] | None = None) -> Plan:
         c = self.clasificacion
@@ -233,11 +255,25 @@ async def _preparar_transferencia(ctx, origen, destino, monto, moneda, cci, nume
 # ---------------------------------------------------------------- otras
 
 
+async def consulta_de_cache(
+    embeddings: ModeloEmbeddings, modelo: str, texto: str
+) -> cache.Consulta | None:
+    """None si la pregunta no se puede cachear o si los embeddings no responden (se sigue sin
+    caché: la caché acelera, nunca bloquea)."""
+    if not cache.es_cacheable(texto):
+        return None
+    try:
+        vector = await embeddings.embeber(texto)
+    except EmbeddingsNoDisponiblesError:
+        return None
+    return cache.Consulta(modelo, texto, cache.firma_entidades(texto), vector)
+
+
 async def _producto(ctx: Contexto) -> Plan:
+    """La caché ya se consultó en `_planificar`: aquí siempre responde el modelo."""
     c = ctx.clasificacion
-    return Plan(
-        c.intencion, c.confianza, "llm", stream=ctx.llm.generar(SISTEMA_PRODUCTOS, ctx.texto)
-    )
+    stream = ctx.llm.generar(SISTEMA_PRODUCTOS, ctx.texto)
+    return Plan(c.intencion, c.confianza, "llm", stream=stream, cachear=ctx.consulta)
 
 
 async def _saludo(ctx: Contexto) -> Plan:
@@ -285,14 +321,32 @@ async def decidir(ctx: Contexto) -> Plan:
 # ---------------------------------------------------------------- flujo y SSE
 
 
+def clave_de_modelo(modelo: ModeloIA) -> str:
+    return f"{modelo.color}:{modelo.version}"
+
+
 async def _planificar(
-    db: AsyncSession, entrada: EntradaChat, llm: ModeloLenguaje, texto: str, valores: dict
-) -> Plan:
+    db: AsyncSession, entrada: EntradaChat, servicios: Servicios, modelo: ModeloIA,
+    texto: str, valores: dict,
+) -> Plan:  # fmt: skip
+    """Orden pensado para RNF-01: reglas (instantáneas) → si no es crítica, caché → recién ahí el
+    modelo (clasificar ~600 ms). Lo crítico nunca pasa por la caché."""
     conversacion = await db.get(Conversacion, entrada.id_conversacion)
     if conversacion.estado == "derivada":
         return Plan(None, None, "asesor", plantillas.conversacion_derivada())
-    clasificacion = await clasificar(texto, llm)
-    return await decidir(Contexto(db, entrada, clasificacion, texto, valores, llm))
+    reglas = por_reglas(texto)
+    consulta = None
+    if reglas is None or reglas.intencion == "consulta_producto":
+        consulta = await consulta_de_cache(servicios.embeddings, clave_de_modelo(modelo), texto)
+        if consulta and (guardada := await cache.buscar(servicios.redis, consulta)):
+            return Plan("consulta_producto", CONFIANZA_REGLA, "cache", guardada)
+    llm = servicios.fabrica(modelo.nombre)
+    clasificacion = reglas or await clasificar(texto, llm)
+    contexto = Contexto(
+        db, entrada, clasificacion, texto, valores, llm, servicios, clave_de_modelo(modelo),
+        consulta,
+    )  # fmt: skip
+    return await decidir(contexto)
 
 
 async def modelo_de_la_conversacion(db: AsyncSession, id_conversacion: uuid.UUID) -> ModeloIA:
@@ -337,13 +391,18 @@ async def _guardar(
     await db.commit()
 
 
+async def _guardar_en_cache(servicios: Servicios, plan: Plan, respuesta: str) -> None:
+    if plan.cachear and respuesta.strip() and respuesta != RESPUESTA_SIN_MODELO:
+        await cache.guardar(servicios.redis, plan.cachear, respuesta)
+
+
 async def _atender(
-    db: AsyncSession, entrada: EntradaChat, fabrica: FabricaLLM
+    db: AsyncSession, entrada: EntradaChat, servicios: Servicios
 ) -> AsyncIterator[Evento]:
     modelo = await modelo_de_la_conversacion(db, entrada.id_conversacion)
     enmascarado = enmascarar(entrada.contenido)
     valores = enmascarado.originales | entrada.entidades
-    plan = await _planificar(db, entrada, fabrica(modelo.nombre), enmascarado.texto, valores)
+    plan = await _planificar(db, entrada, servicios, modelo, enmascarado.texto, valores)
     # Se devuelve la conexión al pool mientras el modelo redacta (segundos con Ollama);
     # _guardar toma otra al final.
     await db.commit()
@@ -367,11 +426,13 @@ async def _atender(
         yield extra
 
     total_ms = _ms(entrada.inicio)
-    await _guardar(db, entrada, enmascarado.texto, plan, "".join(partes), ttft_ms, total_ms)
-    yield evento("done", {"latencia_ms": total_ms, "ttft_ms": ttft_ms})
+    respuesta = "".join(partes)
+    await _guardar(db, entrada, enmascarado.texto, plan, respuesta, ttft_ms, total_ms)
+    await _guardar_en_cache(servicios, plan, respuesta)
+    yield evento("done", {"latencia_ms": total_ms, "ttft_ms": ttft_ms, "origen": plan.origen})
 
 
-async def atender(entrada: EntradaChat, fabrica: FabricaLLM) -> AsyncIterator[Evento]:
+async def atender(entrada: EntradaChat, servicios: Servicios) -> AsyncIterator[Evento]:
     async with SesionLocal() as db:
-        async for e in _atender(db, entrada, fabrica):
+        async for e in _atender(db, entrada, servicios):
             yield e

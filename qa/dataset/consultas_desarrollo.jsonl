@@ -298,3 +298,8 @@
 {"id": "D298", "texto": "cuando son las elecciones", "intencion": "fuera_de_dominio"}
 {"id": "D299", "texto": "como conquisto a mi novia", "intencion": "fuera_de_dominio"}
 {"id": "D300", "texto": "pon musica", "intencion": "fuera_de_dominio"}
+{"id": "D301", "texto": "¿Cuánto rinde un depósito de 1000 soles en un año?", "intencion": "consulta_producto"}
+{"id": "D302", "texto": "cuanto me cobran por transferir 500 soles a otro banco", "intencion": "consulta_producto"}
+{"id": "D303", "texto": "¿cuánto gano si deposito 2000 soles a plazo fijo?", "intencion": "consulta_producto"}
+{"id": "D304", "texto": "deposita 300 soles en la cuenta [CUENTA_1]", "intencion": "transferir"}
+{"id": "D305", "texto": "qué rendimiento tiene la cuenta de ahorros en dólares", "intencion": "consulta_producto"}

@@ -96,9 +96,11 @@ la demo: `llama3.1:8b`.
   solo para armar la acción pendiente; nunca va al LLM, a `mensaje` ni a los logs.
 - **RNF-05, set de prueba:** las 700 consultas de `qa/dataset/consultas_prueba.jsonl` las escribe un
   integrante que NO ajusta el clasificador (ver `qa/dataset/README.md`).
-- **Caché semántica:** Redis básico no hace búsqueda por similitud (hace falta Redis Stack o calcularla en
-  la aplicación). Además, preguntas parecidas pero distintas (plazo fijo a 180 vs 360 días) no deben
-  compartir respuesta: umbral alto o incluir las entidades en la clave.
+- ~~Caché semántica~~ **Decidido (23/10/2026):** Redis normal y similitud coseno calculada en la
+  aplicación (numpy), embeddings bge-m3 en CPU. Umbral 0,92 **y** firma de entidades (números con
+  unidad y moneda) idéntica; la clave incluye color y versión del modelo. Solo respuestas
+  informativas; se consulta antes de clasificar con el LLM. Ollama con `OLLAMA_NUM_PARALLEL=4`.
+  Capacidad medida con la mezcla de la sección 5: p95 de ttft ≤ 1,5 s hasta 5 usuarios a la vez.
 - **TLS 1.3 en la demo:** Cloudflare Tunnel termina el TLS en Cloudflare. Evaluar `adb reverse` con un
   certificado local para que la prueba de TLS 1.3 sea verificable de punta a punta.
 - **RNF-05:** el ejemplo del documento usa 700 consultas, pero las críticas del set de prueba serían unas

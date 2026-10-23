@@ -111,6 +111,21 @@ python ..\qa\medir_latencia_llm.py --modelos llama3.1:8b llama3.2:3b --n 50 --gu
 python ..\qa\evaluar_intenciones.py ..\qa\dataset\consultas_desarrollo.jsonl --llm ollama
 ```
 
+## Latencia con carga: caché semántica (RNF-01)
+
+- **Caché semántica** (`services/ia/cache.py`): respuestas informativas en Redis, similitud
+  coseno en la aplicación sobre embeddings `bge-m3` (Ollama, **en CPU**, ~50-70 ms). Acierta con
+  similitud ≥ 0,92 **y** los mismos números/unidades/moneda (180 días ≠ 360 días). Nunca guarda lo
+  crítico ni preguntas con datos personales. La clave incluye el modelo (el Blue-Green la invalida).
+- Se consulta **antes** de clasificar con el LLM. El evento `done` trae `origen`
+  (`plantilla`, `cache`, `llm`).
+- **Precalentamiento** al iniciar y al activar otro modelo (`PRECALENTAR=true`): carga el modelo y
+  cachea 20 preguntas frecuentes, en segundo plano.
+- **Ollama:** `setx OLLAMA_NUM_PARALLEL 4` y reiniciar Ollama; `ollama pull bge-m3`.
+- **Capacidad medida** (laptop RTX 5060, mezcla de la sección 5: 50 % críticas, 25 % repetidas,
+  25 % nuevas): p95 de ttft 315 ms con 1 usuario, 1 099 ms con 5 ✅, 4 763 ms con 10 ❌.
+  Evidencia: `python ..\qa\medir_rnf01_mezcla.py --guardar`.
+
 ## Enmascarado de datos personales (RNF-02, capa 5)
 
 Todo mensaje pasa por dos motores antes de clasificarse, guardarse o llegar al modelo; basta con

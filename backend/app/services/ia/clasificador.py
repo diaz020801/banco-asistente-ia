@@ -193,7 +193,9 @@ REGLAS: dict[str, list[re.Pattern[str]]] = {
     "consulta_producto": _r(
         r"\b(tasa|tasas|interes|intereses|tea|trea|tcea|comision\w*|requisit\w*|horario\w*|"
         r"agencia\w*|plazo fijo|cts|prestamo\w*|hipotecari\w*|seguro\w*|mantenimiento|"
-        r"tipo de cambio|beneficio\w*|promocion\w*|limite|limites)\b",
+        r"tipo de cambio|beneficio\w*|promocion\w*|limite|limites|rinde|rendimiento\w*|"
+        r"ganaria|ganancia\w*)\b",
+        r"\bcuanto (gano|ganaria|me dan|pagan)\b",
         r"\bcuanto (cobran|cuesta|me cobran|es la comision)\b",
         r"\bcomo (abro|abrir|solicito|saco|obtengo|pido)\b",
         r"\b(abrir|solicitar|sacar) (una|un) (cuenta|tarjeta|prestamo|credito)\b",
@@ -209,8 +211,9 @@ REGLAS: dict[str, list[re.Pattern[str]]] = {
     ),
 }
 
-# Si aparece una palabra de producto ("cuánto cobran por transferir"), la pregunta es informativa,
-# salvo que el cliente ya dé un monto o un destino (entonces quiere transferir de verdad).
+# Si aparece una palabra de producto ("cuánto cobran por transferir 500 soles", "cuánto rinde un
+# depósito de 1000 soles"), la pregunta es informativa, salvo que el cliente ya dé un DESTINO
+# ([CCI_1], [CUENTA_1]): entonces quiere transferir de verdad. Un monto solo no basta.
 PREFERIR_PRODUCTO_SOBRE = {"transferir", "consultar_saldo"}
 
 
@@ -223,7 +226,7 @@ def _resolver(coincidencias: set[str], entidades: dict[str, Any]) -> Clasificaci
         intencion = next(i for i in orden if i in coincidencias)
         return Clasificacion(intencion, CONFIANZA_REGLA, entidades)
     if "consulta_producto" in coincidencias and criticas <= PREFERIR_PRODUCTO_SOBRE:
-        quiere_operar = "monto" in entidades or "marcadores" in entidades
+        quiere_operar = "marcadores" in entidades
         if not quiere_operar:
             return Clasificacion("consulta_producto", CONFIANZA_REGLA_RESUELTA, entidades)
     if len(criticas) == 1:
