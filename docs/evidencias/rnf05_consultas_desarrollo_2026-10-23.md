@@ -1,6 +1,6 @@
 # RNF-05: acierto de intenciones (consultas_desarrollo)
 
-Fecha: 2026-10-23 11:22 · Modo: reglas + LLMFalso (sin modelo real: lo que las reglas no deciden se deriva) · Decididas por el modelo: 0 de 305
+Fecha: 2026-10-23 11:53 · Modo: reglas + LLMFalso (sin modelo real: lo que las reglas no deciden se deriva) · Decididas por el modelo: 0 de 305
 
 > ⚠️ **Set de DESARROLLO: no es evidencia de RNF-05.** Las reglas se ajustaron mirando estas consultas. El 98 % se reporta solo sobre `consultas_prueba.jsonl`.
 

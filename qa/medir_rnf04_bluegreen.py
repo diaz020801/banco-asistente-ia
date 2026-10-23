@@ -17,6 +17,7 @@ llama3.1:8b y banco-verde creados):
 import argparse
 import asyncio
 import base64
+import itertools
 import os
 import sys
 import time
@@ -32,7 +33,10 @@ from medir_latencia_llm import PUERTO, RAIZ, levantar_backend, percentil, token_
 CONVERSACIONES = 50
 NUEVAS = 10
 SEGUNDOS_ANTES_DEL_CAMBIO = 5
-PREGUNTA = "¿Qué requisitos piden para abrir una cuenta de ahorros?"
+# Un número distinto por mensaje: no está en la caché, lo redacta el modelo y el mensaje sigue
+# en curso cuando llega el cambio (con una pregunta frecuente saldría de la caché al instante).
+PREGUNTA = "¿Qué tasa paga el plazo fijo a {n} días?"
+_numeros = itertools.count(int(time.time()) % 100000)
 BASE = f"http://127.0.0.1:{PUERTO}/api/v1"
 
 
@@ -40,7 +44,7 @@ async def mensaje(api: httpx.AsyncClient, id_conversacion: str, fase: str) -> di
     inicio = time.perf_counter()
     resultado = {"fase": fase, "completo": False, "color": None, "ttft_ms": None}
     try:
-        cuerpo = {"contenido": PREGUNTA}
+        cuerpo = {"contenido": PREGUNTA.format(n=next(_numeros))}
         async with api.stream(
             "POST", f"/chat/conversaciones/{id_conversacion}/mensajes", json=cuerpo
         ) as r:
@@ -136,9 +140,10 @@ def reporte(resultados: list[dict], cambio: tuple, abiertas: int) -> str:
         "Esperado: las fases 1 y 2 las responde el azul (las conversaciones terminan con el modelo "
         "con que empezaron) y la fase 3 el verde.",
         "",
-        "Nota: Ollama atiende una petición a la vez (`OLLAMA_NUM_PARALLEL=1`), así que con "
-        f"{abiertas} mensajes simultáneos los tiempos incluyen la cola. Esta prueba mide "
-        "continuidad (RNF-04), no latencia (RNF-01).",
+        "Nota: cada mensaje lleva una pregunta distinta (no sale de la caché: lo redacta el "
+        f"modelo). Ollama atiende 4 a la vez (`OLLAMA_NUM_PARALLEL=4`), así que con {abiertas} "
+        "mensajes simultáneos los tiempos incluyen la cola, y la prueba de humo del verde también "
+        "espera en ella. Esta prueba mide continuidad (RNF-04), no latencia (RNF-01).",
     ]
     return "\n".join(lineas) + "\n"
 

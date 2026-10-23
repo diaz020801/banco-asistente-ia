@@ -49,6 +49,18 @@ Igual que el documento (80 % críticas): 210 saldo y movimientos (≈ 120 + 90),
   tarjeta" (no es bloqueo), dos pedidos en un mensaje, preguntas ambiguas.
 - Los datos personales que se usen deben ser **inventados**.
 
+## Antes de entregarlo: validar el formato
+
+Desde `backend/` con el entorno virtual activo:
+
+```powershell
+python ..\qa\validar_dataset.py ..\qa\dataset\consultas_prueba.jsonl
+```
+
+Revisa JSON, campos, intenciones válidas, ids y consultas repetidas, copias del set de desarrollo,
+marcadores mal escritos y la distribución (700, ~80 % críticas). **No** usa el clasificador ni
+muestra aciertos, así el set sigue siendo independiente. Debe terminar en `LISTO para entregar`.
+
 ## Cómo medir (PowerShell, desde `backend/` con el entorno virtual activo)
 
 ```powershell

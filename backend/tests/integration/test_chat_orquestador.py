@@ -1,5 +1,6 @@
 """Capa 4: orquestador del chat con LLMFalso (flujo de la sección 4)."""
 
+import asyncio
 import re
 import uuid
 from decimal import Decimal
@@ -17,6 +18,7 @@ from app.models import (
     Mensaje,
     Tarjeta,
 )
+from app.services.ia.embeddings import EmbeddingsFalso, obtener_embeddings
 from app.services.ia.llm import LLMFalso, obtener_fabrica_llm
 from scripts.semilla import CLIENTES
 from tests.ayudas import API, codigo_step_up, eventos_sse
@@ -360,3 +362,17 @@ async def test_historial_enmascarado(cliente_con_sesion, conversacion, llm):
     roles = [m["rol"] for m in historial["mensajes"]]
     assert sorted(roles) == ["asistente", "cliente"]
     assert not any(re.search(r"\S+@\S+", m["contenido_enmascarado"]) for m in historial["mensajes"])
+
+
+async def test_el_ttft_cuenta_desde_que_la_peticion_entra(cliente_con_sesion, conversacion, llm):
+    # RNF-01: la espera de las dependencias (sesión, embeddings…) es tiempo que ve el cliente.
+    async def embeddings_lentos():
+        await asyncio.sleep(0.3)
+        return EmbeddingsFalso()
+
+    app.dependency_overrides[obtener_embeddings] = embeddings_lentos
+    try:
+        eventos, _, _ = await chatear(cliente_con_sesion, conversacion, "¿cuánta plata tengo?")
+    finally:
+        app.dependency_overrides.pop(obtener_embeddings, None)
+    assert eventos["done"]["ttft_ms"] >= 300

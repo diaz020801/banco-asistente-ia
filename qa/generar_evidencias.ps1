@@ -4,9 +4,10 @@
 #   .\qa\generar_evidencias.ps1                         # pytest de RNF, RNF-05 y puerta de calidad
 #   .\qa\generar_evidencias.ps1 -ConOllama              # + latencia, Blue-Green y RAG con Ollama real
 #   .\qa\generar_evidencias.ps1 -ConOllama -ConDocker   # + TLS 1.3 (requiere la pila con Caddy)
+#   .\qa\generar_evidencias.ps1 -ConOllama -ConDocker -ConK6   # + k6 de RNF-01 y RNF-04 por Caddy
 #
 # Los archivos van a docs/evidencias/ con la fecha del día (se sobrescriben si se corre dos veces).
-param([switch]$ConOllama, [switch]$ConDocker)
+param([switch]$ConOllama, [switch]$ConDocker, [switch]$ConK6)
 
 # "Continue": los programas escriben avisos en stderr (Alembic); se revisa $LASTEXITCODE.
 $ErrorActionPreference = "Continue"
@@ -96,6 +97,11 @@ if ($ConOllama) {
 # ---------------------------------------------------------------- con la pila de Docker (Caddy)
 if ($ConDocker) {
     Correr "RNF-02: TLS 1.3" { & $python ..\qa\probar_tls.py --guardar | Out-Null }
+}
+
+# ---------------------------------------------------------------- k6 por Caddy (pila + Ollama)
+if ($ConK6) {
+    Correr "k6: RNF-01 y RNF-04" { & (Join-Path $raiz "qa\k6\correr_k6.ps1") | Out-Null }
 }
 
 Write-Host "`n== Resumen" -ForegroundColor Cyan

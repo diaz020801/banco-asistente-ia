@@ -3,7 +3,6 @@
 Eventos SSE (sección 9): meta, token, accion, derivar, done. Ver services/ia/orquestador.py.
 """
 
-import time
 import uuid
 
 from fastapi import APIRouter, Depends, Request, status
@@ -51,7 +50,7 @@ async def enviar_mensaje(
     redis: Redis = Depends(get_redis),
 ) -> EventSourceResponse:
     """Responde en streaming SSE. `entidades` lleva los valores reales que la app enmascaró."""
-    inicio = time.perf_counter()
+    inicio = request.state.inicio  # lo fija TraceIdMiddleware al entrar la petición
     await conversaciones.conversacion_del_cliente(db, cliente.id_cliente, id_conversacion)
     # La sesión de la petición sigue abierta mientras dura el streaming: se libera la conexión
     # ya, porque el orquestador usa la suya. Sin esto, 50 chats a la vez agotan el pool (RNF-04).

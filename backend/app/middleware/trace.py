@@ -25,10 +25,12 @@ class TraceIdMiddleware:
         if scope["type"] != "http":
             await self.app(scope, receive, send)
             return
-        trace_id = uuid.uuid4().hex
-        scope.setdefault("state", {})["trace_id"] = trace_id
-        structlog.contextvars.bind_contextvars(trace_id=trace_id)
         inicio = time.perf_counter()
+        trace_id = uuid.uuid4().hex
+        # `inicio` también lo usa el chat: el ttft de RNF-01 cuenta desde que la petición entra a
+        # la aplicación, con la autenticación y la espera de las dependencias incluidas.
+        scope.setdefault("state", {}).update(trace_id=trace_id, inicio=inicio)
+        structlog.contextvars.bind_contextvars(trace_id=trace_id)
         estado = {"codigo": 500}
 
         async def enviar(mensaje: Message) -> None:
