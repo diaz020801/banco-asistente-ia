@@ -45,7 +45,24 @@ uvicorn app.main:app --reload
    sesión muere (401) aunque el JWT siga vigente. `POST /api/v1/auth/logout` la cierra.
 
 Errores: 401 credenciales o token, 400 teclado vencido, 403 bloqueado 30 min tras 3 fallos
-(clave o TOTP), 409 TOTP ya enrolado, 429 más de 5 intentos por minuto.
+(clave, TOTP o huella), 409 TOTP ya enrolado, 429 más de 5 intentos por minuto.
+
+### Huella del dispositivo (B1-08)
+
+1. Con sesión: `POST /auth/dispositivos {"nombre", "codigo_totp"}` → `id_dispositivo` y
+   `clave_dispositivo_b64` (**se entrega una sola vez**; la app la guarda protegida por la huella).
+2. Login: tras `/auth/login`, `POST /auth/biometria/desafio {"id_dispositivo"}` con
+   `Bearer <token_mfa>` → `valor`. La app firma `HMAC-SHA256(clave, valor)` en hexadecimal y llama
+   a `POST /auth/biometria/verificar {"id_desafio", "firma"}` → `access_token`.
+3. Step-up: `POST /auth/biometria/desafio` con `Bearer <access_token>` y la **operación exacta** que
+   se confirmará en `operacion`:
+   - `{"tipo": "bloqueo", "id_tarjeta", "estado"}`
+   - `{"tipo": "transferencia", "id_cuenta_origen", "cci_destino" | "cuenta_destino", "monto", "moneda"}`
+   - `{"tipo": "accion", "id_accion"}`
+
+   Luego `step_up = {"metodo": "biometria", "id_desafio", "firma"}`. Si la operación enviada no es
+   la misma para la que se pidió el desafío (otro monto, otro destino, otra tarjeta) → 403.
+   Cada desafío vence a los 2 min y sirve para un solo intento.
 
 ## Core bancario (capa 3, real)
 
@@ -53,7 +70,8 @@ Errores: 401 credenciales o token, 400 teclado vencido, 403 bloqueado 30 min tra
   sesión. Lo ajeno responde 404, igual que lo inexistente.
 - `POST /tarjetas/{id}/bloqueo` y `POST /transferencias` piden **step-up** en el cuerpo
   (`{"metodo": "totp", "codigo_totp": "123456"}`). Código malo → **403** (la sesión sigue viva);
-  3 fallos → acceso bloqueado 30 min y todas las sesiones cerradas. `biometria` → 400 hasta B1-08.
+  3 fallos → acceso bloqueado 30 min y todas las sesiones cerradas. También acepta huella (ver
+  arriba).
 - `POST /transferencias` exige `X-Idempotency-Key`. Clave repetida → **409** con el
   `id_transferencia` original. Solo entre cuentas del banco y en la misma moneda.
 - `POST /chat/acciones/{id}/confirmar` ejecuta la acción pendiente (vence a los 5 min).
@@ -66,8 +84,7 @@ Errores: 401 credenciales o token, 400 teclado vencido, 403 bloqueado 30 min tra
   respuesta es fijo hasta la capa 4. Un mensaje con "bloque" crea una acción pendiente **real** de
   bloqueo temporal sobre la tarjeta activa; uno con "asesor" genera una derivación (mock); cualquier
   otro responde un saldo fijo.
-- **Asesor, admin, `dispositivos` y `biometria/*`:** datos fijos (`app/mocks.py`). Todos menos
-  `biometria/*` exigen sesión.
+- **Asesor y admin:** datos fijos (`app/mocks.py`), pero exigen sesión.
 
 Los montos (`saldo`, `monto`) viajan como **texto** (`"4850.75"`), no como número, para no perder
 centavos por redondeo de `float`.

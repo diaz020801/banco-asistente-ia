@@ -5,6 +5,7 @@ from typing import Annotated, Literal
 from pydantic import Field, StringConstraints
 
 from app.schemas.comunes import CodigoTOTP, EsquemaEntrada, EsquemaSalida
+from app.schemas.transferencias import DatosTransferencia
 
 
 class TecladoSalida(EsquemaSalida):
@@ -59,8 +60,39 @@ class DispositivoSalida(EsquemaSalida):
     clave_dispositivo_b64: str = Field(description="Se entrega una sola vez; la app la protege")
 
 
+class OperacionLogin(EsquemaEntrada):
+    tipo: Literal["login"] = "login"
+
+
+class OperacionAccion(EsquemaEntrada):
+    tipo: Literal["accion"]
+    id_accion: uuid.UUID
+
+
+class OperacionBloqueo(EsquemaEntrada):
+    tipo: Literal["bloqueo"]
+    id_tarjeta: uuid.UUID
+    estado: Literal["bloqueo_temporal", "bloqueada"]
+
+
+class OperacionTransferencia(DatosTransferencia):
+    """Los mismos datos que luego irán en POST /transferencias."""
+
+    tipo: Literal["transferencia"]
+
+
+Operacion = Annotated[
+    OperacionLogin | OperacionAccion | OperacionBloqueo | OperacionTransferencia,
+    Field(discriminator="tipo"),
+]
+
+
 class DesafioCrear(EsquemaEntrada):
     id_dispositivo: uuid.UUID
+    operacion: Operacion = Field(
+        default_factory=OperacionLogin,
+        description="Qué se confirmará con la firma. Sin este campo: login (con token_mfa).",
+    )
 
 
 class DesafioSalida(EsquemaSalida):

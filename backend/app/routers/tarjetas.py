@@ -10,6 +10,7 @@ from app.database import get_db
 from app.models import Cliente
 from app.redis_cliente import get_redis
 from app.schemas.tarjetas import BloqueoCrear, TarjetaSalida
+from app.seguridad.biometria import proposito_bloqueo
 from app.seguridad.dependencias import usuario_actual
 from app.services import tarjetas
 from app.services.bitacora import registrar_evento
@@ -35,7 +36,8 @@ async def bloquear_tarjeta(
     redis: Redis = Depends(get_redis),
 ) -> TarjetaSalida:
     """Requiere step-up (TOTP). 403 si el código es incorrecto, 409 si ya está bloqueada."""
-    await verificar_step_up(db, redis, cliente.id_cliente, datos.step_up)
+    proposito = proposito_bloqueo(id_tarjeta, datos.tipo)
+    await verificar_step_up(db, redis, cliente.id_cliente, datos.step_up, proposito)
     tarjeta, anterior = await tarjetas.bloquear_tarjeta(
         db, cliente.id_cliente, id_tarjeta, datos.tipo
     )

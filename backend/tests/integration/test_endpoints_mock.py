@@ -26,28 +26,6 @@ async def test_health(cliente_con_sesion):
     assert respuesta.json() == {"ok": True}
 
 
-async def test_mocks_de_biometria(cliente_con_sesion):
-    """Mocks hasta B1-08."""
-    dispositivo = await cliente_con_sesion.post(
-        f"{API}/auth/dispositivos", json={"nombre": "Mi celular", "codigo_totp": "123456"}
-    )
-    assert dispositivo.status_code == 201
-
-    desafio = await cliente_con_sesion.post(
-        f"{API}/auth/biometria/desafio",
-        json={"id_dispositivo": dispositivo.json()["id_dispositivo"]},
-    )
-    assert desafio.status_code == 200
-
-    verificar = await cliente_con_sesion.post(
-        f"{API}/auth/biometria/verificar",
-        json={"id_desafio": desafio.json()["id_desafio"], "firma": "a" * 64},
-    )
-    assert verificar.status_code == 200
-
-    assert (await cliente_con_sesion.post(f"{API}/auth/logout")).status_code == 204
-
-
 @pytest.mark.parametrize(
     ("texto", "evento_extra", "intencion"),
     [

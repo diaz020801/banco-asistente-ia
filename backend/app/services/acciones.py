@@ -23,6 +23,7 @@ from app.models import AccionPendiente, Conversacion
 from app.schemas.chat import AccionSalida
 from app.schemas.comunes import PruebaMFA
 from app.schemas.transferencias import TransferenciaCrear
+from app.seguridad.biometria import proposito_accion
 from app.services import tarjetas, transferencias
 from app.services.bitacora import registrar_evento
 from app.services.errores import ConflictoError, NegocioError, NoEncontradoError
@@ -122,7 +123,7 @@ async def ejecutar_accion(
     ip: str | None = None,
 ) -> AccionSalida:
     await _verificar_vigente(db, await _accion_del_cliente(db, id_cliente, id_accion))
-    await verificar_step_up(db, redis, id_cliente, prueba)
+    await verificar_step_up(db, redis, id_cliente, prueba, proposito_accion(id_accion))
 
     accion = await _accion_del_cliente(db, id_cliente, id_accion, bloquear=True)
     await _verificar_vigente(db, accion)

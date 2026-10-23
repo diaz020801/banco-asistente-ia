@@ -10,6 +10,7 @@ from app.database import get_db
 from app.models import Cliente
 from app.redis_cliente import get_redis
 from app.schemas.transferencias import CCI, TitularSalida, TransferenciaCrear, TransferenciaSalida
+from app.seguridad.biometria import proposito_transferencia
 from app.seguridad.dependencias import usuario_actual
 from app.services import transferencias
 from app.services.bitacora import registrar_evento
@@ -39,7 +40,10 @@ async def crear_transferencia(
     falla; 400 por saldo insuficiente, misma cuenta o monedas distintas; 404 si una cuenta no
     existe o el origen no es del cliente."""
     await transferencias.verificar_idempotencia(db, cliente.id_cliente, x_idempotency_key)
-    await verificar_step_up(db, redis, cliente.id_cliente, datos.step_up)
+    proposito = proposito_transferencia(
+        datos.id_cuenta_origen, datos.cci_destino, datos.cuenta_destino, datos.monto, datos.moneda
+    )
+    await verificar_step_up(db, redis, cliente.id_cliente, datos.step_up, proposito)
     resultado = await transferencias.transferir(db, cliente.id_cliente, datos, x_idempotency_key)
     transferencia = resultado.transferencia
     registrar_evento(

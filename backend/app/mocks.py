@@ -35,5 +35,3 @@ DERIVACIONES = [
         fecha=AHORA,
     )
 ]
-
-TOKEN_MOCK = "mock.jwt.token"  # noqa: S105 - no es una clave real

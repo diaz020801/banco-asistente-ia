@@ -1,7 +1,7 @@
 ﻿EVIDENCIA RNF-03 - Seguridad / Autenticidad (ISO/IEC 25010)
-Meta: 100 % de las consultas sobre cuentas con sesion verificada (MFA); expira tras 5 min de inactividad.
-Fecha: 2026-10-22 22:44 (hora local)
-Rama: feature/BAI-005-auth
+Meta: 100 % de las consultas sobre cuentas con sesion verificada (MFA: TOTP o huella); expira tras 5 min de inactividad.
+Fecha: 2026-10-22 23:35 (hora local) - regenerada con B1-08 (huella) y la capa 3 (core bancario real)
+Rama: feature/BAI-007-biometria
 Comando: pytest tests/rnf/test_rnf03_auth.py -v -s
 Casos por cada ruta de datos (todas deben responder 401 + WWW-Authenticate: Bearer):
   1 sin token | 2 token vencido | 3 token manipulado (payload alterado, otra clave, alg=none,
@@ -18,19 +18,21 @@ collecting ... collected 8 items
 tests/rnf/test_rnf03_auth.py::test_la_lista_blanca_solo_tiene_rutas_que_existen PASSED
 tests/rnf/test_rnf03_auth.py::test_hay_rutas_de_datos_que_probar PASSED
 .\.venv\Scripts\pytest.exe : INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
-En línea: 1 Carácter: 334
+En línea: 1 Carácter: 428
 + ... ; $salida = .\.venv\Scripts\pytest.exe tests/rnf/test_rnf03_auth.py - ...
 +                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     + CategoryInfo          : NotSpecified: (INFO  [alembic....PostgresqlImpl.:String) [], RemoteException
     + FullyQualifiedErrorId : NativeCommandError
  
 INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running downgrade 24670993c05f -> bf1c3e71cfa6, proposito del desafio biometrico
 INFO  [alembic.runtime.migration] Running downgrade bf1c3e71cfa6 -> , esquema inicial: las 18 tablas de la sección 8 + 
 extensión pgvector
 INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
 INFO  [alembic.runtime.migration] Will assume transactional DDL.
 INFO  [alembic.runtime.migration] Running upgrade  -> bf1c3e71cfa6, esquema inicial: las 18 tablas de la sección 8 + 
 extensión pgvector
+INFO  [alembic.runtime.migration] Running upgrade bf1c3e71cfa6 -> 24670993c05f, proposito del desafio biometrico
 tests/rnf/test_rnf03_auth.py::test_con_sesion_valida_ninguna_ruta_de_datos_responde_401 PASSED
 tests/rnf/test_rnf03_auth.py::test_1_sin_token 
 RNF-03: 16 rutas de datos, 100.0 % protegidas sin token
@@ -40,5 +42,5 @@ tests/rnf/test_rnf03_auth.py::test_3_token_manipulado PASSED
 tests/rnf/test_rnf03_auth.py::test_4_tras_5_minutos_de_inactividad PASSED
 tests/rnf/test_rnf03_auth.py::test_5_sin_mfa_completado PASSED
 
-============================= 8 passed in 17.77s ==============================
+============================== 8 passed in 2.69s ==============================
 

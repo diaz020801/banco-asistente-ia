@@ -13,7 +13,6 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.schemas.comunes import PruebaMFA
 from app.services import mfa
 from app.services.auth import AutenticacionError, CredencialesInvalidasError, CuentaBloqueadaError
-from app.services.errores import SolicitudInvalidaError
 from app.services.sesiones import revocar_sesiones_del_cliente
 
 
@@ -22,12 +21,17 @@ class StepUpRechazadoError(AutenticacionError):
 
 
 async def verificar_step_up(
-    db: AsyncSession, redis: Redis, id_cliente: uuid.UUID, prueba: PruebaMFA
+    db: AsyncSession, redis: Redis, id_cliente: uuid.UUID, prueba: PruebaMFA, proposito: str
 ) -> None:
-    if prueba.metodo == "biometria":
-        raise SolicitudInvalidaError("La confirmación con huella aún no está disponible: use TOTP")
+    """`proposito` es el que calcula el servidor a partir de la operación REAL recibida; con huella,
+    el desafío firmado tiene que haberse pedido exactamente para eso."""
     try:
-        await mfa.verificar(db, redis, id_cliente, prueba.codigo_totp)
+        if prueba.metodo == "biometria":
+            await mfa.verificar_biometria(
+                db, id_cliente, prueba.id_desafio, prueba.firma, proposito
+            )
+        else:
+            await mfa.verificar(db, redis, id_cliente, prueba.codigo_totp)
     except CuentaBloqueadaError:
         await revocar_sesiones_del_cliente(db, redis, id_cliente)
         raise

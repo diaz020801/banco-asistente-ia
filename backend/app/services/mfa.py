@@ -16,6 +16,7 @@ from app.models import Cliente, Credencial
 from app.schemas.auth import EnrolamientoTotpSalida
 from app.seguridad import totp
 from app.seguridad.cifrado import cifrar, descifrar
+from app.services import biometria
 from app.services.auth import (
     AutenticacionError,
     registrar_exito,
@@ -24,6 +25,7 @@ from app.services.auth import (
 )
 
 MENSAJE_CODIGO = "Código incorrecto"
+MENSAJE_HUELLA = "Confirmación con huella no válida"
 
 
 class TotpYaEnroladoError(AutenticacionError):
@@ -78,6 +80,17 @@ async def _secreto(redis: Redis, credencial: Credencial) -> tuple[str, bool]:
     if pendiente is None:
         raise TotpNoEnroladoError()
     return descifrar(base64.b64decode(pendiente)), True
+
+
+async def verificar_biometria(
+    db: AsyncSession, id_cliente: uuid.UUID, id_desafio: uuid.UUID, firma: str, proposito: str
+) -> None:
+    """Firma de huella. Las firmas malas cuentan para el mismo bloqueo de 3 intentos que el TOTP."""
+    credencial = await _credencial(db, id_cliente)
+    verificar_no_bloqueada(credencial)
+    if not await biometria.verificar_desafio(db, id_cliente, id_desafio, firma, proposito):
+        await registrar_fallo(db, credencial, MENSAJE_HUELLA)
+    await registrar_exito(db, credencial)
 
 
 async def verificar(db: AsyncSession, redis: Redis, id_cliente: uuid.UUID, codigo: str) -> None:

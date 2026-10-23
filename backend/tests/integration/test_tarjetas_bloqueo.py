@@ -123,10 +123,12 @@ async def test_tres_step_up_fallidos_bloquean_y_cierran_la_sesion(
     assert (await cliente_con_sesion.get(f"{API}/cuentas")).status_code == 401
 
 
-async def test_huella_aun_no_disponible(cliente_con_sesion, totp_carlos, tarjeta_carlos):
+async def test_huella_con_desafio_inexistente_es_403(
+    cliente_con_sesion, totp_carlos, tarjeta_carlos
+):
     prueba = {"metodo": "biometria", "id_desafio": str(uuid.uuid4()), "firma": "a" * 64}
     respuesta = await bloquear(cliente_con_sesion, tarjeta_carlos.id_tarjeta, "bloqueada", prueba)
-    assert respuesta.status_code == 400
+    assert respuesta.status_code == 403
 
 
 async def test_tarjeta_de_otro_cliente_es_404(
