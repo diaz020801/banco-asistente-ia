@@ -1,0 +1,359 @@
+"""Orquestador del chat: el flujo de la sección 4 de CONTENIDO_BACKEND_BANCO.md.
+
+    texto del cliente → enmascarado (servidor) → clasificación → decisión:
+      - confianza < 0.80          → derivación a un asesor humano
+      - crítica (saldo, movimientos, transferencia, bloqueo)
+                                  → plantilla con datos reales; si cambia datos, ACCIÓN PENDIENTE
+      - informativa               → el modelo redacta en streaming (RAG en la capa 6)
+    → eventos SSE (meta, token, accion, derivar, done) → se guarda solo texto enmascarado.
+
+La IA nunca ejecuta nada. Los valores reales que la app mandó en `entidades` (y los que el
+enmascarado del servidor encontró) solo se usan aquí para armar la acción pendiente.
+
+Desde FastAPI 0.106 la sesión de la petición se cierra antes del streaming: este generador abre
+la suya propia.
+"""
+
+import json
+import time
+import uuid
+from collections.abc import AsyncIterator, Awaitable, Callable
+from dataclasses import dataclass, field
+from decimal import Decimal
+from typing import Any
+
+from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.database import SesionLocal
+from app.models import Asesor, Conversacion, Derivacion, Mensaje
+from app.schemas.cuentas import CuentaSalida
+from app.services import acciones, cuentas, tarjetas, transferencias
+from app.services.errores import NoEncontradoError
+from app.services.ia import plantillas
+from app.services.ia.clasificador import Clasificacion, clasificar, normalizar
+from app.services.ia.enmascarado import enmascarar
+from app.services.ia.llm import ModeloLenguaje
+
+Evento = dict[str, str]
+LIMITE_MOVIMIENTOS = 5
+SISTEMA_PRODUCTOS = (
+    "Eres el asistente del Banco Amazónico (banco emulado, datos de prueba). Responde en español, "
+    "en no más de 3 oraciones, solo sobre productos y servicios del banco. Si no sabes, dilo."
+)
+
+
+def evento(nombre: str, datos: dict[str, Any]) -> Evento:
+    return {"event": nombre, "data": json.dumps(datos, ensure_ascii=False, default=str)}
+
+
+@dataclass(frozen=True)
+class EntradaChat:
+    id_cliente: uuid.UUID
+    id_conversacion: uuid.UUID
+    contenido: str
+    entidades: dict[str, str]
+    trace_id: str
+    inicio: float  # time.perf_counter() al recibir la petición
+
+
+@dataclass
+class Plan:
+    """Qué responder: texto de plantilla o streaming del modelo, más eventos extra."""
+
+    intencion: str | None
+    confianza: float | None
+    origen: str  # plantilla | llm | asesor
+    texto: str = ""
+    stream: AsyncIterator[str] | None = None
+    extras: list[Evento] = field(default_factory=list)
+
+
+@dataclass(frozen=True)
+class Contexto:
+    db: AsyncSession
+    entrada: EntradaChat
+    clasificacion: Clasificacion
+    texto: str  # ya enmascarado
+    valores: dict[str, str]  # marcador → valor real (nunca sale de aquí)
+    llm: ModeloLenguaje
+
+    def plan(self, texto: str, extras: list[Evento] | None = None) -> Plan:
+        c = self.clasificacion
+        return Plan(c.intencion, c.confianza, "plantilla", texto, extras=extras or [])
+
+
+# ---------------------------------------------------------------- consultas
+
+
+async def _saldo(ctx: Contexto) -> Plan:
+    return ctx.plan(plantillas.saldo(await cuentas.obtener_cuentas(ctx.db, ctx.entrada.id_cliente)))
+
+
+def _cuenta_por_moneda(lista: list[CuentaSalida], moneda: str | None) -> CuentaSalida | None:
+    return next((c for c in lista if c.moneda == (moneda or "PEN")), lista[0] if lista else None)
+
+
+def _moneda_pedida(ctx: Contexto) -> str | None:
+    if ctx.clasificacion.entidades.get("moneda"):
+        return ctx.clasificacion.entidades["moneda"]
+    return "USD" if "dolar" in normalizar(ctx.texto) else None
+
+
+async def _movimientos(ctx: Contexto) -> Plan:
+    lista = await cuentas.obtener_cuentas(ctx.db, ctx.entrada.id_cliente)
+    cuenta = _cuenta_por_moneda(lista, _moneda_pedida(ctx))
+    if cuenta is None:
+        return ctx.plan(plantillas.saldo([]))
+    movimientos = await cuentas.obtener_movimientos(
+        ctx.db, ctx.entrada.id_cliente, cuenta.id_cuenta, LIMITE_MOVIMIENTOS
+    )
+    return ctx.plan(plantillas.movimientos(cuenta, movimientos))
+
+
+# ---------------------------------------------------------------- bloqueo de tarjeta
+
+
+def _ultimos4_pedidos(ctx: Contexto) -> str | None:
+    if ultimos4 := ctx.clasificacion.entidades.get("ultimos4"):
+        return ultimos4
+    for marcador in ctx.clasificacion.entidades.get("marcadores", []):
+        if marcador.startswith(("[TARJETA_", "[NUMERO_")) and marcador in ctx.valores:
+            return ctx.valores[marcador].replace(" ", "").replace("-", "")[-4:]
+    return None
+
+
+async def _bloqueo(ctx: Contexto) -> Plan:
+    activas = [
+        t
+        for t in await tarjetas.listar_tarjetas(ctx.db, ctx.entrada.id_cliente)
+        if t.estado == "activa"
+    ]
+    pedidos = _ultimos4_pedidos(ctx)
+    elegibles = [t for t in activas if pedidos is None or t.ultimos4 == pedidos]
+    if not elegibles:
+        return ctx.plan(plantillas.sin_tarjeta_activa())
+    if len(elegibles) > 1:
+        return ctx.plan(plantillas.elegir_tarjeta([t.ultimos4 for t in elegibles]))
+
+    tarjeta = elegibles[0]
+    definitivo = any(p in normalizar(ctx.texto) for p in ("definitiv", "permanente"))
+    tipo = "bloqueada" if definitivo else "bloqueo_temporal"
+    accion = await acciones.crear_accion_pendiente(
+        ctx.db,
+        ctx.entrada.id_conversacion,
+        "bloquear_tarjeta",
+        {"id_tarjeta": str(tarjeta.id_tarjeta), "tipo": tipo},
+    )
+    await ctx.db.commit()
+    resumen = {"ultimos4": tarjeta.ultimos4, "tipo": tipo}
+    datos = {"id_accion": str(accion.id_accion), "tipo": "bloquear_tarjeta", "resumen": resumen}
+    return ctx.plan(plantillas.bloqueo_preparado(tarjeta.ultimos4, tipo), [evento("accion", datos)])
+
+
+# ---------------------------------------------------------------- transferencia
+
+
+def _destino(ctx: Contexto) -> tuple[str | None, str | None]:
+    """(cci, numero_de_cuenta) reales a partir de los marcadores del mensaje."""
+    for marcador in ctx.clasificacion.entidades.get("marcadores", []):
+        valor = ctx.valores.get(marcador)
+        if valor and marcador.startswith("[CCI_"):
+            return valor, None
+        if valor and marcador.startswith("[CUENTA_"):
+            return None, valor
+    return None, None
+
+
+def _faltantes(monto: Decimal | None, cci: str | None, numero: str | None) -> list[str]:
+    faltan = [] if monto else ["el monto (por ejemplo, S/ 100)"]
+    if not (cci or numero):
+        faltan.append("el CCI o el número de cuenta de destino")
+    return faltan
+
+
+async def _transferir(ctx: Contexto) -> Plan:
+    monto = ctx.clasificacion.entidades.get("monto")
+    moneda = ctx.clasificacion.entidades.get("moneda") or "PEN"
+    cci, numero = _destino(ctx)
+    if faltan := _faltantes(monto, cci, numero):
+        return ctx.plan(plantillas.transferencia_faltan_datos(faltan))
+
+    lista = await cuentas.obtener_cuentas(ctx.db, ctx.entrada.id_cliente)
+    origen = next((c for c in lista if c.moneda == moneda), None)
+    try:
+        destino = await transferencias.cuenta_por_destino(ctx.db, cci, numero)
+    except NoEncontradoError:
+        return ctx.plan(plantillas.transferencia_no_posible("no encontré esa cuenta en el banco"))
+    if motivo := _motivo_rechazo(origen, destino, monto, moneda):
+        return ctx.plan(plantillas.transferencia_no_posible(motivo))
+    return await _preparar_transferencia(ctx, origen, destino, monto, moneda, cci, numero)
+
+
+def _motivo_rechazo(origen, destino, monto: Decimal, moneda: str) -> str | None:
+    if origen is None:
+        return f"no tienes una cuenta en {plantillas.SIMBOLO[moneda]}"
+    if destino.id_cuenta == origen.id_cuenta:
+        return "la cuenta de destino es la misma de origen"
+    if destino.moneda != moneda:
+        return "la cuenta de destino está en otra moneda"
+    if origen.saldo < monto:
+        return f"tu saldo disponible es {plantillas.dinero(origen.saldo, moneda)}"
+    return None
+
+
+async def _preparar_transferencia(ctx, origen, destino, monto, moneda, cci, numero) -> Plan:
+    titular = (await transferencias.titular_por_cci(ctx.db, destino.cci)).titular
+    accion = await acciones.crear_accion_pendiente(
+        ctx.db,
+        ctx.entrada.id_conversacion,
+        "transferir",
+        {
+            "id_cuenta_origen": str(origen.id_cuenta),
+            "cci_destino": cci,
+            "cuenta_destino": numero,
+            "monto": str(monto),
+            "moneda": moneda,
+        },
+    )
+    await ctx.db.commit()
+    saldo_despues = origen.saldo - monto
+    resumen = {
+        "monto": str(monto),
+        "moneda": moneda,
+        "titular_destino": titular,
+        "cuenta_origen": origen.nombre,
+        "saldo_despues": str(saldo_despues),
+    }
+    datos = {"id_accion": str(accion.id_accion), "tipo": "transferir", "resumen": resumen}
+    texto = plantillas.transferencia_preparada(monto, moneda, titular, origen.nombre, saldo_despues)
+    return ctx.plan(texto, [evento("accion", datos)])
+
+
+# ---------------------------------------------------------------- otras
+
+
+async def _producto(ctx: Contexto) -> Plan:
+    c = ctx.clasificacion
+    return Plan(
+        c.intencion, c.confianza, "llm", stream=ctx.llm.generar(SISTEMA_PRODUCTOS, ctx.texto)
+    )
+
+
+async def _saludo(ctx: Contexto) -> Plan:
+    return ctx.plan(plantillas.saludo())
+
+
+async def _fuera_de_dominio(ctx: Contexto) -> Plan:
+    return ctx.plan(plantillas.fuera_de_dominio())
+
+
+async def _derivar(ctx: Contexto) -> Plan:
+    asesor = await ctx.db.scalar(select(Asesor).where(Asesor.is_active.is_(True)).limit(1))
+    c = ctx.clasificacion
+    ctx.db.add(
+        Derivacion(
+            id_conversacion=ctx.entrada.id_conversacion,
+            id_asesor=asesor.id_asesor if asesor else None,
+            motivo=f"confianza {c.confianza:.2f} < 0.80 ({c.intencion}, {c.fuente})",
+        )
+    )
+    conversacion = await ctx.db.get(Conversacion, ctx.entrada.id_conversacion)
+    conversacion.estado = "derivada"
+    await ctx.db.commit()
+    nombre = asesor.nombres if asesor else None
+    return ctx.plan(plantillas.derivacion(nombre), [evento("derivar", {"asesor": nombre})])
+
+
+MANEJADORES: dict[str, Callable[[Contexto], Awaitable[Plan]]] = {
+    "consultar_saldo": _saldo,
+    "consultar_movimientos": _movimientos,
+    "bloquear_tarjeta": _bloqueo,
+    "transferir": _transferir,
+    "consulta_producto": _producto,
+    "saludo": _saludo,
+    "fuera_de_dominio": _fuera_de_dominio,
+}
+
+
+async def decidir(ctx: Contexto) -> Plan:
+    if not ctx.clasificacion.es_confiable:
+        return await _derivar(ctx)
+    return await MANEJADORES[ctx.clasificacion.intencion](ctx)
+
+
+# ---------------------------------------------------------------- flujo y SSE
+
+
+async def _planificar(
+    db: AsyncSession, entrada: EntradaChat, llm: ModeloLenguaje, texto: str, valores: dict
+) -> Plan:
+    conversacion = await db.get(Conversacion, entrada.id_conversacion)
+    if conversacion.estado == "derivada":
+        return Plan(None, None, "asesor", plantillas.conversacion_derivada())
+    clasificacion = await clasificar(texto, llm)
+    return await decidir(Contexto(db, entrada, clasificacion, texto, valores, llm))
+
+
+async def _fragmentos(plan: Plan) -> AsyncIterator[str]:
+    if plan.stream is not None:
+        async for fragmento in plan.stream:
+            yield fragmento
+    else:
+        for fragmento in plantillas.trocear(plan.texto):
+            yield fragmento
+
+
+def _ms(desde: float) -> int:
+    return round((time.perf_counter() - desde) * 1000)
+
+
+async def _guardar(
+    db: AsyncSession, entrada: EntradaChat, texto_cliente: str, plan: Plan, respuesta: str,
+    ttft_ms: int, total_ms: int,
+) -> None:  # fmt: skip
+    """Solo texto enmascarado. La respuesta también pasa por el enmascarado, por si acaso."""
+    comunes = {"id_conversacion": entrada.id_conversacion, "trace_id": entrada.trace_id}
+    db.add(Mensaje(rol="cliente", contenido_enmascarado=texto_cliente, **comunes))
+    db.add(
+        Mensaje(
+            rol="asistente",
+            contenido_enmascarado=enmascarar(respuesta).texto,
+            intencion=plan.intencion,
+            confianza=Decimal(str(plan.confianza)) if plan.confianza is not None else None,
+            origen=plan.origen,
+            ttft_ms=ttft_ms,
+            latencia_total_ms=total_ms,
+            **comunes,
+        )
+    )
+    await db.commit()
+
+
+async def _atender(
+    db: AsyncSession, entrada: EntradaChat, llm: ModeloLenguaje
+) -> AsyncIterator[Evento]:
+    enmascarado = enmascarar(entrada.contenido)
+    valores = enmascarado.originales | entrada.entidades
+    plan = await _planificar(db, entrada, llm, enmascarado.texto, valores)
+    meta = {"intencion": plan.intencion, "confianza": plan.confianza, "trace_id": entrada.trace_id}
+    yield evento("meta", meta)
+
+    partes: list[str] = []
+    ttft_ms = 0
+    async for fragmento in _fragmentos(plan):
+        ttft_ms = ttft_ms or _ms(entrada.inicio)
+        partes.append(fragmento)
+        yield evento("token", {"texto": fragmento})
+    for extra in plan.extras:
+        yield extra
+
+    total_ms = _ms(entrada.inicio)
+    await _guardar(db, entrada, enmascarado.texto, plan, "".join(partes), ttft_ms, total_ms)
+    yield evento("done", {"latencia_ms": total_ms, "ttft_ms": ttft_ms})
+
+
+async def atender(entrada: EntradaChat, llm: ModeloLenguaje) -> AsyncIterator[Evento]:
+    async with SesionLocal() as db:
+        async for e in _atender(db, entrada, llm):
+            yield e

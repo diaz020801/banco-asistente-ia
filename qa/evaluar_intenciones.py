@@ -1,0 +1,189 @@
+"""RNF-05: acierto del clasificador de intenciones sobre un set etiquetado.
+
+Regla acordada por el equipo (22/10/2026):
+    acierto RNF-05 = (correctas + derivadas) / total de consultas CRÍTICAS del set  ≥ 98 %
+    - correcta: intención correcta con confianza ≥ 0.80
+    - derivada: confianza < 0.80 (pasa a un asesor humano) → cuenta como acierto
+    - error:    intención equivocada con confianza ≥ 0.80 → el único error
+Controles de honestidad: % de derivación (meta ≤ 5 %) y acierto SIN contar derivaciones.
+
+Cada texto pasa primero por el enmascarado del servidor, igual que en el chat real.
+
+Uso (PowerShell, desde backend/ con el entorno virtual activo):
+    python ..\\qa\\evaluar_intenciones.py ..\\qa\\dataset\\consultas_desarrollo.jsonl
+    python ..\\qa\\evaluar_intenciones.py ..\\qa\\dataset\\consultas_prueba.jsonl --guardar
+"""
+
+import argparse
+import asyncio
+import json
+import sys
+from collections import Counter
+from dataclasses import dataclass
+from datetime import datetime
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(RAIZ / "backend"))
+
+from app.services.ia.clasificador import (  # noqa: E402
+    INTENCIONES,
+    INTENCIONES_CRITICAS,
+    UMBRAL_CONFIANZA,
+    clasificar,
+)
+from app.services.ia.enmascarado import enmascarar  # noqa: E402
+from app.services.ia.llm import LLMFalso  # noqa: E402
+
+META_ACIERTO = 98.0
+META_DERIVACION = 5.0
+DERIVAR = "derivar"
+
+
+@dataclass(frozen=True)
+class Resultado:
+    id: str
+    texto_enmascarado: str
+    esperada: str
+    predicha: str  # intención, o "derivar" si la confianza < 0.80
+    confianza: float
+    fuente: str
+
+    @property
+    def tipo(self) -> str:
+        if self.predicha == DERIVAR:
+            return "derivada"
+        return "correcta" if self.predicha == self.esperada else "error"
+
+
+def cargar(ruta: Path) -> list[dict]:
+    filas = [json.loads(linea) for linea in ruta.read_text(encoding="utf-8").splitlines() if linea]
+    desconocidas = {f["intencion"] for f in filas} - INTENCIONES
+    if desconocidas:
+        raise SystemExit(f"Intenciones desconocidas en el dataset: {desconocidas}")
+    return filas
+
+
+async def evaluar(filas: list[dict]) -> list[Resultado]:
+    llm = LLMFalso()  # TODO capa 6: opción --llm ollama para medir con el modelo real
+    resultados = []
+    for fila in filas:
+        texto = enmascarar(fila["texto"]).texto
+        c = await clasificar(texto, llm)
+        predicha = c.intencion if c.confianza >= UMBRAL_CONFIANZA else DERIVAR
+        resultados.append(
+            Resultado(fila["id"], texto, fila["intencion"], predicha, c.confianza, c.fuente)
+        )
+    return resultados
+
+
+def porcentaje(parte: int, total: int) -> float:
+    return 100 * parte / total if total else 0.0
+
+
+def metricas(resultados: list[Resultado]) -> dict:
+    criticas = [r for r in resultados if r.esperada in INTENCIONES_CRITICAS]
+    tipos = Counter(r.tipo for r in criticas)
+    total = len(criticas)
+    return {
+        "total": len(resultados),
+        "criticas": total,
+        "correctas": tipos["correcta"],
+        "derivadas": tipos["derivada"],
+        "errores": tipos["error"],
+        "acierto": porcentaje(tipos["correcta"] + tipos["derivada"], total),
+        "derivacion": porcentaje(tipos["derivada"], total),
+        "acierto_sin_derivar": porcentaje(tipos["correcta"], total),
+        "acierto_global": porcentaje(sum(r.tipo != "error" for r in resultados), len(resultados)),
+    }
+
+
+def por_intencion(resultados: list[Resultado]) -> list[tuple[str, float, float, int]]:
+    filas = []
+    for intencion in sorted(INTENCIONES):
+        vp = sum(r.esperada == intencion and r.predicha == intencion for r in resultados)
+        predichas = sum(r.predicha == intencion for r in resultados)
+        reales = sum(r.esperada == intencion for r in resultados)
+        filas.append((intencion, porcentaje(vp, predichas), porcentaje(vp, reales), reales))
+    return filas
+
+
+def matriz(resultados: list[Resultado]) -> list[str]:
+    columnas = [*sorted(INTENCIONES), DERIVAR]
+    cuenta = Counter((r.esperada, r.predicha) for r in resultados)
+    lineas = ["| real \\ predicha | " + " | ".join(columnas) + " |"]
+    lineas.append("|---" * (len(columnas) + 1) + "|")
+    for real in sorted(INTENCIONES):
+        celdas = [str(cuenta[(real, p)] or "·") for p in columnas]
+        lineas.append(f"| **{real}** | " + " | ".join(celdas) + " |")
+    return lineas
+
+
+def reporte(nombre: str, resultados: list[Resultado]) -> str:
+    m = metricas(resultados)
+    cumple = "✅" if m["acierto"] >= META_ACIERTO else "❌"
+    cumple_der = "✅" if m["derivacion"] <= META_DERIVACION else "❌"
+    lineas = [
+        f"# RNF-05: acierto de intenciones ({nombre})",
+        "",
+        f"Fecha: {datetime.now():%Y-%m-%d %H:%M} · Modo: reglas + LLMFalso (sin modelo real: "
+        "lo que las reglas no deciden se deriva)",
+        "",
+        *(
+            [
+                "> ⚠️ **Set de DESARROLLO: no es evidencia de RNF-05.** Las reglas se ajustaron "
+                "mirando estas consultas. El 98 % se reporta solo sobre `consultas_prueba.jsonl`.",
+                "",
+            ]
+            if "desarrollo" in nombre
+            else []
+        ),
+        "| Consultas | Críticas | Correctas | Derivadas | Errores | Acierto RNF-05 | % derivación "
+        "| Acierto sin derivaciones |",
+        "|---|---|---|---|---|---|---|---|",
+        f"| {m['total']} | {m['criticas']} | {m['correctas']} | {m['derivadas']} | {m['errores']} "
+        f"| **{m['acierto']:.1f} %** {cumple} | {m['derivacion']:.1f} % {cumple_der} "
+        f"| {m['acierto_sin_derivar']:.1f} % |",
+        "",
+        f"Metas: acierto ≥ {META_ACIERTO} % sobre las críticas · derivación ≤ {META_DERIVACION} %. "
+        f"Acierto sobre todas las consultas (informativo): {m['acierto_global']:.1f} %.",
+        "",
+        "## Por intención",
+        "",
+        "| Intención | Precisión | Recall | Casos |",
+        "|---|---|---|---|",
+        *(f"| {i} | {p:.1f} % | {r:.1f} % | {n} |" for i, p, r, n in por_intencion(resultados)),
+        "",
+        "## Matriz de confusión",
+        "",
+        *matriz(resultados),
+        "",
+        "## Errores (intención equivocada con confianza ≥ 0.80)",
+        "",
+    ]
+    errores = [r for r in resultados if r.tipo == "error"]
+    lineas += [
+        f"- {r.id} `{r.texto_enmascarado}` → {r.predicha} ({r.confianza:.2f}), era {r.esperada}"
+        for r in errores
+    ] or ["Ninguno."]
+    return "\n".join(lineas) + "\n"
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("dataset", type=Path)
+    parser.add_argument("--guardar", action="store_true", help="guarda en docs/evidencias/")
+    argumentos = parser.parse_args()
+
+    resultados = asyncio.run(evaluar(cargar(argumentos.dataset)))
+    nombre = argumentos.dataset.stem
+    texto = reporte(nombre, resultados)
+    sys.stdout.buffer.write(texto.encode("utf-8"))
+    if argumentos.guardar:
+        destino = RAIZ / "docs" / "evidencias" / f"rnf05_{nombre}_{datetime.now():%Y-%m-%d}.md"
+        destino.write_text(texto, encoding="utf-8")
+        print(f"\nGuardado en {destino}")  # noqa: T201
+
+
+if __name__ == "__main__":
+    main()

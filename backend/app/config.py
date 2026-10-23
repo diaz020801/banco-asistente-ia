@@ -2,6 +2,7 @@
 
 import base64
 from functools import lru_cache
+from typing import Literal
 
 from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -23,6 +24,8 @@ class Settings(BaseSettings):
     jwt_secreto_b64: str = Field(repr=False)
     redis_url: str = "redis://localhost:6379/0"
     cors_origenes: str = "http://localhost:5173"
+    # "falso" (pruebas y desarrollo sin GPU) u "ollama" (capa 6)
+    llm_proveedor: Literal["falso", "ollama"] = "falso"
 
     # RNF-03: tiempos de vida y límites de la autenticación
     vida_token_s: int = 900

@@ -39,7 +39,7 @@ def hash_idempotencia(id_cliente: uuid.UUID, clave: str) -> str:
     return hashlib.sha256(f"{id_cliente}:{clave}".encode()).hexdigest()
 
 
-async def _cuenta_por_destino(db: AsyncSession, cci: str | None, numero: str | None) -> Cuenta:
+async def cuenta_por_destino(db: AsyncSession, cci: str | None, numero: str | None) -> Cuenta:
     cuenta = await db.scalar(
         select(Cuenta).where(
             or_(Cuenta.cci == cci, Cuenta.numero == numero), Cuenta.is_active.is_(True)
@@ -51,7 +51,7 @@ async def _cuenta_por_destino(db: AsyncSession, cci: str | None, numero: str | N
 
 
 async def titular_por_cci(db: AsyncSession, cci: str) -> TitularSalida:
-    cuenta = await _cuenta_por_destino(db, cci, None)
+    cuenta = await cuenta_por_destino(db, cci, None)
     cliente = await db.get(Cliente, cuenta.id_cliente)
     return TitularSalida(cci=cci, titular=ocultar_nombre(cliente.nombres, cliente.apellidos))
 
@@ -98,7 +98,7 @@ async def transferir(
 ) -> ResultadoTransferencia:
     """Ejecuta la transferencia dentro de la transacción en curso (el llamador hace commit)."""
     origen = await cuenta_del_cliente(db, id_cliente, datos.id_cuenta_origen)
-    destino = await _cuenta_por_destino(db, datos.cci_destino, datos.cuenta_destino)
+    destino = await cuenta_por_destino(db, datos.cci_destino, datos.cuenta_destino)
     cuentas = await _bloquear_cuentas(db, origen.id_cuenta, destino.id_cuenta)
     origen, destino = cuentas[origen.id_cuenta], cuentas[destino.id_cuenta]
     _validar(origen, destino, datos)

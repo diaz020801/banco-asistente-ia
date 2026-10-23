@@ -1,14 +1,10 @@
-"""Chat con streaming SSE.
+"""Chat con el asistente: conversaciones, mensajes en streaming SSE y confirmación de acciones.
 
-Capa 3: conversaciones, historial, acciones pendientes y su confirmación son REALES.
-El texto de las respuestas sigue siendo MOCK hasta la capa 4 (orquestador + LLMFalso): se decide
-por palabras clave. "bloque" → acción pendiente real de bloqueo temporal sobre la tarjeta activa
-del cliente; "asesor" o "humano" → derivación; cualquier otra cosa → consulta de saldo.
+Eventos SSE (sección 9): meta, token, accion, derivar, done. Ver services/ia/orquestador.py.
 """
 
-import json
+import time
 import uuid
-from collections.abc import AsyncIterator
 
 from fastapi import APIRouter, Depends, Request, status
 from redis.asyncio import Redis
@@ -26,74 +22,11 @@ from app.schemas.chat import (
 )
 from app.schemas.comunes import PruebaMFA
 from app.seguridad.dependencias import usuario_actual
-from app.services import acciones, conversaciones, tarjetas
+from app.services import acciones, conversaciones
+from app.services.ia import orquestador
+from app.services.ia.llm import ModeloLenguaje, obtener_llm
 
 router = APIRouter(prefix="/chat", tags=["chat"])
-
-Evento = dict[str, str]
-
-
-def _evento(nombre: str, datos: dict) -> Evento:
-    return {"event": nombre, "data": json.dumps(datos, ensure_ascii=False)}
-
-
-def _respuesta_saldo() -> list[Evento]:
-    return [
-        _evento("meta", {"intencion": "consultar_saldo", "confianza": 0.99}),
-        _evento("token", {"texto": "Tu Cuenta Simple Soles"}),
-        _evento("token", {"texto": " tiene un saldo disponible de S/ 4,850.75."}),
-    ]
-
-
-def _respuesta_derivacion() -> list[Evento]:
-    return [
-        _evento("meta", {"intencion": "fuera_de_dominio", "confianza": 0.62}),
-        _evento("token", {"texto": "Te comunico con un asesor para ayudarte mejor."}),
-        _evento("derivar", {"asesor": "Martín Alvarado"}),
-    ]
-
-
-async def _respuesta_bloqueo(
-    db: AsyncSession, id_cliente: uuid.UUID, id_conversacion: uuid.UUID
-) -> list[Evento]:
-    meta = _evento("meta", {"intencion": "bloquear_tarjeta", "confianza": 0.99})
-    activa = next(
-        (t for t in await tarjetas.listar_tarjetas(db, id_cliente) if t.estado == "activa"), None
-    )
-    if activa is None:
-        return [meta, _evento("token", {"texto": "No encontré una tarjeta activa para bloquear."})]
-
-    tipo = "bloqueo_temporal"
-    accion = await acciones.crear_accion_pendiente(
-        db,
-        id_conversacion,
-        "bloquear_tarjeta",
-        {"id_tarjeta": str(activa.id_tarjeta), "tipo": tipo},
-    )
-    await db.commit()
-    resumen = {"ultimos4": activa.ultimos4, "tipo": tipo}
-    return [
-        meta,
-        _evento(
-            "token", {"texto": f"Preparé el bloqueo de tu tarjeta terminada en {activa.ultimos4}."}
-        ),
-        _evento("token", {"texto": " Confírmalo con tu huella o tu código TOTP."}),
-        _evento(
-            "accion",
-            {"id_accion": str(accion.id_accion), "tipo": "bloquear_tarjeta", "resumen": resumen},
-        ),
-    ]
-
-
-async def _elegir_respuesta(
-    db: AsyncSession, id_cliente: uuid.UUID, id_conversacion: uuid.UUID, texto: str
-) -> list[Evento]:
-    texto = texto.lower()
-    if "bloque" in texto:
-        return await _respuesta_bloqueo(db, id_cliente, id_conversacion)
-    if "asesor" in texto or "humano" in texto:
-        return _respuesta_derivacion()
-    return _respuesta_saldo()
 
 
 @router.post(
@@ -112,19 +45,20 @@ async def enviar_mensaje(
     request: Request,
     cliente: Cliente = Depends(usuario_actual),
     db: AsyncSession = Depends(get_db),
+    llm: ModeloLenguaje = Depends(obtener_llm),
 ) -> EventSourceResponse:
+    """Responde en streaming SSE. `entidades` lleva los valores reales que la app enmascaró."""
+    inicio = time.perf_counter()
     await conversaciones.conversacion_del_cliente(db, cliente.id_cliente, id_conversacion)
-    eventos = await _elegir_respuesta(db, cliente.id_cliente, id_conversacion, datos.contenido)
-    trace_id = request.state.trace_id
-
-    async def generar() -> AsyncIterator[Evento]:
-        meta = json.loads(eventos[0]["data"]) | {"trace_id": trace_id}
-        yield _evento("meta", meta)
-        for evento in eventos[1:]:
-            yield evento
-        yield _evento("done", {"latencia_ms": 42})
-
-    return EventSourceResponse(generar())
+    entrada = orquestador.EntradaChat(
+        id_cliente=cliente.id_cliente,
+        id_conversacion=id_conversacion,
+        contenido=datos.contenido,
+        entidades=datos.entidades,
+        trace_id=request.state.trace_id,
+        inicio=inicio,
+    )
+    return EventSourceResponse(orquestador.atender(entrada, llm))
 
 
 @router.post("/acciones/{id_accion}/confirmar", response_model=AccionSalida)

@@ -33,6 +33,17 @@ async def login(cliente_http: AsyncClient, clave: str = CLAVE_PRUEBA, **cambios)
     return await cliente_http.post(f"{API}/auth/login", json=cuerpo)
 
 
+def eventos_sse(cuerpo: str) -> list[tuple[str, dict]]:
+    """[(nombre_del_evento, datos)] de una respuesta SSE."""
+    import json
+
+    eventos = []
+    for bloque in cuerpo.replace("\r\n", "\n").strip().split("\n\n"):
+        campos = dict(linea.split(": ", 1) for linea in bloque.split("\n") if ": " in linea)
+        eventos.append((campos["event"], json.loads(campos["data"])))
+    return eventos
+
+
 def bearer(token: str) -> dict:
     return {"Authorization": f"Bearer {token}"}
 

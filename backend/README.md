@@ -78,12 +78,23 @@ Errores: 401 credenciales o token, 400 teclado vencido, 403 bloqueado 30 min tra
 - Cada respuesta trae `X-Trace-Id`; las operaciones quedan en `bitacora_auditoria` sin datos
   personales.
 
+## Chat con el asistente (capa 4)
+
+`POST /chat/conversaciones/{id}/mensajes` con `{"contenido": "...", "entidades": {...}}` responde
+por SSE (`meta`, `token`, `accion`, `derivar`, `done`). Flujo: enmascarado en el servidor →
+clasificador (reglas; si no deciden, el modelo) → plantilla con datos reales, acción pendiente,
+respuesta del modelo (preguntas de productos) o derivación a un asesor si la confianza es < 0.80.
+
+- `entidades`: valores reales que la app reemplazó por marcadores, p. ej.
+  `{"[CCI_1]": "00219314567891203518"}`. Solo `CCI`, `CUENTA` y `TARJETA`; el marcador debe
+  aparecer en `contenido`. Nunca llegan al modelo ni se guardan en el historial.
+- Transferir o bloquear por chat crea una **acción pendiente**; nada se ejecuta hasta
+  `POST /chat/acciones/{id}/confirmar` con huella o TOTP.
+- `done` trae `ttft_ms` (primer fragmento) y `latencia_ms` (total) para RNF-01.
+- El modelo por defecto es `LLMFalso` (`LLM_PROVEEDOR=falso`). Ollama llega en la capa 6.
+
 ## Endpoints mock
 
-- **Chat:** las conversaciones, el historial y las acciones son reales, pero el texto de la
-  respuesta es fijo hasta la capa 4. Un mensaje con "bloque" crea una acción pendiente **real** de
-  bloqueo temporal sobre la tarjeta activa; uno con "asesor" genera una derivación (mock); cualquier
-  otro responde un saldo fijo.
 - **Asesor y admin:** datos fijos (`app/mocks.py`), pero exigen sesión.
 
 Los montos (`saldo`, `monto`) viajan como **texto** (`"4850.75"`), no como número, para no perder

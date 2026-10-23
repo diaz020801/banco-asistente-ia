@@ -88,9 +88,11 @@ texto generado por el modelo.
 
 ## Decisiones pendientes (no las resuelvas tú: pregúntame)
 
-- **Entidades sensibles en transferencias por chat:** si la capa 1 (celular) reemplaza el CCI por un
-  marcador, el servidor no puede preparar la acción pendiente. Hay que decidir cómo llegan los valores
-  reales al backend sin pasar por el LLM (por ejemplo, un campo aparte sobre TLS).
+- ~~Entidades sensibles en transferencias por chat~~ **Decidido (22/10/2026):** campo aparte
+  `entidades` en `MensajeCrear` (`{"[CCI_1]": "002..."}`), sobre TLS. El servidor lo valida y lo usa
+  solo para armar la acción pendiente; nunca va al LLM, a `mensaje` ni a los logs.
+- **RNF-05, set de prueba:** las 700 consultas de `qa/dataset/consultas_prueba.jsonl` las escribe un
+  integrante que NO ajusta el clasificador (ver `qa/dataset/README.md`).
 - **Caché semántica:** Redis básico no hace búsqueda por similitud (hace falta Redis Stack o calcularla en
   la aplicación). Además, preguntas parecidas pero distintas (plazo fijo a 180 vs 360 días) no deben
   compartir respuesta: umbral alto o incluir las entidades en la clave.
