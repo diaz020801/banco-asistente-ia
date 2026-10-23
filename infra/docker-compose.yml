@@ -1,0 +1,23 @@
+# Servicios de desarrollo. Por ahora solo PostgreSQL 16 + pgvector.
+# Redis, Caddy y el backend se agregan en la capa 7.
+#   docker compose -f infra/docker-compose.yml up -d db
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: banco_db
+    environment:
+      POSTGRES_USER: banco
+      POSTGRES_PASSWORD: banco_local  # solo desarrollo local; no es un secreto real
+      POSTGRES_DB: banco
+    ports:
+      - "5432:5432"
+    volumes:
+      - banco_db_datos:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U banco -d banco"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  banco_db_datos:
