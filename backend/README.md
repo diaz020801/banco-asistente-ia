@@ -5,8 +5,8 @@ FastAPI + PostgreSQL (pgvector) + SQLAlchemy 2 async + Alembic. Python 3.12.
 ## Puesta en marcha (PowerShell, desde la raíz del repositorio)
 
 ```powershell
-# 1. Base de datos local (PostgreSQL 16 + pgvector) en Docker
-docker compose -f infra/docker-compose.yml up -d db
+# 1. PostgreSQL 16 + pgvector y Redis en Docker
+docker compose -f infra/docker-compose.yml up -d db redis
 
 # 2. Entorno virtual y dependencias
 cd backend
@@ -33,12 +33,26 @@ uvicorn app.main:app --reload
 | Ana María Rojas Torres | DNI 70123456 | 4557 8955 5512 3456 | 123456 |
 | Luis Huamán Ccori | CE 001234567 | 4557 8977 7798 7650 | 123456 |
 
-## Endpoints mock (capa 1)
+## Autenticación (capa 2, real)
 
-Responden sin token y con datos fijos (`app/mocks.py`) para que el frontend avance. Se reemplazan
-por la lógica real en las capas 2 a 4. Para probar errores: la clave `000000` y el TOTP `000000`
-devuelven 401. En el chat, un mensaje con "bloque" genera una acción pendiente, uno con "asesor"
-genera una derivación y cualquier otro responde el saldo.
+1. `GET /api/v1/auth/teclado` → `id_teclado` y el orden de los dígitos (sirve una vez, 2 min).
+2. `POST /api/v1/auth/login` con documento, tarjeta, `id_teclado` y las **posiciones** tocadas
+   (no los dígitos) → `token_mfa` (2 min) y `requiere_enrolar_totp`.
+3. Si `requiere_enrolar_totp`: `POST /api/v1/auth/mfa/totp/enrolar` con
+   `Authorization: Bearer <token_mfa>` → QR para Google Authenticator.
+4. `POST /api/v1/auth/mfa/totp` con el código y el mismo header → `access_token` (15 min).
+5. Todas las demás rutas: `Authorization: Bearer <access_token>`. Tras 5 min sin peticiones la
+   sesión muere (401) aunque el JWT siga vigente. `POST /api/v1/auth/logout` la cierra.
+
+Errores: 401 credenciales o token, 400 teclado vencido, 403 bloqueado 30 min tras 3 fallos
+(clave o TOTP), 409 TOTP ya enrolado, 429 más de 5 intentos por minuto.
+
+## Endpoints mock
+
+Cuentas, tarjetas, transferencias, chat, asesor, admin, `dispositivos` y `biometria/*` aún
+devuelven datos fijos (`app/mocks.py`), pero **todos menos `biometria/*` exigen sesión**. En el
+chat, un mensaje con "bloque" genera una acción pendiente, uno con "asesor" genera una derivación
+y cualquier otro responde el saldo.
 
 Los montos (`saldo`, `monto`) viajan como **texto** (`"4850.75"`), no como número, para no perder
 centavos por redondeo de `float`.

@@ -17,9 +17,21 @@ class Settings(BaseSettings):
     database_url_pruebas: str | None = None
     clave_cifrado_b64: str = Field(repr=False)
     clave_hmac_b64: str = Field(repr=False)
+    jwt_secreto_b64: str = Field(repr=False)
+    redis_url: str = "redis://localhost:6379/0"
     cors_origenes: str = "http://localhost:5173"
 
-    @field_validator("clave_cifrado_b64", "clave_hmac_b64")
+    # RNF-03: tiempos de vida y límites de la autenticación
+    vida_token_s: int = 900
+    vida_token_mfa_s: int = 120
+    inactividad_s: int = 300
+    vida_teclado_s: int = 120
+    vida_totp_pendiente_s: int = 600
+    max_intentos: int = 3
+    bloqueo_min: int = 30
+    limite_login: str = "5/minute"
+
+    @field_validator("clave_cifrado_b64", "clave_hmac_b64", "jwt_secreto_b64")
     @classmethod
     def validar_clave(cls, valor: str) -> str:
         if len(base64.b64decode(valor, validate=True)) != LONGITUD_CLAVE_AES:
@@ -33,6 +45,10 @@ class Settings(BaseSettings):
     @property
     def clave_hmac(self) -> bytes:
         return base64.b64decode(self.clave_hmac_b64)
+
+    @property
+    def jwt_secreto(self) -> bytes:
+        return base64.b64decode(self.jwt_secreto_b64)
 
     @property
     def lista_cors(self) -> list[str]:

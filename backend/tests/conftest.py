@@ -17,6 +17,8 @@ URL_PRUEBAS = os.environ.get(
 os.environ["DATABASE_URL"] = URL_PRUEBAS
 os.environ["CLAVE_CIFRADO_B64"] = base64.b64encode(b"c" * 32).decode()
 os.environ["CLAVE_HMAC_B64"] = base64.b64encode(b"h" * 32).decode()
+os.environ["JWT_SECRETO_B64"] = base64.b64encode(b"j" * 32).decode()
+os.environ["REDIS_URL"] = os.environ.get("REDIS_URL_PRUEBAS", "redis://localhost:6379/15")
 os.environ["CORS_ORIGENES"] = "http://localhost:5173,https://localhost"
 
 import asyncpg  # noqa: E402
@@ -24,7 +26,7 @@ import pytest  # noqa: E402
 from alembic import command  # noqa: E402
 from alembic.config import Config  # noqa: E402
 from httpx import ASGITransport, AsyncClient  # noqa: E402
-from sqlalchemy import text  # noqa: E402
+from sqlalchemy import select, text  # noqa: E402
 from sqlalchemy.engine import make_url  # noqa: E402
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine  # noqa: E402
 
@@ -79,8 +81,37 @@ async def sesion(motor_pruebas) -> AsyncIterator[AsyncSession]:
 
 
 @pytest.fixture
-async def cliente_http() -> AsyncIterator[AsyncClient]:
+async def redis_pruebas() -> AsyncIterator:
+    """Redis de pruebas (base 15) vacío antes y después de cada prueba."""
+    from app.redis_cliente import get_redis
+
+    redis = get_redis()
+    await redis.flushdb()
+    yield redis
+    await redis.flushdb()
+
+
+@pytest.fixture
+async def cliente_http(redis_pruebas) -> AsyncIterator[AsyncClient]:
     from app.main import app
 
     async with AsyncClient(transport=ASGITransport(app=app), base_url="http://prueba") as cliente:
         yield cliente
+
+
+@pytest.fixture
+async def token_sesion(sesion, redis_pruebas) -> str:
+    """Banco sembrado + sesión válida de Carlos creada directamente (sin pasar por el TOTP)."""
+    from app.models import Cliente
+    from app.services.sesiones import crear_sesion
+    from scripts.semilla import sembrar
+
+    await sembrar(sesion)
+    id_carlos = await sesion.scalar(select(Cliente.id_cliente).where(Cliente.nombres == "Carlos"))
+    return (await crear_sesion(sesion, redis_pruebas, id_carlos, "totp")).token
+
+
+@pytest.fixture
+async def cliente_con_sesion(cliente_http, token_sesion) -> AsyncClient:
+    cliente_http.headers["Authorization"] = f"Bearer {token_sesion}"
+    return cliente_http

@@ -35,3 +35,4 @@ addopts = "--cov=app --cov-report=term-missing --cov-fail-under=80"
 [tool.coverage.run]
 branch = true
 source = ["app"]
+concurrency = ["greenlet", "thread"]  # SQLAlchemy async ejecuta código en greenlets

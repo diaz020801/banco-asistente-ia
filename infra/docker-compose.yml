@@ -1,6 +1,6 @@
-# Servicios de desarrollo. Por ahora solo PostgreSQL 16 + pgvector.
-# Redis, Caddy y el backend se agregan en la capa 7.
-#   docker compose -f infra/docker-compose.yml up -d db
+# Servicios de desarrollo: PostgreSQL 16 + pgvector y Redis.
+# Caddy y el backend se agregan en la capa 7.
+#   docker compose -f infra/docker-compose.yml up -d db redis
 services:
   db:
     image: pgvector/pgvector:pg16
@@ -15,6 +15,20 @@ services:
       - banco_db_datos:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U banco -d banco"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # Inactividad de sesión, teclados, TOTP pendientes y límite de intentos (RNF-03).
+  # Sin persistencia: si Redis se reinicia, todas las sesiones mueren (es lo seguro).
+  redis:
+    image: redis:7-alpine
+    container_name: banco_redis
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
       interval: 5s
       timeout: 3s
       retries: 10

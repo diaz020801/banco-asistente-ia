@@ -13,6 +13,7 @@ def crear(**cambios) -> Settings:
         "database_url": "postgresql+asyncpg://u:p@localhost/db",
         "clave_cifrado_b64": CLAVE_VALIDA,
         "clave_hmac_b64": CLAVE_VALIDA,
+        "jwt_secreto_b64": CLAVE_VALIDA,
     } | cambios
     return Settings(_env_file=None, **valores)
 
@@ -31,6 +32,7 @@ def test_claves_y_cors_se_decodifican():
     ajustes = crear(cors_origenes=" http://localhost:5173 , https://localhost ,")
     assert ajustes.clave_cifrado == b"k" * 32
     assert ajustes.clave_hmac == b"k" * 32
+    assert ajustes.jwt_secreto == b"k" * 32
     assert ajustes.lista_cors == ["http://localhost:5173", "https://localhost"]
 
 

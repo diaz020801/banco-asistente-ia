@@ -16,13 +16,20 @@ class LoginCrear(EsquemaEntrada):
     tipo_documento: Literal["DNI", "CE", "RUC"]
     documento: Annotated[str, StringConstraints(pattern=r"^\d{8,12}$")]
     numero_tarjeta: Annotated[str, StringConstraints(pattern=r"^\d{13,19}$")]
-    clave: Annotated[str, StringConstraints(pattern=r"^\d{6}$")]
     id_teclado: uuid.UUID
+    posiciones: list[Annotated[int, Field(ge=0, le=9)]] = Field(
+        min_length=6,
+        max_length=6,
+        description="Posiciones tocadas en el teclado aleatorio (0-9), no los dígitos",
+    )
 
 
 class LoginSalida(EsquemaSalida):
     token_mfa: str = Field(description="Token temporal: solo sirve para completar el MFA")
     metodos_mfa: list[Literal["totp", "biometria"]]
+    requiere_enrolar_totp: bool = Field(
+        description="True si el cliente aún no tiene TOTP: debe llamar a /mfa/totp/enrolar"
+    )
     expira_en_s: int
 
 

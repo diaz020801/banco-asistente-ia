@@ -10,3 +10,8 @@ pgvector==0.5.1
 sse-starlette==3.5.0
 cryptography==50.0.2
 pwdlib[argon2]==0.3.1
+PyJWT==2.15.1
+pyotp==2.10.0
+qrcode[png]==8.2
+slowapi==0.1.10
+redis==8.1.0
