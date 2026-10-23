@@ -27,5 +27,7 @@ EXPOSE 8000
 HEALTHCHECK --interval=10s --timeout=3s --retries=6 \
     CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"
 
-# Migraciones al arrancar; --proxy-headers para ver la IP real detrás de Caddy (slowapi, bitácora).
-CMD ["sh", "-c", "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000 --proxy-headers --forwarded-allow-ips='*'"]
+# Migraciones al arrancar; --proxy-headers para ver la IP real detrás de Caddy (slowapi, bitácora);
+# --no-access-log porque el log de uvicorn escribe la query string (puede traer un CCI): el log
+# por petición lo hace app/middleware/trace.py, sin datos personales.
+CMD ["sh", "-c", "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000 --proxy-headers --forwarded-allow-ips='*' --no-access-log"]

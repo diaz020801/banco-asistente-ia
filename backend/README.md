@@ -23,7 +23,8 @@ python -m scripts.semilla
 python -m scripts.cargar_rag
 
 # 5. Levantar la API → http://127.0.0.1:8000/docs
-uvicorn app.main:app --reload
+#    (--no-access-log: el log de uvicorn escribe la query, que puede traer un CCI)
+uvicorn app.main:app --reload --no-access-log
 ```
 
 ## Datos de prueba (ficticios, los carga `scripts/semilla.py`)
@@ -203,13 +204,20 @@ python ..\qa\probar_tls.py --guardar                         # evidencia de TLS 
   guarda en el volumen `caddy_datos`: si se borra el volumen, hay que exportarla de nuevo.
 - Plan B: Cloudflare Tunnel (el TLS termina en Cloudflare; hay que explicarlo en el informe).
 
-## Calidad
+## Calidad (la misma puerta que el CI, sección 13.3)
 
 ```powershell
-ruff check .
-ruff format --check .
-pytest
+ruff check . ..\qa
+ruff format --check . ..\qa
+xenon --max-absolute B --max-modules A --max-average A app scripts   # complejidad ≤ 10
+bandit -r app scripts --severity-level medium -q
+pip-audit -r requirements.txt
+pytest                                                                # cobertura ≥ 80 %
 ```
+
+Logs: JSON por línea con `trace_id`, una línea por petición (ruta sin query, IP como HMAC) y
+eventos de chat y autenticación, **sin datos personales** (`app/logs.py`;
+prueba: `tests/rnf/test_rnf02_logs.py`).
 
 `pytest` usa la base `banco_pruebas` (variable `DATABASE_URL_PRUEBAS`), la crea si no existe y la
 deja vacía al terminar. Nunca toca la base de desarrollo ni Supabase.

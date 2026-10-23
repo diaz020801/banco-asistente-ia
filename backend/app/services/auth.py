@@ -14,6 +14,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.config import get_settings
+from app.logs import log
 from app.models import Cliente, Credencial
 from app.schemas.auth import LoginCrear
 from app.seguridad.cifrado import hmac_busqueda
@@ -93,8 +94,14 @@ async def registrar_fallo(
         credencial.intentos_fallidos = 0
         credencial.bloqueado_hasta = ahora() + timedelta(minutes=ajustes.bloqueo_min)
         await db.commit()
+        log.warning("acceso_bloqueado", id_credencial=str(credencial.id_credencial))
         raise CuentaBloqueadaError(credencial.bloqueado_hasta)
     await db.commit()
+    log.warning(
+        "acceso_fallido",
+        id_credencial=str(credencial.id_credencial),
+        intentos=credencial.intentos_fallidos,
+    )
     raise CredencialesInvalidasError(mensaje)
 
 

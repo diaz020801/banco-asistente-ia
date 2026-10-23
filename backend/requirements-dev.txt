@@ -4,3 +4,8 @@ pytest==9.1.1
 pytest-asyncio==1.4.0
 pytest-cov==7.1.0
 ruff==0.17.2
+# Puerta de calidad (sección 13.3): complejidad ≤ 10, seguridad y dependencias vulnerables
+radon==6.0.1
+xenon==0.9.3
+bandit==1.9.4
+pip-audit==2.10.1

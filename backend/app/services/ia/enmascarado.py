@@ -89,20 +89,22 @@ def _contadores_iniciales(texto: str) -> dict[str, int]:
     return contadores
 
 
-def hallazgos(texto: str) -> list[Hallazgo]:
+def hallazgos(texto: str, con_presidio: bool = True) -> list[Hallazgo]:
     encontrados = _por_regex(texto)
-    if get_settings().enmascarado_presidio:
+    if con_presidio and get_settings().enmascarado_presidio:
         encontrados += analizar(texto)
     return _sin_solapamientos(_sin_marcadores(texto, encontrados))
 
 
-def enmascarar(texto: str) -> TextoEnmascarado:
+def enmascarar(texto: str, con_presidio: bool = True) -> TextoEnmascarado:
+    """`con_presidio=False` solo para los logs: es la red de seguridad final, y los logs nunca
+    llevan el texto del cliente (solo métricas e identificadores)."""
     resultado = TextoEnmascarado(texto)
     contadores = _contadores_iniciales(texto)
     por_valor: dict[str, str] = {}
     partes: list[str] = []
     cursor = 0
-    for h in hallazgos(texto):
+    for h in hallazgos(texto, con_presidio):
         valor = texto[h.inicio : h.fin]
         if valor not in por_valor:
             contadores[h.tipo] = contadores.get(h.tipo, 0) + 1

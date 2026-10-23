@@ -14,6 +14,7 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 
     entorno: str = "desarrollo"
+    log_nivel: str = "INFO"
     database_url: str
     database_url_pruebas: str | None = None
     # Caché de consultas preparadas de asyncpg. Poner 0 SOLO con el pooler de Supabase en modo

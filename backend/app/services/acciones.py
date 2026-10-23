@@ -19,6 +19,7 @@ from redis.asyncio import Redis
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.logs import log
 from app.models import AccionPendiente, Conversacion
 from app.schemas.chat import AccionSalida
 from app.schemas.comunes import PruebaMFA
@@ -143,6 +144,7 @@ async def ejecutar_accion(
         ip,
     )
     await db.commit()
+    log.info("accion_confirmada", id_accion=str(id_accion), tipo=accion.tipo)
     return AccionSalida(
         id_accion=accion.id_accion, tipo=accion.tipo, estado=accion.estado, resultado=resultado
     )

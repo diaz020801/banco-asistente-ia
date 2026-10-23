@@ -28,8 +28,10 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database import SesionLocal
+from app.logs import log
 from app.models import Asesor, Conversacion, Derivacion, Mensaje, ModeloIA
 from app.schemas.cuentas import CuentaSalida
+from app.schemas.tarjetas import TarjetaSalida
 from app.services import acciones, cuentas, tarjetas, transferencias
 from app.services.errores import NoEncontradoError
 from app.services.ia import cache, plantillas, rag
@@ -146,22 +148,30 @@ def _ultimos4_pedidos(ctx: Contexto) -> str | None:
     return None
 
 
-async def _bloqueo(ctx: Contexto) -> Plan:
-    activas = [
+async def _tarjetas_elegibles(ctx: Contexto) -> list[TarjetaSalida]:
+    """Tarjetas activas del cliente; si mencionó los últimos 4 dígitos, solo esa."""
+    pedidos = _ultimos4_pedidos(ctx)
+    return [
         t
         for t in await tarjetas.listar_tarjetas(ctx.db, ctx.entrada.id_cliente)
-        if t.estado == "activa"
+        if t.estado == "activa" and (pedidos is None or t.ultimos4 == pedidos)
     ]
-    pedidos = _ultimos4_pedidos(ctx)
-    elegibles = [t for t in activas if pedidos is None or t.ultimos4 == pedidos]
+
+
+def _tipo_de_bloqueo(texto: str) -> str:
+    definitivo = any(p in normalizar(texto) for p in ("definitiv", "permanente"))
+    return "bloqueada" if definitivo else "bloqueo_temporal"
+
+
+async def _bloqueo(ctx: Contexto) -> Plan:
+    elegibles = await _tarjetas_elegibles(ctx)
     if not elegibles:
         return ctx.plan(plantillas.sin_tarjeta_activa())
     if len(elegibles) > 1:
         return ctx.plan(plantillas.elegir_tarjeta([t.ultimos4 for t in elegibles]))
 
     tarjeta = elegibles[0]
-    definitivo = any(p in normalizar(ctx.texto) for p in ("definitiv", "permanente"))
-    tipo = "bloqueada" if definitivo else "bloqueo_temporal"
+    tipo = _tipo_de_bloqueo(ctx.texto)
     accion = await acciones.crear_accion_pendiente(
         ctx.db,
         ctx.entrada.id_conversacion,
@@ -460,6 +470,16 @@ async def _atender(
     respuesta = "".join(partes)
     await _guardar(db, entrada, enmascarado.texto, plan, respuesta, ttft_ms, total_ms)
     await _guardar_en_cache(servicios, plan, respuesta)
+    log.info(  # solo métricas: nunca el texto del cliente ni la respuesta
+        "chat_respuesta",
+        intencion=plan.intencion,
+        confianza=plan.confianza,
+        origen=plan.origen,
+        modelo=modelo.color,
+        ttft_ms=ttft_ms,
+        latencia_ms=total_ms,
+        fuentes=len(plan.fuentes),
+    )
     yield evento(
         "done",
         {

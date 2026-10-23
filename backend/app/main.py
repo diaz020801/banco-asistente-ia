@@ -11,6 +11,7 @@ from slowapi.errors import RateLimitExceeded
 
 from app.config import get_settings
 from app.limitador import limitador
+from app.logs import configurar_logs
 from app.middleware.trace import TraceIdMiddleware
 from app.redis_cliente import get_redis
 from app.routers import admin, asesor, auth, chat, cuentas, tarjetas, transferencias
@@ -42,6 +43,7 @@ async def manejar_error_auth(request: Request, error: AutenticacionError) -> JSO
 
 
 def crear_app() -> FastAPI:
+    configurar_logs()
     app = FastAPI(
         title="Banco Amazónico: asistente virtual con IA",
         version="0.1.0",
