@@ -166,9 +166,19 @@ sin Presidio se filtraba el 16,4 %).
   es la misma llamada. El evento `meta` del chat indica qué modelo respondió.
 - Evidencia: `python ..\qa\medir_rnf04_bluegreen.py --guardar`.
 
-## Endpoints mock
+## Asesor humano (B2-12)
 
-- **Asesor:** datos fijos (`app/mocks.py`), pero exige sesión. Se reemplaza en la capa 6.
+Cuando la confianza es < 0,80 la conversación se deriva y deja de pasar por la IA. Rutas con
+sesión **y** header `X-Asesor-Key` (`ASESOR_CLAVE_B64`; limitación: clave compartida):
+
+- `GET /asesor/derivaciones[?estado=pendiente|atendida|cerrada]`: sin filtro, las abiertas, con
+  el historial **enmascarado** de cada conversación.
+- `POST /asesor/derivaciones/{id}/mensajes`: el cliente lo ve en `GET /chat/conversaciones/{id}`
+  (también se enmascara lo que escribe el asesor).
+- `POST /asesor/derivaciones/{id}/cerrar` (**nuevo**, no estaba en la sección 9): la conversación
+  vuelve al asistente. 409 si ya estaba cerrada.
+
+Ya no queda ningún endpoint mock.
 
 Los montos (`saldo`, `monto`) viajan como **texto** (`"4850.75"`), no como número, para no perder
 centavos por redondeo de `float`.

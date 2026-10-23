@@ -24,6 +24,8 @@ class Settings(BaseSettings):
     jwt_secreto_b64: str = Field(repr=False)
     # Header X-Admin-Key de las rutas /admin (RNF-04). Sin configurar: /admin queda cerrado.
     admin_clave_b64: str | None = Field(default=None, repr=False)
+    # Header X-Asesor-Key de la bandeja del asesor humano. Sin configurar: /asesor queda cerrado.
+    asesor_clave_b64: str | None = Field(default=None, repr=False)
     redis_url: str = "redis://localhost:6379/0"
     cors_origenes: str = "http://localhost:5173"
     # Segundo motor de enmascarado (Presidio + spaCy). Desactivarlo solo para depurar.
@@ -55,7 +57,10 @@ class Settings(BaseSettings):
     bloqueo_min: int = 30
     limite_login: str = "5/minute"
 
-    @field_validator("clave_cifrado_b64", "clave_hmac_b64", "jwt_secreto_b64", "admin_clave_b64")
+    @field_validator(
+        "clave_cifrado_b64", "clave_hmac_b64", "jwt_secreto_b64", "admin_clave_b64",
+        "asesor_clave_b64",
+    )  # fmt: skip
     @classmethod
     def validar_clave(cls, valor: str | None) -> str | None:
         if valor is None:

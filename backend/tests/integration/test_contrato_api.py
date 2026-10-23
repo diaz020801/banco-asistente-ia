@@ -1,23 +1,12 @@
-"""Contrato de la API (sección 9) contra los endpoints mock, ya con sesión válida."""
+"""Contrato general de la API (sección 9): salud, formato SSE del chat y CORS."""
 
-import json
 import uuid
 
 import pytest
 
-from app import mocks
+from tests.ayudas import API, eventos_sse
 
-API = "/api/v1"
-TOTP = {"metodo": "totp", "codigo_totp": "123456"}
 ID_INEXISTENTE = str(uuid.uuid4())
-
-
-def eventos_sse(cuerpo: str) -> list[tuple[str, dict]]:
-    eventos = []
-    for bloque in cuerpo.replace("\r\n", "\n").strip().split("\n\n"):
-        campos = dict(linea.split(": ", 1) for linea in bloque.split("\n") if ": " in linea)
-        eventos.append((campos["event"], json.loads(campos["data"])))
-    return eventos
 
 
 async def test_health(cliente_con_sesion):
@@ -60,17 +49,6 @@ async def test_chat_conversacion_inexistente(cliente_con_sesion):
     assert (await cliente_con_sesion.get(ruta)).status_code == 404
     mensaje = await cliente_con_sesion.post(f"{ruta}/mensajes", json={"contenido": "hola"})
     assert mensaje.status_code == 404
-
-
-async def test_asesor(cliente_con_sesion):
-    derivaciones = (await cliente_con_sesion.get(f"{API}/asesor/derivaciones")).json()
-    assert derivaciones[0]["estado"] == "pendiente"
-
-    ruta = f"{API}/asesor/derivaciones/{mocks.ID_DERIVACION}/mensajes"
-    respuesta = await cliente_con_sesion.post(ruta, json={"contenido": "Hola, soy Martín"})
-    assert respuesta.status_code == 201 and respuesta.json()["rol"] == "asesor"
-    otra = f"{API}/asesor/derivaciones/{ID_INEXISTENTE}/mensajes"
-    assert (await cliente_con_sesion.post(otra, json={"contenido": "x"})).status_code == 404
 
 
 async def test_cors_permite_solo_el_frontend(cliente_con_sesion):

@@ -46,8 +46,8 @@ def crear_app() -> FastAPI:
         title="Banco Amazónico: asistente virtual con IA",
         version="0.1.0",
         description=(
-            "Banco emulado (datos de prueba) con asistente de IA local. Todo es real salvo la "
-            "bandeja del asesor (mock hasta la capa 6). Todas las rutas de datos exigen sesión."
+            "Banco emulado (datos de prueba) con asistente de IA local (Ollama), RAG sobre los "
+            "documentos oficiales y asesor humano. Todas las rutas de datos exigen sesión."
         ),
         lifespan=ciclo_de_vida,
     )

@@ -106,17 +106,30 @@ async def usuario_actual(sesion: SesionActual = Depends(sesion_actual)) -> Clien
 class NoAutorizadoError(AutenticacionError):
     status_code = 403
 
-    def __init__(self) -> None:
-        super().__init__("Se requiere la clave de administrador")
+    def __init__(self, rol: str) -> None:
+        super().__init__(f"Se requiere la clave de {rol}")
+
+
+def _verificar_clave(configurada: str | None, recibida: str | None, rol: str) -> None:
+    """Limitación del banco emulado: clave compartida por rol, no un usuario por persona.
+    Sin la clave configurada en el .env, nadie entra."""
+    if configurada is None or recibida is None or not hmac.compare_digest(recibida, configurada):
+        raise NoAutorizadoError(rol)
 
 
 async def admin_actual(
     cliente: Cliente = Depends(usuario_actual),
     x_admin_key: str | None = Header(default=None),
 ) -> Cliente:
-    """Sesión válida + X-Admin-Key. Limitación del banco emulado: es una clave compartida, no un
-    rol por usuario. Sin ADMIN_CLAVE_B64 configurada, nadie entra."""
-    clave = get_settings().admin_clave_b64
-    if clave is None or x_admin_key is None or not hmac.compare_digest(x_admin_key, clave):
-        raise NoAutorizadoError()
+    """Sesión válida + X-Admin-Key (cambio Blue-Green del modelo)."""
+    _verificar_clave(get_settings().admin_clave_b64, x_admin_key, "administrador")
+    return cliente
+
+
+async def asesor_actual(
+    cliente: Cliente = Depends(usuario_actual),
+    x_asesor_key: str | None = Header(default=None),
+) -> Cliente:
+    """Sesión válida + X-Asesor-Key (bandeja del asesor humano)."""
+    _verificar_clave(get_settings().asesor_clave_b64, x_asesor_key, "asesor")
     return cliente
