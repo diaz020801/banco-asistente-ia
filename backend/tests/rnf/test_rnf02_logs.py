@@ -80,3 +80,11 @@ def test_filtro_enmascara_textos_y_omite_campos_sensibles():
     assert "[DNI_1]" in limpio["detalle"]
     assert limpio["contenido"] == limpio["clave"] == "[omitido]"
     assert limpio["monto"] == 100
+
+
+def test_campos_del_servidor_no_se_enmascaran_pero_el_resto_si():
+    # Regresión: un trace_id hex con 8 dígitos seguidos se enmascaraba como DNI.
+    evento = {"trace_id": "ca3196c416454305b85bff46984ce647", "detalle": f"dni {DATOS['dni']}"}
+    limpio = _sin_datos_personales(None, "info", evento)
+    assert limpio["trace_id"] == evento["trace_id"]
+    assert DATOS["dni"] not in limpio["detalle"]

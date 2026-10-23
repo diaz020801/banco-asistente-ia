@@ -1,6 +1,6 @@
 # RAG: calibración de la distancia máxima (bge-m3)
 
-Fecha: 2026-10-23 10:26 · umbral configurado: 0.41
+Fecha: 2026-10-23 11:13 · umbral configurado: 0.41
 
 | Grupo | Distancia | ¿Pasa el umbral? | ¿Fragmento correcto? | Pregunta |
 |---|---|---|---|---|

@@ -19,6 +19,9 @@ CAMPOS_OMITIDOS = {
     "contenido", "texto", "mensaje_cliente", "entidades", "clave", "codigo", "codigo_totp",
     "firma", "documento", "numero_tarjeta", "cci", "token", "authorization", "password",
 }  # fmt: skip
+# Los genera el servidor (hex aleatorio, hash, fecha): no traen datos del cliente y el enmascarado
+# los rompería (un trace_id con 8 dígitos seguidos parece un DNI).
+CAMPOS_DEL_SERVIDOR = {"trace_id", "ip_hash", "timestamp", "level"}
 
 
 def _sin_datos_personales(_logger: Any, _metodo: str, evento: dict[str, Any]) -> dict[str, Any]:
@@ -26,7 +29,7 @@ def _sin_datos_personales(_logger: Any, _metodo: str, evento: dict[str, Any]) ->
     for clave, valor in evento.items():
         if clave.lower() in CAMPOS_OMITIDOS:
             limpio[clave] = "[omitido]"
-        elif isinstance(valor, str):
+        elif isinstance(valor, str) and clave not in CAMPOS_DEL_SERVIDOR:
             limpio[clave] = enmascarar(valor, con_presidio=False).texto
         else:
             limpio[clave] = valor
