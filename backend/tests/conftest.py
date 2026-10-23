@@ -1,0 +1,86 @@
+"""Configuración común de las pruebas.
+
+Las variables de entorno se fijan ANTES de importar la app: las pruebas nunca usan la base de
+desarrollo ni las claves del .env. La base de pruebas se crea si no existe y se migra con Alembic.
+"""
+
+import asyncio
+import base64
+import os
+from collections.abc import AsyncIterator
+from pathlib import Path
+
+URL_PRUEBAS = os.environ.get(
+    "DATABASE_URL_PRUEBAS",
+    "postgresql+asyncpg://banco:banco_local@localhost:5432/banco_pruebas",
+)
+os.environ["DATABASE_URL"] = URL_PRUEBAS
+os.environ["CLAVE_CIFRADO_B64"] = base64.b64encode(b"c" * 32).decode()
+os.environ["CLAVE_HMAC_B64"] = base64.b64encode(b"h" * 32).decode()
+os.environ["CORS_ORIGENES"] = "http://localhost:5173,https://localhost"
+
+import asyncpg  # noqa: E402
+import pytest  # noqa: E402
+from alembic import command  # noqa: E402
+from alembic.config import Config  # noqa: E402
+from httpx import ASGITransport, AsyncClient  # noqa: E402
+from sqlalchemy import text  # noqa: E402
+from sqlalchemy.engine import make_url  # noqa: E402
+from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine  # noqa: E402
+
+from app.models import Base  # noqa: E402
+
+RAIZ_BACKEND = Path(__file__).resolve().parents[1]
+
+
+def config_alembic() -> Config:
+    config = Config(str(RAIZ_BACKEND / "alembic.ini"))
+    config.set_main_option("script_location", str(RAIZ_BACKEND / "alembic"))
+    config.attributes["url"] = URL_PRUEBAS
+    return config
+
+
+async def crear_base_si_no_existe() -> None:
+    url = make_url(URL_PRUEBAS)
+    conexion = await asyncpg.connect(
+        user=url.username, password=url.password, host=url.host, port=url.port, database="postgres"
+    )
+    try:
+        existe = await conexion.fetchval(
+            "SELECT 1 FROM pg_database WHERE datname = $1", url.database
+        )
+        if not existe:
+            await conexion.execute(f'CREATE DATABASE "{url.database}"')
+    finally:
+        await conexion.close()
+
+
+@pytest.fixture(scope="session")
+async def motor_pruebas() -> AsyncIterator:
+    await crear_base_si_no_existe()
+    config = config_alembic()
+    # Alembic corre su propio event loop: se ejecuta en otro hilo.
+    await asyncio.to_thread(command.downgrade, config, "base")
+    await asyncio.to_thread(command.upgrade, config, "head")
+    motor = create_async_engine(URL_PRUEBAS, connect_args={"statement_cache_size": 0})
+    yield motor
+    await motor.dispose()
+
+
+@pytest.fixture
+async def sesion(motor_pruebas) -> AsyncIterator[AsyncSession]:
+    """Sesión limpia: al terminar la prueba se vacían todas las tablas."""
+    fabrica = async_sessionmaker(motor_pruebas, expire_on_commit=False)
+    async with fabrica() as sesion:
+        yield sesion
+    tablas = ", ".join(f'"{t.name}"' for t in Base.metadata.sorted_tables)
+    async with motor_pruebas.begin() as conexion:
+        await conexion.execute(text(f"TRUNCATE {tablas} CASCADE"))
+
+
+@pytest.fixture
+async def cliente_http() -> AsyncIterator[AsyncClient]:
+    from app.main import app
+
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://prueba") as cliente:
+        yield cliente

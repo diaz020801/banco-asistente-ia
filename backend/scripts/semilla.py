@@ -1,0 +1,225 @@
+"""Carga datos de prueba del banco. Es idempotente: correrlo dos veces no duplica nada.
+
+Uso (desde backend/):  python -m scripts.semilla
+
+Todos los datos son ficticios. Las credenciales de prueba están en backend/README.md.
+"""
+
+import asyncio
+import random
+from dataclasses import dataclass
+from datetime import UTC, datetime, timedelta
+from decimal import Decimal
+
+from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.models import Asesor, Cliente, Credencial, Cuenta, ModeloIA, Movimiento, Tarjeta
+from app.seguridad.cifrado import cifrar, hmac_busqueda
+from app.seguridad.claves import hashear_clave
+
+MOVIMIENTOS_POR_CLIENTE = 50
+CLAVE_PRUEBA = "123456"
+CREADO_POR = "semilla"
+CENTAVOS = Decimal("0.01")
+
+DESCRIPCIONES_CARGO = [
+    ("Compra Plaza Vea", "tarjeta"),
+    ("Compra Tottus", "tarjeta"),
+    ("Pago Luz del Sur", "app"),
+    ("Pago Sedapal", "app"),
+    ("Recarga Claro", "app"),
+    ("Retiro cajero", "cajero"),
+    ("Yape a contacto", "app"),
+]
+DESCRIPCIONES_ABONO = [
+    ("Pago de haberes", "transferencia"),
+    ("Depósito en ventanilla", "agencia"),
+    ("Transferencia recibida", "transferencia"),
+]
+
+
+@dataclass(frozen=True)
+class ClientePrueba:
+    tipo_documento: str
+    documento: str
+    nombres: str
+    apellidos: str
+    email: str
+    telefono: str
+    prefijo_tarjeta: str
+    cuenta_pen: str
+    cuenta_usd: str
+    saldo_pen: Decimal
+    saldo_usd: Decimal
+
+
+CLIENTES = [
+    ClientePrueba(
+        "DNI", "45678912", "Carlos", "Quispe Mamani", "carlos.quispe@example.com",
+        "987654321", "455789123456789", "193-45678912-0-35", "193-98765432-1-07",
+        Decimal("4850.75"), Decimal("1200.00"),
+    ),
+    ClientePrueba(
+        "DNI", "70123456", "Ana María", "Rojas Torres", "ana.rojas@example.com",
+        "912345678", "455789555512345", "193-11223344-0-12", "193-55667788-1-90",
+        Decimal("12340.10"), Decimal("350.00"),
+    ),
+    ClientePrueba(
+        "CE", "001234567", "Luis", "Huamán Ccori", "luis.huaman@example.com",
+        "956789123", "455789777798765", "193-22446688-0-41", "193-13579246-1-58",
+        Decimal("980.40"), Decimal("0.00"),
+    ),
+]  # fmt: skip
+
+
+def digito_luhn(parcial: str) -> str:
+    """Dígito verificador para que el número de tarjeta pase el algoritmo de Luhn."""
+    total = 0
+    for i, caracter in enumerate(reversed(parcial)):
+        digito = int(caracter)
+        if i % 2 == 0:
+            digito *= 2
+            digito = digito - 9 if digito > 9 else digito
+        total += digito
+    return str((10 - total % 10) % 10)
+
+
+def numero_tarjeta(prefijo: str) -> str:
+    return prefijo + digito_luhn(prefijo)
+
+
+def cci_de(numero_cuenta: str) -> str:
+    """CCI de 20 dígitos: 002 (banco) + 193 (agencia) + 12 dígitos de la cuenta + 2 de control."""
+    digitos = numero_cuenta.replace("-", "")
+    return f"002193{digitos[3:]}"[:18].ljust(18, "0") + digitos[-2:]
+
+
+def generar_movimientos(saldo_final: Decimal, semilla: int) -> list[dict]:
+    """Movimientos hacia atrás desde el saldo final, para que saldo_resultante cuadre.
+
+    Al retroceder, un abono baja el saldo anterior: solo se genera si alcanza el saldo.
+    """
+    azar = random.Random(semilla)
+    ahora = datetime.now(UTC)
+    saldo = saldo_final
+    movimientos = []
+    for i in range(MOVIMIENTOS_POR_CLIENTE):
+        es_abono = azar.random() < 0.25 and saldo > Decimal("300")
+        catalogo = DESCRIPCIONES_ABONO if es_abono else DESCRIPCIONES_CARGO
+        descripcion, canal = azar.choice(catalogo)
+        tope = min(Decimal("2500"), saldo) if es_abono else Decimal("400")
+        monto = (Decimal(azar.uniform(5, float(tope)))).quantize(CENTAVOS)
+        movimientos.append(
+            {
+                "tipo": "abono" if es_abono else "cargo",
+                "monto": monto,
+                "descripcion": descripcion,
+                "canal": canal,
+                "saldo_resultante": saldo,
+                "created_at": ahora - timedelta(days=i, hours=azar.randint(0, 12)),
+            }
+        )
+        saldo = saldo - monto if es_abono else saldo + monto
+    return movimientos
+
+
+async def sembrar_cliente(sesion: AsyncSession, datos: ClientePrueba, indice: int) -> bool:
+    documento_hash = hmac_busqueda(datos.documento)
+    existe = await sesion.scalar(select(Cliente).where(Cliente.documento_hash == documento_hash))
+    if existe is not None:
+        return False
+
+    cliente = Cliente(
+        tipo_documento=datos.tipo_documento,
+        documento_cifrado=cifrar(datos.documento),
+        documento_hash=documento_hash,
+        nombres=datos.nombres,
+        apellidos=datos.apellidos,
+        email=datos.email,
+        telefono=datos.telefono,
+        created_by=CREADO_POR,
+    )
+    sesion.add(cliente)
+    await sesion.flush()
+
+    pan = numero_tarjeta(datos.prefijo_tarjeta)
+    cuenta_pen = _cuenta(cliente, "Cuenta Simple Soles", "PEN", datos.cuenta_pen, datos.saldo_pen)
+    cuenta_usd = _cuenta(cliente, "Cuenta Simple Dólares", "USD", datos.cuenta_usd, datos.saldo_usd)
+    sesion.add_all([cuenta_pen, cuenta_usd])
+    await sesion.flush()
+
+    sesion.add_all(
+        [
+            Credencial(
+                id_cliente=cliente.id_cliente,
+                tarjeta_hash=hmac_busqueda(pan),
+                clave_hash=hashear_clave(CLAVE_PRUEBA),
+                created_by=CREADO_POR,
+            ),
+            Tarjeta(
+                id_cuenta=cuenta_pen.id_cuenta,
+                ultimos4=pan[-4:],
+                pan_hash=hmac_busqueda(pan),
+                created_by=CREADO_POR,
+            ),
+        ]
+    )
+    sesion.add_all(
+        Movimiento(id_cuenta=cuenta_pen.id_cuenta, created_by=CREADO_POR, **movimiento)
+        for movimiento in generar_movimientos(datos.saldo_pen, semilla=indice)
+    )
+    return True
+
+
+def _cuenta(cliente: Cliente, nombre: str, moneda: str, numero: str, saldo: Decimal) -> Cuenta:
+    return Cuenta(
+        id_cliente=cliente.id_cliente,
+        tipo="ahorro",
+        nombre=nombre,
+        moneda=moneda,
+        numero=numero,
+        cci=cci_de(numero),
+        saldo=saldo,
+        created_by=CREADO_POR,
+    )
+
+
+async def sembrar_catalogos(sesion: AsyncSession) -> None:
+    """Asesor de la derivación y los dos modelos Blue-Green (azul activo)."""
+    if await sesion.scalar(select(Asesor).where(Asesor.nombres == "Martín Alvarado")) is None:
+        sesion.add(
+            Asesor(nombres="Martín Alvarado", especialidad="Banca personal", created_by=CREADO_POR)
+        )
+    colores = set(await sesion.scalars(select(ModeloIA.color)))
+    modelos = [("azul", "1.0", True), ("verde", "1.1", False)]
+    sesion.add_all(
+        ModeloIA(
+            nombre="llama3.1:8b", version=version, color=color, activo=activo, created_by=CREADO_POR
+        )
+        for color, version, activo in modelos
+        if color not in colores
+    )
+
+
+async def sembrar(sesion: AsyncSession) -> int:
+    """Carga todo en una transacción. Devuelve cuántos clientes nuevos se crearon."""
+    await sembrar_catalogos(sesion)
+    creados = 0
+    for indice, datos in enumerate(CLIENTES):
+        creados += await sembrar_cliente(sesion, datos, indice)
+    await sesion.commit()
+    return creados
+
+
+async def main() -> None:
+    from app.database import SesionLocal, motor
+
+    async with SesionLocal() as sesion:
+        creados = await sembrar(sesion)
+    await motor.dispose()
+    print(f"Semilla lista: {creados} clientes nuevos ({len(CLIENTES)} en total).")  # noqa: T201
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
