@@ -1,0 +1,12 @@
+# Dependencias de la aplicación (capa 1). Versiones fijas para que los 3 tengan lo mismo.
+fastapi==0.161.1
+uvicorn[standard]==0.54.0
+SQLAlchemy[asyncio]==2.1.6
+asyncpg==0.32.0
+alembic==1.20.1
+pydantic==2.14.1
+pydantic-settings==2.16.1
+pgvector==0.5.1
+sse-starlette==3.5.0
+cryptography==50.0.2
+pwdlib[argon2]==0.3.1

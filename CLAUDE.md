@@ -29,7 +29,7 @@ texto generado por el modelo.
 
 ## Stack
 
-- Backend: **Python 3.11**, **FastAPI** (async), **PostgreSQL**, **SQLAlchemy 2 async**, **Alembic**,
+- Backend: **Python 3.12** (decidido el 22/10/2026: es la versión instalada), **FastAPI** (async), **PostgreSQL**, **SQLAlchemy 2 async**, **Alembic**,
   **Pydantic v2** (`pydantic-settings`), **pytest** + `pytest-asyncio` + `httpx`.
 - IA: **Ollama** (`llama3.1:8b` cuantizado y `bge-m3` para embeddings), **Presidio** + spaCy
   `es_core_news_md`, **pgvector** para el RAG. Sin LangChain ni LlamaIndex. Nada de modelos en la nube.
