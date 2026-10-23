@@ -1,0 +1,28 @@
+# Caddy delante del backend: SOLO TLS 1.3 (RNF-02).
+#
+# Demo con el celular (decidido el 23/10/2026): el APK llama a https://localhost:8443 y el cable USB
+# lo lleva a la laptop con `adb reverse tcp:8443 tcp:8443`. El certificado lo emite la CA local de
+# Caddy (`issuer internal`); el APK debe confiar en su raíz (ver backend/README.md).
+{
+	admin off
+}
+
+localhost:8443, 127.0.0.1:8443 {
+	tls {
+		issuer internal
+		protocols tls1.3
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "no-referrer"
+		-Server
+	}
+
+	# Sin compresión: el chat responde por streaming (SSE) y cada fragmento debe salir al instante.
+	reverse_proxy backend:8000 {
+		flush_interval -1
+	}
+}

@@ -1,0 +1,13 @@
+# Nada de secretos ni artefactos locales en la imagen.
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+tests/

@@ -183,6 +183,26 @@ Ya no queda ningún endpoint mock.
 Los montos (`saldo`, `monto`) viajan como **texto** (`"4850.75"`), no como número, para no perder
 centavos por redondeo de `float`.
 
+## Demo completa con Docker y TLS 1.3 (RNF-02)
+
+```powershell
+# Ollama en Windows con la GPU (ícono de la bandeja) y bge-m3/llama3.1:8b descargados.
+docker compose -f infra/docker-compose.yml up -d --build    # db, redis, backend y Caddy
+docker exec banco_backend python -m scripts.semilla          # datos de prueba (una vez)
+docker exec banco_backend python -m scripts.cargar_rag       # documentos del RAG (una vez)
+# API: https://localhost:8443/api/v1/...  (solo TLS 1.3; el backend no publica otro puerto)
+python ..\qa\probar_tls.py --guardar                         # evidencia de TLS 1.3
+```
+
+- **Celular por USB** (decidido el 23/10/2026): con el mismo cable de scrcpy,
+  `adb reverse tcp:8443 tcp:8443`. La app usa `https://localhost:8443`, así el TLS 1.3 de Caddy
+  llega de punta a punta hasta el celular.
+- **El APK debe confiar en la CA local de Caddy** (tarea del frontend): exportarla con
+  `docker cp banco_caddy:/data/caddy/pki/authorities/local/root.crt caddy_root.crt` e incluirla en
+  `network_security_config.xml` de Android (`<certificates src="@raw/caddy_root"/>`). La CA se
+  guarda en el volumen `caddy_datos`: si se borra el volumen, hay que exportarla de nuevo.
+- Plan B: Cloudflare Tunnel (el TLS termina en Cloudflare; hay que explicarlo en el informe).
+
 ## Calidad
 
 ```powershell
