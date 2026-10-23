@@ -22,12 +22,14 @@ class Settings(BaseSettings):
     clave_cifrado_b64: str = Field(repr=False)
     clave_hmac_b64: str = Field(repr=False)
     jwt_secreto_b64: str = Field(repr=False)
+    # Header X-Admin-Key de las rutas /admin (RNF-04). Sin configurar: /admin queda cerrado.
+    admin_clave_b64: str | None = Field(default=None, repr=False)
     redis_url: str = "redis://localhost:6379/0"
     cors_origenes: str = "http://localhost:5173"
     # "falso" (pruebas y desarrollo sin GPU) u "ollama" (capa 6)
     llm_proveedor: Literal["falso", "ollama"] = "falso"
     ollama_url: str = "http://localhost:11434"
-    ollama_modelo: str = "llama3.1:8b"
+    # El modelo de cada conversación sale de la tabla modelo_ia (Blue-Green), no de aquí.
     ollama_keep_alive: str = "30m"  # modelo residente en la GPU: sin arranque en frío (RNF-01)
     ollama_max_tokens: int = 150  # respuestas informativas cortas (RNF-01)
 
@@ -41,9 +43,11 @@ class Settings(BaseSettings):
     bloqueo_min: int = 30
     limite_login: str = "5/minute"
 
-    @field_validator("clave_cifrado_b64", "clave_hmac_b64", "jwt_secreto_b64")
+    @field_validator("clave_cifrado_b64", "clave_hmac_b64", "jwt_secreto_b64", "admin_clave_b64")
     @classmethod
-    def validar_clave(cls, valor: str) -> str:
+    def validar_clave(cls, valor: str | None) -> str | None:
+        if valor is None:
+            return valor
         if len(base64.b64decode(valor, validate=True)) != LONGITUD_CLAVE_AES:
             raise ValueError("la clave debe ser de 32 bytes codificados en base64")
         return valor

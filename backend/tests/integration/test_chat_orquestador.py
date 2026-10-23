@@ -17,7 +17,7 @@ from app.models import (
     Mensaje,
     Tarjeta,
 )
-from app.services.ia.llm import LLMFalso, obtener_llm
+from app.services.ia.llm import LLMFalso, obtener_fabrica_llm
 from scripts.semilla import CLIENTES
 from tests.ayudas import API, codigo_step_up, eventos_sse
 
@@ -27,9 +27,9 @@ CARLOS, ANA = CLIENTES[0], CLIENTES[1]
 @pytest.fixture
 def llm():
     falso = LLMFalso(respuesta="La cuenta de ahorros no cobra mantenimiento.")
-    app.dependency_overrides[obtener_llm] = lambda: falso
+    app.dependency_overrides[obtener_fabrica_llm] = lambda: lambda nombre: falso
     yield falso
-    app.dependency_overrides.pop(obtener_llm, None)
+    app.dependency_overrides.pop(obtener_fabrica_llm, None)
 
 
 @pytest.fixture
@@ -63,6 +63,7 @@ async def cuenta(sesion, nombres: str, moneda: str = "PEN") -> Cuenta:
 async def test_saldo_con_datos_reales_y_sin_llm(cliente_con_sesion, conversacion, llm):
     eventos, texto, _ = await chatear(cliente_con_sesion, conversacion, "¿cuánta plata tengo?")
     assert eventos["meta"]["intencion"] == "consultar_saldo"
+    assert eventos["meta"]["modelo"] == {"color": "azul", "version": "1.0"}
     assert "S/ 4,850.75" in texto and "US$ 1,200.00" in texto
     assert eventos["done"]["ttft_ms"] >= 0 and eventos["done"]["latencia_ms"] >= 0
     assert llm.llamadas == []  # lo crítico no pasa por el modelo

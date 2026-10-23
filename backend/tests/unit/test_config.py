@@ -36,5 +36,12 @@ def test_claves_y_cors_se_decodifican():
     assert ajustes.lista_cors == ["http://localhost:5173", "https://localhost"]
 
 
+def test_clave_de_admin_es_opcional_pero_si_viene_se_valida():
+    assert crear(admin_clave_b64=None).admin_clave_b64 is None
+    assert crear(admin_clave_b64=CLAVE_VALIDA).admin_clave_b64 == CLAVE_VALIDA
+    with pytest.raises(ValidationError):
+        crear(admin_clave_b64="corta")
+
+
 def test_las_claves_no_aparecen_al_imprimir_la_configuracion():
     assert CLAVE_VALIDA not in repr(crear())

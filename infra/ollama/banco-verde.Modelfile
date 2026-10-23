@@ -1,0 +1,10 @@
+# Modelo VERDE del Blue-Green (RNF-04): mismo archivo de pesos que el azul (llama3.1:8b).
+# Solo cambia lo que se aplica por petición (prompt de sistema y temperatura), así Ollama usa UN
+# proceso para los dos y no gasta VRAM extra. NO agregar num_ctx ni adaptadores: Ollama recargaría
+# el modelo en cada alternancia (~5 s). Ver docs/evidencias/rnf04_vram_bluegreen_2026-10-23.md.
+#
+# Crear (PowerShell, desde la raíz del repositorio):
+#   ollama create banco-verde -f infra/ollama/banco-verde.Modelfile
+FROM llama3.1:8b
+PARAMETER temperature 0.2
+SYSTEM Eres el asistente del Banco Amazónico, versión verde. Responde breve y en español.

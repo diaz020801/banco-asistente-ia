@@ -22,6 +22,11 @@ MOVIMIENTOS_POR_CLIENTE = 50
 CLAVE_PRUEBA = "123456"
 CREADO_POR = "semilla"
 CENTAVOS = Decimal("0.01")
+# Blue-Green (RNF-04): el verde es banco-verde (infra/ollama/banco-verde.Modelfile).
+MODELOS_IA = [
+    ("azul", "llama3.1:8b", "1.0", True),
+    ("verde", "banco-verde", "1.1", False),
+]
 
 DESCRIPCIONES_CARGO = [
     ("Compra Plaza Vea", "tarjeta"),
@@ -191,15 +196,18 @@ async def sembrar_catalogos(sesion: AsyncSession) -> None:
         sesion.add(
             Asesor(nombres="Martín Alvarado", especialidad="Banca personal", created_by=CREADO_POR)
         )
-    colores = set(await sesion.scalars(select(ModeloIA.color)))
-    modelos = [("azul", "1.0", True), ("verde", "1.1", False)]
-    sesion.add_all(
-        ModeloIA(
-            nombre="llama3.1:8b", version=version, color=color, activo=activo, created_by=CREADO_POR
-        )
-        for color, version, activo in modelos
-        if color not in colores
-    )
+    existentes = {m.color: m for m in await sesion.scalars(select(ModeloIA))}
+    for color, nombre, version, activo in MODELOS_IA:
+        if color in existentes:
+            # Catálogo: se sincronizan nombre y versión, pero NO cuál está activo.
+            existentes[color].nombre, existentes[color].version = nombre, version
+        else:
+            sesion.add(
+                ModeloIA(
+                    nombre=nombre, version=version, color=color, activo=activo,
+                    created_by=CREADO_POR,
+                )
+            )  # fmt: skip
 
 
 async def sembrar(sesion: AsyncSession) -> int:

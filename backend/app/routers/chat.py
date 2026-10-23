@@ -24,7 +24,7 @@ from app.schemas.comunes import PruebaMFA
 from app.seguridad.dependencias import usuario_actual
 from app.services import acciones, conversaciones
 from app.services.ia import orquestador
-from app.services.ia.llm import ModeloLenguaje, obtener_llm
+from app.services.ia.llm import FabricaLLM, obtener_fabrica_llm
 
 router = APIRouter(prefix="/chat", tags=["chat"])
 
@@ -45,11 +45,14 @@ async def enviar_mensaje(
     request: Request,
     cliente: Cliente = Depends(usuario_actual),
     db: AsyncSession = Depends(get_db),
-    llm: ModeloLenguaje = Depends(obtener_llm),
+    fabrica: FabricaLLM = Depends(obtener_fabrica_llm),
 ) -> EventSourceResponse:
     """Responde en streaming SSE. `entidades` lleva los valores reales que la app enmascaró."""
     inicio = time.perf_counter()
     await conversaciones.conversacion_del_cliente(db, cliente.id_cliente, id_conversacion)
+    # La sesión de la petición sigue abierta mientras dura el streaming: se libera la conexión
+    # ya, porque el orquestador usa la suya. Sin esto, 50 chats a la vez agotan el pool (RNF-04).
+    await db.close()
     entrada = orquestador.EntradaChat(
         id_cliente=cliente.id_cliente,
         id_conversacion=id_conversacion,
@@ -58,7 +61,7 @@ async def enviar_mensaje(
         trace_id=request.state.trace_id,
         inicio=inicio,
     )
-    return EventSourceResponse(orquestador.atender(entrada, llm))
+    return EventSourceResponse(orquestador.atender(entrada, fabrica))
 
 
 @router.post("/acciones/{id_accion}/confirmar", response_model=AccionSalida)

@@ -111,9 +111,22 @@ python ..\qa\medir_latencia_llm.py --modelos llama3.1:8b llama3.2:3b --n 50 --gu
 python ..\qa\evaluar_intenciones.py ..\qa\dataset\consultas_desarrollo.jsonl --llm ollama
 ```
 
+## Blue-Green del modelo (RNF-04)
+
+- Azul = `llama3.1:8b`, verde = `banco-verde` (mismo modelo base, otro Modelfile:
+  `infra/ollama/banco-verde.Modelfile`). Comparten un proceso de Ollama: sin VRAM extra.
+  Crear el verde: `ollama create banco-verde -f ..\infra\ollama\banco-verde.Modelfile`.
+- `GET /admin/modelos` y `POST /admin/modelos/{id}/activar` exigen sesión **y** el header
+  `X-Admin-Key` con el valor de `ADMIN_CLAVE_B64` (sin configurarla, `/admin` queda cerrado).
+  Limitación del banco emulado: es una clave compartida, no un rol por usuario.
+- Activar corre una prueba de humo contra el modelo destino (si falla: 503 y no cambia nada).
+  Las conversaciones en curso terminan con su modelo; las nuevas usan el activo. Volver al azul
+  es la misma llamada. El evento `meta` del chat indica qué modelo respondió.
+- Evidencia: `python ..\qa\medir_rnf04_bluegreen.py --guardar`.
+
 ## Endpoints mock
 
-- **Asesor y admin:** datos fijos (`app/mocks.py`), pero exigen sesión.
+- **Asesor:** datos fijos (`app/mocks.py`), pero exige sesión. Se reemplaza en la capa 6.
 
 Los montos (`saldo`, `monto`) viajan como **texto** (`"4850.75"`), no como número, para no perder
 centavos por redondeo de `float`.

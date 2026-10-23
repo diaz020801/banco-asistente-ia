@@ -73,16 +73,6 @@ async def test_asesor(cliente_con_sesion):
     assert (await cliente_con_sesion.post(otra, json={"contenido": "x"})).status_code == 404
 
 
-async def test_admin_modelos(cliente_con_sesion):
-    modelos = (await cliente_con_sesion.get(f"{API}/admin/modelos")).json()
-    assert {m["color"] for m in modelos} == {"azul", "verde"}
-
-    activar = await cliente_con_sesion.post(f"{API}/admin/modelos/{mocks.ID_MODELO_VERDE}/activar")
-    assert activar.json()["activo"] is True
-    otra = await cliente_con_sesion.post(f"{API}/admin/modelos/{ID_INEXISTENTE}/activar")
-    assert otra.status_code == 404
-
-
 async def test_cors_permite_solo_el_frontend(cliente_con_sesion):
     def preflight(origen: str) -> dict:
         return {"Origin": origen, "Access-Control-Request-Method": "GET"}

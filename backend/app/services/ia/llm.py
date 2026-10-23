@@ -9,7 +9,7 @@ La IA no toca el dinero: solo clasifica y redacta. Lo que cambia datos lo hace e
 """
 
 import json
-from collections.abc import AsyncIterator
+from collections.abc import AsyncIterator, Callable
 from dataclasses import dataclass, field
 from functools import lru_cache
 from typing import Any, Literal, Protocol
@@ -165,13 +165,20 @@ class ClienteOllama:
         return salida if isinstance(salida, dict) else {}
 
 
-@lru_cache
-def obtener_llm() -> ModeloLenguaje:
-    """Dependencia de FastAPI. Las pruebas la reemplazan con app.dependency_overrides."""
+FabricaLLM = Callable[[str], ModeloLenguaje]
+
+
+@lru_cache(maxsize=8)
+def llm_para_modelo(nombre: str) -> ModeloLenguaje:
+    """Un cliente por modelo (Blue-Green, RNF-04): el nombre sale de `modelo_ia`."""
     ajustes = get_settings()
     if ajustes.llm_proveedor == "ollama":
         return ClienteOllama(
-            ajustes.ollama_url, ajustes.ollama_modelo, ajustes.ollama_keep_alive,
-            ajustes.ollama_max_tokens,
-        )  # fmt: skip
-    return LLMFalso()
+            ajustes.ollama_url, nombre, ajustes.ollama_keep_alive, ajustes.ollama_max_tokens
+        )
+    return LLMFalso(nombre=f"llm-falso:{nombre}")
+
+
+def obtener_fabrica_llm() -> FabricaLLM:
+    """Dependencia de FastAPI. Las pruebas la reemplazan con app.dependency_overrides."""
+    return llm_para_modelo

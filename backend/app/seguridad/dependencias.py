@@ -3,10 +3,11 @@
 Todas responden 401 con `WWW-Authenticate: Bearer` ante cualquier problema con el token.
 """
 
+import hmac
 import uuid
 from dataclasses import dataclass
 
-from fastapi import Depends
+from fastapi import Depends, Header
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from redis.asyncio import Redis
 from sqlalchemy import select
@@ -17,7 +18,7 @@ from app.database import get_db
 from app.models import Cliente, Sesion
 from app.redis_cliente import get_redis
 from app.seguridad.tokens import TokenInvalidoError, leer_token
-from app.services.auth import CredencialesInvalidasError
+from app.services.auth import AutenticacionError, CredencialesInvalidasError
 from app.services.sesiones import clave_actividad
 
 esquema_bearer = HTTPBearer(auto_error=False)
@@ -100,3 +101,22 @@ async def sesion_actual(
 async def usuario_actual(sesion: SesionActual = Depends(sesion_actual)) -> Cliente:
     """Dependencia obligatoria de toda ruta de datos (RNF-03)."""
     return sesion.cliente
+
+
+class NoAutorizadoError(AutenticacionError):
+    status_code = 403
+
+    def __init__(self) -> None:
+        super().__init__("Se requiere la clave de administrador")
+
+
+async def admin_actual(
+    cliente: Cliente = Depends(usuario_actual),
+    x_admin_key: str | None = Header(default=None),
+) -> Cliente:
+    """Sesión válida + X-Admin-Key. Limitación del banco emulado: es una clave compartida, no un
+    rol por usuario. Sin ADMIN_CLAVE_B64 configurada, nadie entra."""
+    clave = get_settings().admin_clave_b64
+    if clave is None or x_admin_key is None or not hmac.compare_digest(x_admin_key, clave):
+        raise NoAutorizadoError()
+    return cliente

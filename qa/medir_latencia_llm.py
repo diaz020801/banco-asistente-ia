@@ -138,9 +138,19 @@ async def token_de_carlos() -> str:
     return token
 
 
-async def levantar_backend(modelo: str) -> subprocess.Popen:
+async def nombre_modelo_activo() -> str:
+    from app.database import SesionLocal, motor
+    from app.services.ia.modelos import modelo_activo
+
+    async with SesionLocal() as db:
+        nombre = (await modelo_activo(db)).nombre
+    await motor.dispose()
+    return nombre
+
+
+async def levantar_backend(**entorno_extra: str) -> subprocess.Popen:
     """uvicorn REAL: el ASGITransport de httpx junta toda la respuesta y ocultaría el streaming."""
-    entorno = os.environ | {"LLM_PROVEEDOR": "ollama", "OLLAMA_MODELO": modelo}
+    entorno = os.environ | {"LLM_PROVEEDOR": "ollama"} | entorno_extra
     # S603: comando fijo, sin entrada externa. ASYNC220: Popen no bloquea, solo lanza el proceso.
     proceso = subprocess.Popen(  # noqa: S603, ASYNC220
         [sys.executable, "-m", "uvicorn", "app.main:app", "--port", str(PUERTO), "--log-level",
@@ -159,9 +169,13 @@ async def levantar_backend(modelo: str) -> subprocess.Popen:
 
 
 async def medir_api(modelo: str, n: int) -> list[Medicion]:
-    """Por HTTP contra el backend levantado. Mezcla: 50 % críticas, 50 % informativas."""
+    """Por HTTP contra el backend levantado. Mezcla: 50 % críticas, 50 % informativas.
+
+    El backend usa el modelo ACTIVO de la tabla modelo_ia: solo se mide ese."""
+    if await nombre_modelo_activo() != modelo:
+        return []
     cabeceras = {"Authorization": f"Bearer {await token_de_carlos()}"}
-    proceso = await levantar_backend(modelo)
+    proceso = await levantar_backend()
     mediciones = []
     try:
         base = f"http://127.0.0.1:{PUERTO}/api/v1/chat"
@@ -194,17 +208,25 @@ async def medir_sse(api, ruta, texto, critica) -> Medicion:
 # ---------------------------------------------------------------- reporte
 
 
+def veredicto(api: list[Medicion]) -> str:
+    if not api:
+        return (
+            "*Punta a punta (B) no medido: el backend usa el modelo activo de `modelo_ia`, y este "
+            "no lo es.*"
+        )
+    p95 = percentil([m.ttft_ms for m in api], 95)
+    cumple = "✅ cumple" if p95 <= META_TTFT_MS else "❌ no cumple"
+    return f"**RNF-01 (punta a punta): p95 de ttft = {p95:.0f} ms → {cumple}** (meta ≤ 1500 ms)"
+
+
 def seccion_modelo(modelo: str, directo: dict, api: list[Medicion]) -> list[str]:
     calientes = directo["calientes"]
     ttft_api = [m.ttft_ms for m in api]
-    p95 = percentil(ttft_api, 95)
-    cumple = "✅ cumple" if p95 <= META_TTFT_MS else "❌ no cumple"
     vram = next((m for m in directo["ps"].get("models", []) if m["name"].startswith(modelo)), {})
     lineas = [
         f"## {modelo}",
         "",
-        f"**RNF-01 (punta a punta): p95 de ttft = {p95:.0f} ms → {cumple}** "
-        f"(meta ≤ {META_TTFT_MS} ms)",
+        veredicto(api),
         "",
         "| Medición | n | p50 (ms) | p95 (ms) | máx (ms) |",
         "|---|---|---|---|---|",
@@ -224,7 +246,8 @@ def seccion_modelo(modelo: str, directo: dict, api: list[Medicion]) -> list[str]
         lineas.append(
             f"| B. API, {tipo}: total | {len(grupo)} | {resumen([m.total_ms for m in grupo])} |"
         )
-    lineas.append(f"| **B. API, todas: ttft** | {len(api)} | {resumen(ttft_api)} |")
+    if api:
+        lineas.append(f"| **B. API, todas: ttft** | {len(api)} | {resumen(ttft_api)} |")
     if vram:
         lineas += ["", f"VRAM usada por el modelo: {vram.get('size_vram', 0) / 2**30:.1f} GiB."]
     return [*lineas, ""]

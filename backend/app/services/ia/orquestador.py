@@ -10,8 +10,8 @@
 La IA nunca ejecuta nada. Los valores reales que la app mandó en `entidades` (y los que el
 enmascarado del servidor encontró) solo se usan aquí para armar la acción pendiente.
 
-Desde FastAPI 0.106 la sesión de la petición se cierra antes del streaming: este generador abre
-la suya propia.
+El generador abre su propia sesión de base y no retiene la conexión mientras el modelo redacta:
+con 50 chats simultáneos el pool (15 conexiones) no alcanza si cada uno la retiene (RNF-04).
 """
 
 import json
@@ -26,14 +26,14 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database import SesionLocal
-from app.models import Asesor, Conversacion, Derivacion, Mensaje
+from app.models import Asesor, Conversacion, Derivacion, Mensaje, ModeloIA
 from app.schemas.cuentas import CuentaSalida
 from app.services import acciones, cuentas, tarjetas, transferencias
 from app.services.errores import NoEncontradoError
 from app.services.ia import plantillas
 from app.services.ia.clasificador import Clasificacion, clasificar, normalizar
 from app.services.ia.enmascarado import enmascarar
-from app.services.ia.llm import ModeloLenguaje
+from app.services.ia.llm import FabricaLLM, ModeloLenguaje
 
 Evento = dict[str, str]
 LIMITE_MOVIMIENTOS = 5
@@ -295,6 +295,13 @@ async def _planificar(
     return await decidir(Contexto(db, entrada, clasificacion, texto, valores, llm))
 
 
+async def modelo_de_la_conversacion(db: AsyncSession, id_conversacion: uuid.UUID) -> ModeloIA:
+    """El modelo con el que EMPEZÓ la conversación: termina con él aunque se active otro
+    (drenado, RNF-04)."""
+    conversacion = await db.get(Conversacion, id_conversacion)
+    return await db.get(ModeloIA, conversacion.id_modelo)
+
+
 async def _fragmentos(plan: Plan) -> AsyncIterator[str]:
     if plan.stream is not None:
         async for fragmento in plan.stream:
@@ -331,13 +338,24 @@ async def _guardar(
 
 
 async def _atender(
-    db: AsyncSession, entrada: EntradaChat, llm: ModeloLenguaje
+    db: AsyncSession, entrada: EntradaChat, fabrica: FabricaLLM
 ) -> AsyncIterator[Evento]:
+    modelo = await modelo_de_la_conversacion(db, entrada.id_conversacion)
     enmascarado = enmascarar(entrada.contenido)
     valores = enmascarado.originales | entrada.entidades
-    plan = await _planificar(db, entrada, llm, enmascarado.texto, valores)
-    meta = {"intencion": plan.intencion, "confianza": plan.confianza, "trace_id": entrada.trace_id}
-    yield evento("meta", meta)
+    plan = await _planificar(db, entrada, fabrica(modelo.nombre), enmascarado.texto, valores)
+    # Se devuelve la conexión al pool mientras el modelo redacta (segundos con Ollama);
+    # _guardar toma otra al final.
+    await db.commit()
+    yield evento(
+        "meta",
+        {
+            "intencion": plan.intencion,
+            "confianza": plan.confianza,
+            "trace_id": entrada.trace_id,
+            "modelo": {"color": modelo.color, "version": modelo.version},
+        },
+    )
 
     partes: list[str] = []
     ttft_ms = 0
@@ -353,7 +371,7 @@ async def _atender(
     yield evento("done", {"latencia_ms": total_ms, "ttft_ms": ttft_ms})
 
 
-async def atender(entrada: EntradaChat, llm: ModeloLenguaje) -> AsyncIterator[Evento]:
+async def atender(entrada: EntradaChat, fabrica: FabricaLLM) -> AsyncIterator[Evento]:
     async with SesionLocal() as db:
-        async for e in _atender(db, entrada, llm):
+        async for e in _atender(db, entrada, fabrica):
             yield e
