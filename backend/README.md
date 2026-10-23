@@ -47,12 +47,27 @@ uvicorn app.main:app --reload
 Errores: 401 credenciales o token, 400 teclado vencido, 403 bloqueado 30 min tras 3 fallos
 (clave o TOTP), 409 TOTP ya enrolado, 429 más de 5 intentos por minuto.
 
+## Core bancario (capa 3, real)
+
+- `GET /cuentas`, `GET /cuentas/{id}/movimientos`, `GET /tarjetas`: solo lo del cliente de la
+  sesión. Lo ajeno responde 404, igual que lo inexistente.
+- `POST /tarjetas/{id}/bloqueo` y `POST /transferencias` piden **step-up** en el cuerpo
+  (`{"metodo": "totp", "codigo_totp": "123456"}`). Código malo → **403** (la sesión sigue viva);
+  3 fallos → acceso bloqueado 30 min y todas las sesiones cerradas. `biometria` → 400 hasta B1-08.
+- `POST /transferencias` exige `X-Idempotency-Key`. Clave repetida → **409** con el
+  `id_transferencia` original. Solo entre cuentas del banco y en la misma moneda.
+- `POST /chat/acciones/{id}/confirmar` ejecuta la acción pendiente (vence a los 5 min).
+- Cada respuesta trae `X-Trace-Id`; las operaciones quedan en `bitacora_auditoria` sin datos
+  personales.
+
 ## Endpoints mock
 
-Cuentas, tarjetas, transferencias, chat, asesor, admin, `dispositivos` y `biometria/*` aún
-devuelven datos fijos (`app/mocks.py`), pero **todos menos `biometria/*` exigen sesión**. En el
-chat, un mensaje con "bloque" genera una acción pendiente, uno con "asesor" genera una derivación
-y cualquier otro responde el saldo.
+- **Chat:** las conversaciones, el historial y las acciones son reales, pero el texto de la
+  respuesta es fijo hasta la capa 4. Un mensaje con "bloque" crea una acción pendiente **real** de
+  bloqueo temporal sobre la tarjeta activa; uno con "asesor" genera una derivación (mock); cualquier
+  otro responde un saldo fijo.
+- **Asesor, admin, `dispositivos` y `biometria/*`:** datos fijos (`app/mocks.py`). Todos menos
+  `biometria/*` exigen sesión.
 
 Los montos (`saldo`, `monto`) viajan como **texto** (`"4850.75"`), no como número, para no perder
 centavos por redondeo de `float`.

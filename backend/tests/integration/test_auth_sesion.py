@@ -65,5 +65,13 @@ async def test_cliente_desactivado_no_entra(sesion, cliente_http, token_sesion):
     assert (await cliente_http.get(CUENTAS, headers=bearer(token_sesion))).status_code == 401
 
 
+async def test_revocar_sin_sesiones_activas_no_falla(sesion, redis_pruebas):
+    import uuid
+
+    from app.services.sesiones import revocar_sesiones_del_cliente
+
+    await revocar_sesiones_del_cliente(sesion, redis_pruebas, uuid.uuid4())
+
+
 async def test_logout_sin_sesion_devuelve_401(cliente_http):
     assert (await cliente_http.post(f"{API}/auth/logout")).status_code == 401

@@ -3,7 +3,7 @@ from datetime import datetime
 from decimal import Decimal
 from typing import Annotated, Any, Literal
 
-from pydantic import StringConstraints
+from pydantic import AliasChoices, Field, StringConstraints
 
 from app.schemas.comunes import EsquemaEntrada, EsquemaSalida
 
@@ -30,7 +30,7 @@ class MensajeSalida(EsquemaSalida):
     contenido_enmascarado: str
     intencion: str | None = None
     confianza: Decimal | None = None
-    fecha: datetime
+    fecha: datetime = Field(validation_alias=AliasChoices("fecha", "created_at"))
 
 
 class ConversacionDetalleSalida(ConversacionSalida):

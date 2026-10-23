@@ -8,7 +8,7 @@ import uuid
 from datetime import UTC, datetime
 
 from redis.asyncio import Redis
-from sqlalchemy import update
+from sqlalchemy import select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.config import get_settings
@@ -39,6 +39,25 @@ async def crear_sesion(
     await db.commit()
     await redis.set(clave_actividad(emitido.jti), "1", ex=ajustes.inactividad_s)
     return emitido
+
+
+async def revocar_sesiones_del_cliente(
+    db: AsyncSession, redis: Redis, id_cliente: uuid.UUID
+) -> None:
+    """Cierra todas las sesiones activas del cliente (por ejemplo, al bloquearse su acceso)."""
+    jtis = list(
+        await db.scalars(
+            select(Sesion.jti).where(Sesion.id_cliente == id_cliente, Sesion.revocada.is_(False))
+        )
+    )
+    if jtis:
+        await redis.delete(*(clave_actividad(jti) for jti in jtis))
+    await db.execute(
+        update(Sesion)
+        .where(Sesion.jti.in_(jtis))
+        .values(revocada=True, ultimo_uso=datetime.now(UTC))
+    )
+    await db.commit()
 
 
 async def cerrar_sesion(db: AsyncSession, redis: Redis, jti: str) -> None:

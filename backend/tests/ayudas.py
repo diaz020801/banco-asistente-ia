@@ -60,6 +60,22 @@ async def verificar_totp(cliente_http: AsyncClient, token: str, codigo: str):
     )
 
 
+async def codigo_step_up(redis, secreto: str) -> dict:
+    """PruebaMFA con el código TOTP actual.
+
+    Borra el registro anti-replay para poder confirmar varias operaciones dentro de los mismos
+    30 s en una prueba (en la vida real el cliente esperaría el siguiente código).
+    """
+    claves = await redis.keys("totp_ultimo:*")
+    if claves:
+        await redis.delete(*claves)
+    return {"metodo": "totp", "codigo_totp": pyotp.TOTP(secreto).now()}
+
+
+def codigo_incorrecto(secreto: str) -> str:
+    return f"{(int(pyotp.TOTP(secreto).now()) + 1) % 1_000_000:06d}"
+
+
 async def iniciar_sesion_completa(cliente_http: AsyncClient) -> str:
     """Login + enrolamiento + TOTP por la API. Devuelve el token de sesión."""
     token = await token_mfa(cliente_http)

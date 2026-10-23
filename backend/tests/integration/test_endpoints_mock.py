@@ -48,76 +48,6 @@ async def test_mocks_de_biometria(cliente_con_sesion):
     assert (await cliente_con_sesion.post(f"{API}/auth/logout")).status_code == 204
 
 
-async def test_posicion_consolidada_con_saldo_exacto(cliente_con_sesion):
-    respuesta = await cliente_con_sesion.get(f"{API}/cuentas")
-    assert respuesta.status_code == 200
-    cuentas = respuesta.json()["cuentas"]
-    assert {c["moneda"] for c in cuentas} == {"PEN", "USD"}
-    assert cuentas[0]["saldo"] == "4850.75"  # Decimal viaja como texto, sin redondeo de float
-
-
-async def test_movimientos(cliente_con_sesion):
-    ruta = f"{API}/cuentas/{mocks.ID_CUENTA_PEN}/movimientos"
-    assert len((await cliente_con_sesion.get(ruta, params={"limite": 2})).json()) == 2
-    assert (await cliente_con_sesion.get(ruta, params={"limite": 0})).status_code == 422
-    desde = mocks.AHORA.isoformat()
-    assert len((await cliente_con_sesion.get(ruta, params={"desde": desde})).json()) == 1
-    ruta_inexistente = f"{API}/cuentas/{ID_INEXISTENTE}/movimientos"
-    assert (await cliente_con_sesion.get(ruta_inexistente)).status_code == 404
-
-
-async def test_tarjetas_y_bloqueo(cliente_con_sesion):
-    tarjetas = (await cliente_con_sesion.get(f"{API}/tarjetas")).json()
-    assert tarjetas[0]["ultimos4"] == "7890"
-
-    cuerpo = {"tipo": "bloqueo_temporal", "step_up": TOTP}
-    ruta = f"{API}/tarjetas/{mocks.ID_TARJETA}/bloqueo"
-    respuesta = await cliente_con_sesion.post(ruta, json=cuerpo)
-    assert respuesta.json()["estado"] == "bloqueo_temporal"
-
-    sin_step_up = await cliente_con_sesion.post(ruta, json={"tipo": "bloqueada"})
-    assert sin_step_up.status_code == 422
-    inexistente = await cliente_con_sesion.post(
-        f"{API}/tarjetas/{ID_INEXISTENTE}/bloqueo", json=cuerpo
-    )
-    assert inexistente.status_code == 404
-
-
-async def test_titular(cliente_con_sesion):
-    ruta = f"{API}/transferencias/titular"
-    assert (await cliente_con_sesion.get(ruta, params={"cci": "0" * 20})).status_code == 200
-    assert (await cliente_con_sesion.get(ruta, params={"cci": "123"})).status_code == 422
-
-
-def transferencia(**cambios) -> dict:
-    return {
-        "id_cuenta_origen": str(mocks.ID_CUENTA_PEN),
-        "cci_destino": "0" * 20,
-        "monto": "100.00",
-        "moneda": "PEN",
-        "step_up": TOTP,
-    } | cambios
-
-
-async def test_transferencias(cliente_con_sesion):
-    ruta = f"{API}/transferencias"
-    cabecera = {"X-Idempotency-Key": str(uuid.uuid4())}
-
-    creada = await cliente_con_sesion.post(ruta, json=transferencia(), headers=cabecera)
-    assert creada.status_code == 201
-    assert creada.json()["saldo_resultante"] == "4750.75"
-
-    assert (await cliente_con_sesion.post(ruta, json=transferencia())).status_code == 422
-    sin_saldo = await cliente_con_sesion.post(
-        ruta, json=transferencia(monto="99999.00"), headers=cabecera
-    )
-    assert sin_saldo.status_code == 400
-    otra_cuenta = transferencia(id_cuenta_origen=ID_INEXISTENTE)
-    assert (
-        await cliente_con_sesion.post(ruta, json=otra_cuenta, headers=cabecera)
-    ).status_code == 404
-
-
 @pytest.mark.parametrize(
     ("texto", "evento_extra", "intencion"),
     [
@@ -152,16 +82,6 @@ async def test_chat_conversacion_inexistente(cliente_con_sesion):
     assert (await cliente_con_sesion.get(ruta)).status_code == 404
     mensaje = await cliente_con_sesion.post(f"{ruta}/mensajes", json={"contenido": "hola"})
     assert mensaje.status_code == 404
-
-
-async def test_chat_historial_y_confirmacion(cliente_con_sesion):
-    historial = await cliente_con_sesion.get(f"{API}/chat/conversaciones/{mocks.ID_CONVERSACION}")
-    assert len(historial.json()["mensajes"]) == 2
-
-    ruta = f"{API}/chat/acciones/{mocks.ID_ACCION}/confirmar"
-    assert (await cliente_con_sesion.post(ruta, json=TOTP)).json()["estado"] == "confirmada"
-    otra = f"{API}/chat/acciones/{ID_INEXISTENTE}/confirmar"
-    assert (await cliente_con_sesion.post(otra, json=TOTP)).status_code == 404
 
 
 async def test_asesor(cliente_con_sesion):

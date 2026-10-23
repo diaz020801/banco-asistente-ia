@@ -6,11 +6,11 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_asyn
 
 from app.config import get_settings
 
+_ajustes = get_settings()
 motor = create_async_engine(
-    get_settings().database_url,
+    _ajustes.database_url,
     pool_pre_ping=True,
-    # Supabase con pooler en modo transacción no soporta prepared statements cacheados.
-    connect_args={"statement_cache_size": 0},
+    connect_args={"statement_cache_size": _ajustes.db_statement_cache_size},
 )
 SesionLocal = async_sessionmaker(motor, expire_on_commit=False)
 

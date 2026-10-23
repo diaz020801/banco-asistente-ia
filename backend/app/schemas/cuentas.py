@@ -3,6 +3,8 @@ from datetime import datetime
 from decimal import Decimal
 from typing import Literal
 
+from pydantic import AliasChoices, Field
+
 from app.schemas.comunes import EsquemaSalida, Moneda
 
 
@@ -28,4 +30,4 @@ class MovimientoSalida(EsquemaSalida):
     descripcion: str
     canal: str
     saldo_resultante: Decimal
-    fecha: datetime
+    fecha: datetime = Field(validation_alias=AliasChoices("fecha", "created_at"))

@@ -15,6 +15,9 @@ class Settings(BaseSettings):
     entorno: str = "desarrollo"
     database_url: str
     database_url_pruebas: str | None = None
+    # Caché de consultas preparadas de asyncpg. Poner 0 SOLO con el pooler de Supabase en modo
+    # transacción (puerto 6543): sin caché cada consulta tarda ~45 ms más (medido el 22/10/2026).
+    db_statement_cache_size: int = 100
     clave_cifrado_b64: str = Field(repr=False)
     clave_hmac_b64: str = Field(repr=False)
     jwt_secreto_b64: str = Field(repr=False)

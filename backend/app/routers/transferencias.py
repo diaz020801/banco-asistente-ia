@@ -1,37 +1,67 @@
-"""MOCK capa 1: transferencias. Se reemplaza en la capa 3 (idempotencia real y FOR UPDATE)."""
+"""Transferencias entre cuentas del banco con idempotencia y step-up (B1-10)."""
 
-import uuid
 from typing import Annotated
 
-from fastapi import APIRouter, Header, HTTPException, Query, status
+from fastapi import APIRouter, Depends, Header, Query, Request, status
+from redis.asyncio import Redis
+from sqlalchemy.ext.asyncio import AsyncSession
 
-from app import mocks
+from app.database import get_db
+from app.models import Cliente
+from app.redis_cliente import get_redis
 from app.schemas.transferencias import CCI, TitularSalida, TransferenciaCrear, TransferenciaSalida
+from app.seguridad.dependencias import usuario_actual
+from app.services import transferencias
+from app.services.bitacora import registrar_evento
+from app.services.step_up import verificar_step_up
 
 router = APIRouter(prefix="/transferencias", tags=["transferencias"])
 
 
 @router.get("/titular", response_model=TitularSalida)
-async def obtener_titular(cci: Annotated[CCI, Query()]) -> TitularSalida:
-    return TitularSalida(cci=cci, titular="Ana M*** R***")
+async def obtener_titular(
+    cci: Annotated[CCI, Query()], db: AsyncSession = Depends(get_db)
+) -> TitularSalida:
+    """Nombre parcialmente oculto del titular, para que el cliente confirme el destino."""
+    return await transferencias.titular_por_cci(db, cci)
 
 
 @router.post("", response_model=TransferenciaSalida, status_code=status.HTTP_201_CREATED)
 async def crear_transferencia(
     datos: TransferenciaCrear,
+    request: Request,
     x_idempotency_key: Annotated[str, Header(min_length=8, max_length=100)],
+    cliente: Cliente = Depends(usuario_actual),
+    db: AsyncSession = Depends(get_db),
+    redis: Redis = Depends(get_redis),
 ) -> TransferenciaSalida:
-    cuenta = next((c for c in mocks.CUENTAS if c.id_cuenta == datos.id_cuenta_origen), None)
-    if cuenta is None:
-        raise HTTPException(status.HTTP_404_NOT_FOUND, "Cuenta de origen no encontrada")
-    if datos.monto > cuenta.saldo:
-        raise HTTPException(status.HTTP_400_BAD_REQUEST, "Saldo insuficiente")
+    """409 (con `id_transferencia`) si la clave de idempotencia ya se usó; 403 si el step-up
+    falla; 400 por saldo insuficiente, misma cuenta o monedas distintas; 404 si una cuenta no
+    existe o el origen no es del cliente."""
+    await transferencias.verificar_idempotencia(db, cliente.id_cliente, x_idempotency_key)
+    await verificar_step_up(db, redis, cliente.id_cliente, datos.step_up)
+    resultado = await transferencias.transferir(db, cliente.id_cliente, datos, x_idempotency_key)
+    transferencia = resultado.transferencia
+    registrar_evento(
+        db,
+        cliente.id_cliente,
+        "transferir",
+        {
+            "id_transferencia": str(transferencia.id_transferencia),
+            "id_cuenta_origen": str(transferencia.id_cuenta_origen),
+            "monto": str(transferencia.monto),
+            "moneda": transferencia.moneda,
+        },
+        request.state.trace_id,
+        request.client.host if request.client else None,
+    )
+    await db.commit()
     return TransferenciaSalida(
-        id_transferencia=uuid.uuid4(),
-        estado="completada",
-        monto=datos.monto,
-        moneda=datos.moneda,
-        titular_destino="Ana M*** R***",
-        saldo_resultante=cuenta.saldo - datos.monto,
-        fecha=mocks.AHORA,
+        id_transferencia=transferencia.id_transferencia,
+        estado=transferencia.estado,
+        monto=transferencia.monto,
+        moneda=transferencia.moneda,
+        titular_destino=transferencia.titular_destino,
+        saldo_resultante=resultado.saldo_resultante,
+        fecha=transferencia.created_at,
     )

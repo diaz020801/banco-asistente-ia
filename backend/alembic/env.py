@@ -42,7 +42,9 @@ def ejecutar(conexion: Connection) -> None:
 
 async def run_migrations_online() -> None:
     motor = create_async_engine(
-        obtener_url(), poolclass=pool.NullPool, connect_args={"statement_cache_size": 0}
+        obtener_url(),
+        poolclass=pool.NullPool,
+        connect_args={"statement_cache_size": get_settings().db_statement_cache_size},
     )
     async with motor.connect() as conexion:
         await conexion.run_sync(ejecutar)

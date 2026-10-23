@@ -35,6 +35,21 @@ from app.models import Base  # noqa: E402
 RAIZ_BACKEND = Path(__file__).resolve().parents[1]
 
 
+@pytest.fixture(autouse=True, scope="session")
+def argon2_rapido_en_pruebas():
+    """Argon2 con costo mínimo SOLO en pytest: el algoritmo es el mismo, pero la semilla de cada
+    prueba no tarda segundos. La app usa los parámetros recomendados de pwdlib."""
+    from pwdlib import PasswordHash
+    from pwdlib.hashers.argon2 import Argon2Hasher
+
+    from app.seguridad import claves
+
+    original = claves._hasher
+    claves._hasher = PasswordHash((Argon2Hasher(time_cost=1, memory_cost=1024, parallelism=1),))
+    yield
+    claves._hasher = original
+
+
 def config_alembic() -> Config:
     config = Config(str(RAIZ_BACKEND / "alembic.ini"))
     config.set_main_option("script_location", str(RAIZ_BACKEND / "alembic"))
@@ -64,7 +79,7 @@ async def motor_pruebas() -> AsyncIterator:
     # Alembic corre su propio event loop: se ejecuta en otro hilo.
     await asyncio.to_thread(command.downgrade, config, "base")
     await asyncio.to_thread(command.upgrade, config, "head")
-    motor = create_async_engine(URL_PRUEBAS, connect_args={"statement_cache_size": 0})
+    motor = create_async_engine(URL_PRUEBAS)
     yield motor
     await motor.dispose()
 
@@ -109,6 +124,27 @@ async def token_sesion(sesion, redis_pruebas) -> str:
     await sembrar(sesion)
     id_carlos = await sesion.scalar(select(Cliente.id_cliente).where(Cliente.nombres == "Carlos"))
     return (await crear_sesion(sesion, redis_pruebas, id_carlos, "totp")).token
+
+
+SECRETO_TOTP_PRUEBAS = "JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP"
+
+
+@pytest.fixture
+async def totp_carlos(sesion, token_sesion) -> str:
+    """Carlos con TOTP enrolado (secreto conocido) para confirmar operaciones con step-up."""
+    from sqlalchemy import update
+
+    from app.models import Cliente, Credencial
+    from app.seguridad.cifrado import cifrar
+
+    id_carlos = select(Cliente.id_cliente).where(Cliente.nombres == "Carlos").scalar_subquery()
+    await sesion.execute(
+        update(Credencial)
+        .where(Credencial.id_cliente == id_carlos)
+        .values(totp_secreto_cifrado=cifrar(SECRETO_TOTP_PRUEBAS))
+    )
+    await sesion.commit()
+    return SECRETO_TOTP_PRUEBAS
 
 
 @pytest.fixture
