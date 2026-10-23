@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "secondary-fixed-dim": "#ffb68c", "surface-container-highest": "#dae2fd", "on-secondary-container": "#5a2600", "on-tertiary": "#ffffff", "on-primary-fixed-variant": "#1f3ea0", "on-background": "#131b2e", "on-primary-container": "#7f99ff", "outline": "#757684", "surface-container-lowest": "#ffffff", "surface-container-low": "#f2f3ff", "surface-dim": "#d2d9f4", "secondary-container": "#fd7700", "error-container": "#ffdad6", "on-primary-fixed": "#001452", "on-tertiary-container": "#45b180", "on-tertiary-fixed-variant": "#005235", "surface-tint": "#3c57b9", "primary-container": "#002a8f", "surface": "#faf8ff", "on-primary": "#ffffff", "on-error-container": "#93000a", "primary-fixed-dim": "#b7c4ff", "on-secondary": "#ffffff", "tertiary": "#002616", "primary-fixed": "#dde1ff", "inverse-on-surface": "#eef0ff", "background": "#faf8ff", "inverse-primary": "#b7c4ff", "on-surface-variant": "#444652", "surface-container-high": "#e2e7ff", "secondary": "#9a4600", "error": "#ba1a1a", "on-secondary-fixed-variant": "#753400", "on-tertiary-fixed": "#002113", "surface-bright": "#faf8ff", "on-secondary-fixed": "#321200", "primary": "#00185e", "surface-variant": "#dae2fd", "outline-variant": "#c5c5d4", "tertiary-fixed-dim": "#71dba6", "inverse-surface": "#283044", "surface-container": "#eaedff", "on-error": "#ffffff", "on-surface": "#131b2e", "secondary-fixed": "#ffdbc9", "tertiary-fixed": "#8df7c1", "tertiary-container": "#003e27" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "space-xl": "2rem", "margin-tablet": "1.5rem", "space-sm": "0.5rem", "gutter-sm": "0.75rem", "gutter": "1rem", "space-md": "1rem", "margin": "1rem", "space-lg": "1.5rem", "space-xs": "0.25rem" }, fontFamily: { "telemetry-code": ["JetBrains Mono"], "label-sm": ["Hanken Grotesk"], "headline-lg": ["Space Grotesk"], "headline-sm": ["Space Grotesk"], "body-sm": ["Hanken Grotesk"], "financial-amount-hero": ["Space Grotesk"], "label-md": ["Hanken Grotesk"], "headline-md": ["Space Grotesk"], "body-md": ["Hanken Grotesk"], "body-lg": ["Hanken Grotesk"], "financial-amount-card": ["Space Grotesk"], "headline-xl": ["Space Grotesk"] }, fontSize: { "telemetry-code": ["11px", { lineHeight: "14px", letterSpacing: "0.04em", fontWeight: "500" }], "label-sm": ["11px", { lineHeight: "14px", letterSpacing: "0.02em", fontWeight: "600" }], "headline-lg": ["26px", { lineHeight: "34px", letterSpacing: "-0.02em", fontWeight: "700" }], "headline-sm": ["18px", { lineHeight: "24px", fontWeight: "600" }], "body-sm": ["12px", { lineHeight: "16px", fontWeight: "400" }], "financial-amount-hero": ["36px", { lineHeight: "44px", letterSpacing: "-0.02em", fontWeight: "700" }], "label-md": ["13px", { lineHeight: "18px", letterSpacing: "0.01em", fontWeight: "600" }], "headline-md": ["20px", { lineHeight: "28px", letterSpacing: "-0.01em", fontWeight: "600" }], "body-md": ["14px", { lineHeight: "20px", fontWeight: "400" }], "body-lg": ["16px", { lineHeight: "24px", fontWeight: "400" }], "financial-amount-card": ["22px", { lineHeight: "28px", fontWeight: "700" }], "headline-xl": ["32px", { lineHeight: "40px", letterSpacing: "-0.03em", fontWeight: "700" }] } } } };</script><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased flex flex-col min-h-screen"><header class="fixed top-0 inset-x-0 z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-16 px-space-xs flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-xs"><button class="min-w-[44px] min-h-[44px] flex items-center justify-center text-primary rounded-full hover:bg-surface-container-high transition-colors" onclick="history.back()"><span class="material-symbols-outlined text-[24px]">arrow_back_ios_new</span></button><img alt="Banco Amazónico Logo" class="h-7 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1WGAjRgBO1O1T4PBs1v6klyDkG2PGehxcoSlq5Mp2Z2dUA9CwnvvF_b1XgYdypf17k_CBl3bEL5gd-e2F-o7aWtafkx0GcqxzOEV-EN2cOMREYlpjqkZPlxEscy4QBJovM_FkMkjdAJnLmhbSqPw0PXJ-byfuCZC4EQmQHsPCwun4FdebmWQtMTnfQP4K0zkMN-Ipu9wZnG7Zq9lMwGMbI7m4oiv9pmNAyaA0efJoi6Bx6dj3HNRUIGSH19"/><h1 class="font-headline-sm text-headline-sm text-primary tracking-tight">Confirmación Biimétrica</h1></div><div class="flex items-center gap-space-xs pr-space-xs"><div class="flex items-center gap-1 px-2 py-1 rounded-full bg-surface-container-high"><span class="material-symbols-outlined text-primary text-[15px]">verified_user</span><span class="font-telemetry-code text-telemetry-code text-primary uppercase">E2EE</span></div><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-2 ring-primary-fixed" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7ZIAUVF_yGyyjGwdQejTVRrt5EJtJfynAPkZO_d8p96MOQ5CV0BfokQPK5yn7Cq0j-XcDuGoDR_x4EGyUXcLN_t6blqnyuE7h5j3y2-8cpqHUiAhbBHDlrwSyB4amMmEIlNtArOooWzAsOX5paOfZevIwqtEUgwKKxVNMJSJuuEWAq8uP0HegFoHvTcpHi_qocsXyShDGmaaYnrSRXeS2oM_swVMLCKvpJh4JbXSt2IYd68SaP0rjVA"/></div></div></header><main class="flex flex-col relative w-full pt-16 bg-surface"><div class="flex flex-col w-full pb-safe">
+<!-- Subtle Safety Banner / Session Telemetry Header -->
+<div class="px-margin pt-space-sm pb-space-xs">
+<div class="bg-surface-container-high rounded-xl p-space-sm flex items-center justify-between gap-space-sm shadow-sm">
+<div class="flex items-center gap-space-xs min-w-0">
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0 text-on-primary">
+<span class="material-symbols-outlined text-[18px]">lock</span>
+</div>
+<div class="min-w-0">
+<p class="font-label-sm text-label-sm text-primary uppercase tracking-wide truncate">Segundo Factor Requerido</p>
+<p class="font-telemetry-code text-telemetry-code text-on-surface-variant truncate">CANAL-E2EE • SHA-256 VALIDATED</p>
+</div>
+</div>
+<div class="flex items-center gap-1 bg-surface-container-lowest px-space-xs py-0.5 rounded-full shrink-0 shadow-sm">
+<span class="w-2 h-2 rounded-full bg-on-tertiary-container animate-pulse"></span>
+<span class="font-telemetry-code text-telemetry-code text-primary font-bold">RF-05 / RNF-03</span>
+</div>
+</div>
+</div>
+<div class="px-margin flex flex-col gap-space-md pt-space-xs">
+<!-- IA Assistant Architectural Disclaimer Badge -->
+<div class="bg-surface-container-low rounded-xl p-space-sm flex items-start gap-space-sm shadow-sm">
+<span class="material-symbols-outlined text-secondary text-[22px] shrink-0" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+<div class="min-w-0">
+<p class="font-label-md text-label-md text-primary font-bold">Instrucción preparada por Asistente IA</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-tight">
+          La IA solo estructuró los datos. La ejecución real reside en el core transaccional y requiere tu autorización soberana.
+        </p>
+</div>
+</div>
+<!-- Main Operational Card (Level 2 Elevation) -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-md flex flex-col gap-space-sm relative overflow-hidden">
+<!-- Decorative Accent Bar -->
+<div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-primary via-secondary-container to-primary"></div>
+<div class="flex items-center justify-between pt-1">
+<span class="bg-surface-container px-space-xs py-1 rounded-lg font-label-sm text-label-sm text-primary uppercase font-bold">
+          Transferencia Interbancaria Inmediata
+        </span>
+<span class="font-telemetry-code text-telemetry-code text-on-tertiary-container flex items-center gap-1 bg-surface-container-low px-2 py-0.5 rounded-full">
+<span class="material-symbols-outlined text-[13px]">bolt</span> Inmediata
+        </span>
+</div>
+<!-- Hero Amount Visualization -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex flex-col items-center justify-center gap-0.5 text-center my-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Monto a Enviar</span>
+<div class="flex items-baseline gap-1 text-primary">
+<span class="font-headline-sm text-headline-sm font-bold text-secondary">S/</span>
+<span class="font-financial-amount-hero text-financial-amount-hero tracking-tight">350.00</span>
+</div>
+<div class="flex items-center gap-1 mt-1 text-on-tertiary-container">
+<span class="material-symbols-outlined text-[15px]">verified</span>
+<span class="font-body-sm text-body-sm font-semibold">Comisión: S/ 0.00 (Tarifa Cero Móvil)</span>
+</div>
+</div>
+<!-- Account & Transfer Details List -->
+<div class="flex flex-col gap-space-xs">
+<!-- Account Origin -->
+<div class="bg-surface-container-low rounded-xl p-space-sm flex items-center justify-between">
+<div class="flex items-center gap-space-xs min-w-0">
+<div class="w-9 h-9 rounded-full bg-primary-fixed flex items-center justify-center shrink-0 text-primary">
+<span class="material-symbols-outlined text-[19px]">account_balance_wallet</span>
+</div>
+<div class="min-w-0">
+<p class="font-label-md text-label-md text-on-surface truncate">Cuenta Simple Soles</p>
+<p class="font-telemetry-code text-telemetry-code text-on-surface-variant truncate">193-94829104-0-12</p>
+</div>
+</div>
+<div class="text-right shrink-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant block">Saldo post-cargo</span>
+<span class="font-financial-amount-card text-financial-amount-card text-primary text-[15px]">S/ 4,500.20</span>
+</div>
+</div>
+<!-- Destination Beneficiary -->
+<div class="bg-surface-container-low rounded-xl p-space-sm flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs min-w-0">
+<div class="w-9 h-9 rounded-full bg-surface-container-highest flex items-center justify-center shrink-0 text-primary">
+<span class="material-symbols-outlined text-[19px]">person</span>
+</div>
+<div class="min-w-0">
+<p class="font-headline-sm text-headline-sm text-on-surface font-semibold text-[15px] truncate">María Elena Torres Ramos</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1">
+<span>Banco de Crédito del Perú (BCP)</span>
+</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-tertiary-container text-[20px]">check_circle</span>
+</div>
+<!-- CCI Validation Pill -->
+<div class="bg-surface-container rounded-lg p-2 flex items-center justify-between gap-space-xs">
+<div class="flex items-center gap-1.5 min-w-0">
+<span class="material-symbols-outlined text-primary text-[16px]">domain_verification</span>
+<span class="font-telemetry-code text-telemetry-code text-primary truncate">CCI: 002-191-002849103829-54</span>
+</div>
+<span class="font-label-sm text-label-sm text-tertiary-fixed-dim bg-tertiary px-1.5 py-0.5 rounded uppercase shrink-0">Validador BCR</span>
+</div>
+</div>
+<!-- Concept -->
+<div class="bg-surface-container-low rounded-xl p-space-sm flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-outline text-[18px]">description</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Motivo / Concepto</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface font-medium">Pago de cuota de alquiler</span>
+</div>
+</div>
+</div>
+<!-- Security Audit Telemetry Box (RNF-02, RNF-05) -->
+<div class="bg-primary rounded-xl p-space-md text-on-primary shadow-sm flex flex-col gap-space-xs relative overflow-hidden">
+<!-- Ambient light spot -->
+<div class="absolute -right-10 -bottom-10 w-32 h-32 rounded-full bg-secondary-container/20 blur-2xl pointer-events-none"></div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-secondary-container text-[18px]">verified_user</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary-fixed">Auditoría Criptográfica</span>
+</div>
+<span class="font-telemetry-code text-telemetry-code text-secondary-fixed bg-on-primary-fixed-variant px-2 py-0.5 rounded-full">
+          FIPS 140-2
+        </span>
+</div>
+<div class="grid grid-cols-1 gap-1.5 pt-1">
+<div class="bg-on-primary-fixed/40 rounded-lg p-space-xs flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-primary-fixed">Clasificación IA:</span>
+<span class="font-telemetry-code text-telemetry-code text-tertiary-fixed font-bold">Transferencia (98.6% Confianza)</span>
+</div>
+<div class="bg-on-primary-fixed/40 rounded-lg p-space-xs flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-primary-fixed">Token de Sesión:</span>
+<span class="font-telemetry-code text-telemetry-code text-on-primary-container truncate ml-2">JWT: HMAC-SHA256 (Exp: 02:44m)</span>
+</div>
+</div>
+</div>
+<!-- Biometric Hardware Confirmation Matrix (RNF-03) -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-md flex flex-col items-center text-center gap-space-sm relative" id="biometric-zone">
+<div class="relative flex items-center justify-center my-2">
+<!-- Ripple Rings -->
+<div class="absolute w-28 h-28 rounded-full bg-secondary-container/15 animate-ping opacity-75" id="bio-pulse-outer"></div>
+<div class="absolute w-24 h-24 rounded-full bg-primary/10" id="bio-pulse-mid"></div>
+<!-- Fingerprint Interactive Trigger -->
+<button class="relative z-10 w-20 h-20 rounded-full bg-gradient-to-br from-primary to-primary-container text-on-primary flex items-center justify-center shadow-lg active:scale-95 transition-all" id="btn-biometric-touch" type="button">
+<span class="material-symbols-outlined text-[44px] text-secondary-container transition-transform" id="fingerprint-icon">fingerprint</span>
+</button>
+</div>
+<div class="flex flex-col gap-0.5 max-w-[280px]">
+<h2 class="font-headline-sm text-headline-sm text-primary font-bold">Autorización Biométrica</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant" id="bio-instruction">
+          Mantén presionado el sensor o toca el botón para firmar el paquete de pago.
+        </p>
+</div>
+<!-- Action Confirmation Primary CTA -->
+<button class="w-full bg-secondary-container text-on-primary font-headline-sm text-headline-sm h-[52px] rounded-xl flex items-center justify-center gap-2 shadow-md active:scale-[0.985] transition-all" id="btn-autorizar-cta" type="button">
+<span class="material-symbols-outlined text-[22px]">touch_app</span>
+<span>Autorizar con Huella</span>
+</button>
+<!-- TOTP Manual Alternative Dropdown / Toggle -->
+<button class="mt-1 flex items-center gap-1.5 font-label-md text-label-md text-primary hover:text-secondary transition-colors" id="btn-toggle-totp" type="button">
+<span class="material-symbols-outlined text-[18px]">pin</span>
+<span>Ingresar código TOTP manual (6 dígitos)</span>
+</button>
+<!-- Hidden by default TOTP input drawer -->
+<div class="hidden w-full flex-col gap-space-sm pt-space-xs mt-space-xs border-t-0 bg-surface-container-low p-space-sm rounded-xl" id="totp-container">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">Clave Digital Token Móvil</span>
+<span class="font-telemetry-code text-telemetry-code text-secondary font-bold" id="totp-timer">Validez: 24s</span>
+</div>
+<div class="flex justify-between gap-1">
+<input class="w-10 h-12 text-center rounded-lg bg-surface-container-lowest font-headline-md text-headline-md text-primary font-bold shadow-sm focus:outline-none" inputmode="numeric" maxlength="1" type="text" value="8"/>
+<input class="w-10 h-12 text-center rounded-lg bg-surface-container-lowest font-headline-md text-headline-md text-primary font-bold shadow-sm focus:outline-none" inputmode="numeric" maxlength="1" type="text" value="4"/>
+<input class="w-10 h-12 text-center rounded-lg bg-surface-container-lowest font-headline-md text-headline-md text-primary font-bold shadow-sm focus:outline-none" inputmode="numeric" maxlength="1" type="text" value="1"/>
+<input class="w-10 h-12 text-center rounded-lg bg-surface-container-lowest font-headline-md text-headline-md text-primary font-bold shadow-sm focus:outline-none" inputmode="numeric" maxlength="1" placeholder="•" type="text"/>
+<input class="w-10 h-12 text-center rounded-lg bg-surface-container-lowest font-headline-md text-headline-md text-primary font-bold shadow-sm focus:outline-none" inputmode="numeric" maxlength="1" placeholder="•" type="text"/>
+<input class="w-10 h-12 text-center rounded-lg bg-surface-container-lowest font-headline-md text-headline-md text-primary font-bold shadow-sm focus:outline-none" inputmode="numeric" maxlength="1" placeholder="•" type="text"/>
+</div>
+<button class="w-full bg-primary text-on-primary py-2.5 rounded-lg font-label-md text-label-md font-semibold" id="btn-submit-totp" type="button">
+          Confirmar con Clave Digital
+        </button>
+</div>
+</div>
+<!-- Emergency Card Freeze Toggle (RF-06 Safety Assurance) -->
+<div class="bg-surface-container-highest rounded-xl p-space-md flex items-center justify-between gap-space-sm shadow-sm">
+<div class="flex items-center gap-space-xs min-w-0">
+<div class="w-9 h-9 rounded-full bg-error-container text-on-error-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">credit_card_off</span>
+</div>
+<div class="min-w-0">
+<p class="font-headline-sm text-headline-sm text-on-background text-[14px] font-bold truncate">¿Dudas sobre esta operación?</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Bloquea temporalmente tu débito asociada</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0">
+<input class="sr-only peer" id="toggle-bloqueo" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-outline-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-surface-container-lowest after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-error"></div>
+</label>
+</div>
+<!-- Active Card Freeze Notice Banner (Interactive Target) -->
+<div class="hidden bg-error-container text-on-error-container rounded-xl p-space-sm flex items-center gap-space-xs shadow-sm" id="freeze-alert-panel">
+<span class="material-symbols-outlined text-[20px] shrink-0">shield_lock</span>
+<p class="font-body-sm text-body-sm leading-tight">
+<strong>Protocolo RF-06:</strong> Tarjeta de débito bloqueada preventivamente. La transferencia requiere un paso de desbloqueo facial adicional.
+      </p>
+</div>
+<!-- Backend Compliance Assurance Footnote -->
+<div class="flex items-center justify-center gap-1.5 py-space-sm text-center">
+<span class="material-symbols-outlined text-[16px] text-tertiary">database</span>
+<p class="font-telemetry-code text-telemetry-code text-on-surface-variant">
+        Transacción procesada directamente por core PostgreSQL Banco Amazónico.
+      </p>
+</div>
+</div>
+<!-- Success Modal Overlay (Simulated Transaction Fulfillment) -->
+<div class="fixed inset-0 z-50 bg-inverse-surface/60 backdrop-blur-sm hidden flex-col items-center justify-end p-margin pb-safe" id="modal-success">
+<div class="w-full bg-surface-container-lowest rounded-2xl p-space-lg shadow-2xl flex flex-col items-center text-center gap-space-sm animate-bounce-short">
+<div class="w-16 h-16 rounded-full bg-surface-container flex items-center justify-center text-on-tertiary-container shadow-sm">
+<span class="material-symbols-outlined text-[36px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<h3 class="font-headline-lg text-headline-lg text-primary">¡Transferencia Exitosa!</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+        Se han transferido <strong class="text-on-surface">S/ 350.00</strong> a María Elena Torres Ramos sin cobro de comisiones.
+      </p>
+<div class="w-full bg-surface-container-low rounded-xl p-space-sm flex flex-col gap-1 text-left my-1">
+<div class="flex justify-between">
+<span class="font-body-sm text-body-sm text-on-surface-variant">N° Operación:</span>
+<span class="font-telemetry-code text-telemetry-code text-primary font-bold">OP-9482019482</span>
+</div>
+<div class="flex justify-between">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Constancia Digital:</span>
+<span class="font-telemetry-code text-telemetry-code text-tertiary">FIRMADA DIGITALMENTE</span>
+</div>
+</div>
+<div class="w-full flex gap-space-sm pt-space-xs">
+<button class="flex-1 bg-surface-container text-primary font-headline-sm text-headline-sm h-12 rounded-xl flex items-center justify-center gap-1" onclick="document.getElementById('modal-success').classList.add('hidden')">
+<span class="material-symbols-outlined text-[18px]">share</span> Compartir
+        </button>
+<button class="flex-1 bg-primary text-on-primary font-headline-sm text-headline-sm h-12 rounded-xl flex items-center justify-center" onclick="window.history.back()">
+          Finalizar
+        </button>
+</div>
+</div>
+</div>
+</div>
+<script>
+  // Interactive DOM hooks for Biometric consensus & Security toggles
+  const bioBtn = document.getElementById('btn-biometric-touch');
+  const autorizarCta = document.getElementById('btn-autorizar-cta');
+  const bioPulse = document.getElementById('bio-pulse-outer');
+  const bioInstruction = document.getElementById('bio-instruction');
+  const fingerprintIcon = document.getElementById('fingerprint-icon');
+  const modalSuccess = document.getElementById('modal-success');
+  const toggleBloqueo = document.getElementById('toggle-bloqueo');
+  const freezePanel = document.getElementById('freeze-alert-panel');
+  const btnToggleTotp = document.getElementById('btn-toggle-totp');
+  const totpContainer = document.getElementById('totp-container');
+  const btnSubmitTotp = document.getElementById('btn-submit-totp');
+
+  function triggerBiometricConsensus() {
+    bioInstruction.innerText = "Verificando huella dactilar con Secure Enclave...";
+    bioInstruction.classList.add('text-secondary-container', 'font-bold');
+    fingerprintIcon.classList.add('scale-110');
+    bioPulse.classList.add('bg-tertiary-fixed', 'animate-ping');
+
+    setTimeout(() => {
+      fingerprintIcon.innerText = "task_alt";
+      fingerprintIcon.classList.remove('text-secondary-container');
+      fingerprintIcon.classList.add('text-tertiary-fixed-dim');
+      bioInstruction.innerText = "¡Identidad confirmada! Despachando a PostgreSQL...";
+
+      setTimeout(() => {
+        modalSuccess.classList.remove('hidden');
+        modalSuccess.classList.add('flex');
+      }, 700);
+    }, 900);
+  }
+
+  if (bioBtn) {
+    bioBtn.addEventListener('click', triggerBiometricConsensus);
+  }
+
+  if (autorizarCta) {
+    autorizarCta.addEventListener('click', triggerBiometricConsensus);
+  }
+
+  if (toggleBloqueo) {
+    toggleBloqueo.addEventListener('change', (e) => {
+      if (e.target.checked) {
+        freezePanel.classList.remove('hidden');
+        freezePanel.classList.add('flex');
+      } else {
+        freezePanel.classList.add('hidden');
+        freezePanel.classList.remove('flex');
+      }
+    });
+  }
+
+  if (btnToggleTotp && totpContainer) {
+    btnToggleTotp.addEventListener('click', () => {
+      totpContainer.classList.toggle('hidden');
+      totpContainer.classList.toggle('flex');
+    });
+  }
+
+  if (btnSubmitTotp) {
+    btnSubmitTotp.addEventListener('click', () => {
+      modalSuccess.classList.remove('hidden');
+      modalSuccess.classList.add('flex');
+    });
+  }
+</script></main></body></html>

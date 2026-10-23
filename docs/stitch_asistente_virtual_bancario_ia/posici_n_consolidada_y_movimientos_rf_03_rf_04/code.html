@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "secondary-fixed-dim": "#ffb68c", "surface-container-highest": "#dae2fd", "on-secondary-container": "#5a2600", "on-tertiary": "#ffffff", "on-primary-fixed-variant": "#1f3ea0", "on-background": "#131b2e", "on-primary-container": "#7f99ff", "outline": "#757684", "surface-container-lowest": "#ffffff", "surface-container-low": "#f2f3ff", "surface-dim": "#d2d9f4", "secondary-container": "#fd7700", "error-container": "#ffdad6", "on-primary-fixed": "#001452", "on-tertiary-container": "#45b180", "on-tertiary-fixed-variant": "#005235", "surface-tint": "#3c57b9", "primary-container": "#002a8f", "surface": "#faf8ff", "on-primary": "#ffffff", "on-error-container": "#93000a", "primary-fixed-dim": "#b7c4ff", "on-secondary": "#ffffff", "tertiary": "#002616", "primary-fixed": "#dde1ff", "inverse-on-surface": "#eef0ff", "background": "#faf8ff", "inverse-primary": "#b7c4ff", "on-surface-variant": "#444652", "surface-container-high": "#e2e7ff", "secondary": "#9a4600", "error": "#ba1a1a", "on-secondary-fixed-variant": "#753400", "on-tertiary-fixed": "#002113", "surface-bright": "#faf8ff", "on-secondary-fixed": "#321200", "primary": "#00185e", "surface-variant": "#dae2fd", "outline-variant": "#c5c5d4", "tertiary-fixed-dim": "#71dba6", "inverse-surface": "#283044", "surface-container": "#eaedff", "on-error": "#ffffff", "on-surface": "#131b2e", "secondary-fixed": "#ffdbc9", "tertiary-fixed": "#8df7c1", "tertiary-container": "#003e27" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "space-xl": "2rem", "margin-tablet": "1.5rem", "space-sm": "0.5rem", "gutter-sm": "0.75rem", "gutter": "1rem", "space-md": "1rem", "margin": "1rem", "space-lg": "1.5rem", "space-xs": "0.25rem" }, fontFamily: { "telemetry-code": ["JetBrains Mono"], "label-sm": ["Hanken Grotesk"], "headline-lg": ["Space Grotesk"], "headline-sm": ["Space Grotesk"], "body-sm": ["Hanken Grotesk"], "financial-amount-hero": ["Space Grotesk"], "label-md": ["Hanken Grotesk"], "headline-md": ["Space Grotesk"], "body-md": ["Hanken Grotesk"], "body-lg": ["Hanken Grotesk"], "financial-amount-card": ["Space Grotesk"], "headline-xl": ["Space Grotesk"] }, fontSize: { "telemetry-code": ["11px", { lineHeight: "14px", letterSpacing: "0.04em", fontWeight: "500" }], "label-sm": ["11px", { lineHeight: "14px", letterSpacing: "0.02em", fontWeight: "600" }], "headline-lg": ["26px", { lineHeight: "34px", letterSpacing: "-0.02em", fontWeight: "700" }], "headline-sm": ["18px", { lineHeight: "24px", fontWeight: "600" }], "body-sm": ["12px", { lineHeight: "16px", fontWeight: "400" }], "financial-amount-hero": ["36px", { lineHeight: "44px", letterSpacing: "-0.02em", fontWeight: "700" }], "label-md": ["13px", { lineHeight: "18px", letterSpacing: "0.01em", fontWeight: "600" }], "headline-md": ["20px", { lineHeight: "28px", letterSpacing: "-0.01em", fontWeight: "600" }], "body-md": ["14px", { lineHeight: "20px", fontWeight: "400" }], "body-lg": ["16px", { lineHeight: "24px", fontWeight: "400" }], "financial-amount-card": ["22px", { lineHeight: "28px", fontWeight: "700" }], "headline-xl": ["32px", { lineHeight: "40px", letterSpacing: "-0.03em", fontWeight: "700" }] } } } };</script><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased flex flex-col min-h-screen"><header class="fixed top-0 inset-x-0 z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-16 px-margin flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-xs"><img alt="Banco Amazónico Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1WGAjRgBO1O1T4PBs1v6klyDkG2PGehxcoSlq5Mp2Z2dUA9CwnvvF_b1XgYdypf17k_CBl3bEL5gd-e2F-o7aWtafkx0GcqxzOEV-EN2cOMREYlpjqkZPlxEscy4QBJovM_FkMkjdAJnLmhbSqPw0PXJ-byfuCZC4EQmQHsPCwun4FdebmWQtMTnfQP4K0zkMN-Ipu9wZnG7Zq9lMwGMbI7m4oiv9pmNAyaA0efJoi6Bx6dj3HNRUIGSH19"/><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-primary tracking-tight leading-none">Amazónico</span><span class="font-label-sm text-label-sm text-on-surface-variant font-normal">Inicio</span></div></div><div class="flex items-center gap-space-xs"><div class="flex items-center gap-1.5 px-2 py-1 rounded-full bg-surface-container-high"><span class="w-1.5 h-1.5 rounded-full bg-on-tertiary-container animate-pulse"></span><span class="material-symbols-outlined text-primary text-[15px]">lock</span><span class="font-telemetry-code text-telemetry-code text-primary uppercase">TLS 1.3</span></div><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-2 ring-primary-fixed" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7ZIAUVF_yGyyjGwdQejTVRrt5EJtJfynAPkZO_d8p96MOQ5CV0BfokQPK5yn7Cq0j-XcDuGoDR_x4EGyUXcLN_t6blqnyuE7h5j3y2-8cpqHUiAhbBHDlrwSyB4amMmEIlNtArOooWzAsOX5paOfZevIwqtEUgwKKxVNMJSJuuEWAq8uP0HegFoHvTcpHi_qocsXyShDGmaaYnrSRXeS2oM_swVMLCKvpJh4JbXSt2IYd68SaP0rjVA"/></div></div></header><main class="flex flex-col relative w-full pt-16 pb-20 bg-surface"><div class="flex flex-col w-full px-margin pb-space-lg gap-space-md">
+<!-- Technical Verification Tag (Academic / Teacher evaluation) -->
+<div class="w-full mt-2 bg-surface-container px-3 py-1.5 rounded-lg flex items-center justify-between shadow-sm">
+<div class="flex items-center gap-1.5 truncate">
+<span class="material-symbols-outlined text-primary text-[14px]">terminal</span>
+<span class="font-telemetry-code text-[10px] text-on-surface-variant truncate">
+        RNF-03: Sesión protegida con JWT | Consulta saldo PostgreSQL (24ms)
+      </span>
+</div>
+<span class="px-1.5 py-0.5 rounded bg-tertiary-fixed text-tertiary font-telemetry-code text-[9px] uppercase font-bold shrink-0">
+      RF-03/04
+    </span>
+</div>
+<!-- Header Welcome Greeting & Session Telemetry -->
+<div class="flex items-center justify-between pt-1">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Bienvenido de nuevo</span>
+<h1 class="font-headline-lg text-headline-lg text-primary tracking-tight">Hola, Carlos</h1>
+</div>
+<!-- Live JWT Countdown Chip -->
+<div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-high shadow-sm">
+<span class="w-2 h-2 rounded-full bg-on-tertiary-container animate-ping"></span>
+<span class="material-symbols-outlined text-[14px] text-on-tertiary-container">lock</span>
+<span class="font-telemetry-code text-[11px] text-primary font-medium" id="jwtTimer">JWT: 4:18m</span>
+</div>
+</div>
+<!-- AI Copilot Banner: Asistente IA Amazónico -->
+<a class="relative overflow-hidden rounded-xl bg-gradient-to-r from-primary via-primary-container to-secondary p-4 shadow-md text-on-primary active:scale-[0.985] transition-transform" href="#">
+<div class="relative z-10 flex items-center justify-between gap-3">
+<div class="flex items-start gap-3">
+<div class="w-10 h-10 rounded-xl bg-secondary-container flex items-center justify-center text-on-secondary shadow-sm shrink-0">
+<span class="material-symbols-outlined text-[24px]">smart_toy</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<span class="font-headline-sm text-headline-sm leading-tight text-on-primary">Asistente IA Amazónico</span>
+<span class="px-1.5 py-0.2 rounded-full bg-secondary-container text-on-secondary font-telemetry-code text-[9px] uppercase font-bold">Activo</span>
+</div>
+<p class="font-body-sm text-body-sm text-surface-container-highest mt-0.5 leading-snug">
+            ¿Dudas sobre tus cuentas o gastos? Pregúntale al copiloto financiero.
+          </p>
+</div>
+</div>
+<div class="w-8 h-8 rounded-full bg-on-primary/10 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-primary text-[20px]">chevron_right</span>
+</div>
+</div>
+<!-- Subtle Ambient Graphic element -->
+<div class="absolute -right-4 -bottom-6 w-24 h-24 rounded-full bg-secondary-container/20 blur-xl pointer-events-none"></div>
+</a>
+<!-- Bank Accounts Stack (BCP Style Cards) -->
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between px-1">
+<span class="font-headline-sm text-headline-sm text-primary">Tus Cuentas</span>
+<button class="flex items-center gap-1 font-label-md text-label-md text-secondary-container hover:opacity-80 transition-opacity" id="toggleBalanceBtn">
+<span class="material-symbols-outlined text-[18px]" id="eyeIcon">visibility</span>
+<span id="eyeText">Ocultar saldos</span>
+</button>
+</div>
+<!-- Primary Account: Cuenta Simple Soles -->
+<div class="w-full rounded-xl bg-surface-container-lowest p-4 shadow-[0_2px_12px_rgba(0,24,94,0.06)] flex flex-col gap-3">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-9 h-9 rounded-lg bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">account_balance_wallet</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-[16px] text-primary font-bold">Cuenta Simple Soles</span>
+<span class="font-telemetry-code text-[11px] text-on-surface-variant">No. 193-94829104-0-12</span>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high font-telemetry-code text-[10px] text-primary uppercase font-medium">Principal</span>
+</div>
+<!-- CCI telemetry block -->
+<div class="flex items-center justify-between bg-surface-container-low px-2.5 py-1.5 rounded-lg">
+<div class="flex flex-col">
+<span class="font-telemetry-code text-[9px] text-on-surface-variant uppercase">Código Interbancario (CCI)</span>
+<span class="font-telemetry-code text-[11px] text-primary">002-193-009482910401-18</span>
+</div>
+<button class="p-1 rounded text-primary hover:bg-surface-container-high active:scale-95 transition-transform" onclick="navigator.clipboard?.writeText('00219300948291040118')" title="Copiar CCI">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+</button>
+</div>
+<!-- Big Saldo Display -->
+<div class="flex flex-col pt-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Saldo disponible</span>
+<div class="flex items-baseline gap-1">
+<span class="font-headline-sm text-headline-sm text-primary font-bold">S/</span>
+<span class="balance-item font-financial-amount-hero text-financial-amount-hero text-primary tracking-tight" data-amount="4,850.20">4,850.20</span>
+</div>
+</div>
+<!-- Inline Quick Account Actions -->
+<div class="grid grid-cols-3 gap-2 pt-2">
+<button class="flex items-center justify-center gap-1.5 py-2 px-1 rounded-lg bg-surface-container hover:bg-surface-container-high text-primary font-label-md text-label-md active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined text-[18px]">send</span>
+<span>Transferir</span>
+</button>
+<button class="flex items-center justify-center gap-1.5 py-2 px-1 rounded-lg bg-surface-container hover:bg-surface-container-high text-primary font-label-md text-label-md active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined text-[18px]">receipt_long</span>
+<span>Pagar</span>
+</button>
+<button class="flex items-center justify-center gap-1.5 py-2 px-1 rounded-lg bg-surface-container hover:bg-surface-container-high text-primary font-label-md text-label-md active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined text-[18px]">list_alt</span>
+<span>Detalles</span>
+</button>
+</div>
+</div>
+<!-- Secondary Account: Cuenta de Ahorros Dólares -->
+<div class="w-full rounded-xl bg-surface-container-lowest p-4 shadow-[0_2px_12px_rgba(0,24,94,0.06)] flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">attach_money</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-[15px] text-primary font-semibold">Cuenta de Ahorros Dólares</span>
+<span class="font-telemetry-code text-[11px] text-on-surface-variant">No. 193-81023941-1-05</span>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-label-sm text-[11px] text-on-surface-variant">Disponible</span>
+<div class="flex items-baseline gap-1">
+<span class="font-label-md text-label-md text-primary font-bold">US$</span>
+<span class="balance-item font-financial-amount-card text-financial-amount-card text-primary" data-amount="1,240.00">1,240.00</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Central Circular Quick Shortcuts (BCP App Pattern) -->
+<div class="flex flex-col gap-2 pt-1">
+<span class="font-label-md text-label-md text-on-surface-variant px-1 font-semibold">Operaciones Frecuentes</span>
+<div class="grid grid-cols-4 gap-2">
+<!-- Op 1 -->
+<a class="flex flex-col items-center gap-1.5 group" href="#">
+<div class="w-14 h-14 rounded-2xl bg-surface-container-lowest shadow-sm flex items-center justify-center text-primary group-active:scale-95 group-hover:bg-primary-fixed transition-all">
+<span class="material-symbols-outlined text-[26px]">swap_horiz</span>
+</div>
+<span class="font-label-sm text-[11px] text-center text-on-surface font-medium leading-tight line-clamp-2">Transferir a Terceros</span>
+</a>
+<!-- Op 2 -->
+<a class="flex flex-col items-center gap-1.5 group" href="#">
+<div class="w-14 h-14 rounded-2xl bg-surface-container-lowest shadow-sm flex items-center justify-center text-primary group-active:scale-95 group-hover:bg-primary-fixed transition-all">
+<span class="material-symbols-outlined text-[26px]">payments</span>
+</div>
+<span class="font-label-sm text-[11px] text-center text-on-surface font-medium leading-tight line-clamp-2">Pagar Servicios</span>
+</a>
+<!-- Op 3: Mobile Rail Yape / Plin -->
+<a class="flex flex-col items-center gap-1.5 group" href="#">
+<div class="w-14 h-14 rounded-2xl bg-secondary-container shadow-[0_4px_12px_rgba(253,119,0,0.3)] flex items-center justify-center text-on-secondary group-active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[26px]">bolt</span>
+</div>
+<span class="font-label-sm text-[11px] text-center text-secondary font-bold leading-tight line-clamp-2">Yape / Plin Amazónico</span>
+</a>
+<!-- Op 4: Card Security / Lock -->
+<a class="flex flex-col items-center gap-1.5 group" href="#">
+<div class="w-14 h-14 rounded-2xl bg-surface-container-lowest shadow-sm flex items-center justify-center text-error group-active:scale-95 group-hover:bg-error-container transition-all">
+<span class="material-symbols-outlined text-[26px]">credit_card_off</span>
+</div>
+<span class="font-label-sm text-[11px] text-center text-on-surface font-medium leading-tight line-clamp-2">Bloquear Tarjeta</span>
+</a>
+</div>
+</div>
+<!-- Promotional AI Insight Card -->
+<div class="w-full bg-surface-container-low rounded-xl p-3 flex items-center gap-3 shadow-sm">
+<div class="w-8 h-8 rounded-full bg-secondary/10 flex items-center justify-center text-secondary shrink-0">
+<span class="material-symbols-outlined text-[18px]">insights</span>
+</div>
+<div class="flex flex-col min-w-0 flex-1">
+<span class="font-label-sm text-label-sm text-secondary font-semibold">Consejo Presupuestal IA</span>
+<span class="font-body-sm text-[11px] text-on-surface-variant truncate">Has ahorrado S/ 320 más que el mes pasado. ¡Buen ritmo!</span>
+</div>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant shrink-0">arrow_forward</span>
+</div>
+<!-- Recent Ledger / Movimientos (RF-04) -->
+<div class="flex flex-col gap-2 pt-1">
+<div class="flex items-center justify-between px-1">
+<div class="flex items-center gap-1.5">
+<span class="font-headline-sm text-headline-sm text-primary">Últimos Movimientos</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-telemetry-code text-[10px]">RF-04</span>
+</div>
+<a class="font-label-md text-label-md text-secondary-container hover:underline" href="#">Ver todos</a>
+</div>
+<!-- Movement List -->
+<div class="bg-surface-container-lowest rounded-xl shadow-[0_2px_8px_rgba(0,0,0,0.04)] overflow-hidden flex flex-col">
+<!-- Transaction 1: Supermercados Metro -->
+<div class="flex items-center justify-between p-3.5 hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-full bg-error-container/40 flex items-center justify-center text-error shrink-0">
+<span class="material-symbols-outlined text-[20px]">shopping_cart</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-[14px] text-on-surface font-semibold truncate">Supermercados Metro</span>
+<span class="font-body-sm text-[11px] text-on-surface-variant">Hoy 14:20 • Débito Tarjeta</span>
+</div>
+</div>
+<div class="flex flex-col items-end shrink-0 pl-2">
+<span class="font-financial-amount-card text-[15px] text-error font-bold">-S/ 184.50</span>
+<span class="font-telemetry-code text-[10px] text-outline">Procesado</span>
+</div>
+</div>
+<!-- Transaction 2: Transferencia Recibida Juan Perez -->
+<div class="flex items-center justify-between p-3.5 bg-surface-container-lowest hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-full bg-tertiary-fixed/40 flex items-center justify-center text-on-tertiary-container shrink-0">
+<span class="material-symbols-outlined text-[20px]">call_received</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-[14px] text-on-surface font-semibold truncate">Transferencia de Juan Pérez</span>
+<span class="font-body-sm text-[11px] text-on-surface-variant">Hoy 10:15 • Yape Amazónico</span>
+</div>
+</div>
+<div class="flex flex-col items-end shrink-0 pl-2">
+<span class="font-financial-amount-card text-[15px] text-on-tertiary-container font-bold">+S/ 350.00</span>
+<span class="font-telemetry-code text-[10px] text-on-tertiary-container font-medium">Abono</span>
+</div>
+</div>
+<!-- Transaction 3: Inkafarma -->
+<div class="flex items-center justify-between p-3.5 bg-surface-container-lowest hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-full bg-error-container/40 flex items-center justify-center text-error shrink-0">
+<span class="material-symbols-outlined text-[20px]">medication</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-[14px] text-on-surface font-semibold truncate">Farmacias Inkafarma</span>
+<span class="font-body-sm text-[11px] text-on-surface-variant">Ayer 19:40 • Compra POS</span>
+</div>
+</div>
+<div class="flex flex-col items-end shrink-0 pl-2">
+<span class="font-financial-amount-card text-[15px] text-error font-bold">-S/ 42.80</span>
+<span class="font-telemetry-code text-[10px] text-outline">Procesado</span>
+</div>
+</div>
+<!-- Transaction 4: Sedapal -->
+<div class="flex items-center justify-between p-3.5 bg-surface-container-lowest hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[20px]">water_drop</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-[14px] text-on-surface font-semibold truncate">Pago de Servicio Sedapal</span>
+<span class="font-body-sm text-[11px] text-on-surface-variant">16 Oct • Banca Móvil</span>
+</div>
+</div>
+<div class="flex flex-col items-end shrink-0 pl-2">
+<span class="font-financial-amount-card text-[15px] text-error font-bold">-S/ 85.00</span>
+<span class="font-telemetry-code text-[10px] text-outline">Recibo 94812</span>
+</div>
+</div>
+<!-- Transaction 5: Retiro Cajero -->
+<div class="flex items-center justify-between p-3.5 bg-surface-container-lowest hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[20px]">local_atm</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-[14px] text-on-surface font-semibold truncate">Retiro Cajero Automático</span>
+<span class="font-body-sm text-[11px] text-on-surface-variant">15 Oct • ATM Jockey Plaza</span>
+</div>
+</div>
+<div class="flex flex-col items-end shrink-0 pl-2">
+<span class="font-financial-amount-card text-[15px] text-error font-bold">-S/ 200.00</span>
+<span class="font-telemetry-code text-[10px] text-outline">Efectivo</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Real-Time Token & Security Banner (RNF-05) -->
+<div class="rounded-xl bg-surface-container p-3 flex items-center justify-between mt-1">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">enhanced_encryption</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-[11px] text-primary font-bold">Autenticación Multifactor Activa</span>
+<span class="font-telemetry-code text-[10px] text-on-surface-variant">Algoritmo SHA-256 • Token en enclave seguro</span>
+</div>
+</div>
+<span class="w-2.5 h-2.5 rounded-full bg-on-tertiary-container shadow-[0_0_8px_rgba(69,177,128,0.8)]"></span>
+</div>
+</div>
+<script>
+  // Dynamic In-page Micro-interactions for Banking Realism
+  (function() {
+    let balancesHidden = false;
+    const toggleBtn = document.getElementById('toggleBalanceBtn');
+    const eyeIcon = document.getElementById('eyeIcon');
+    const eyeText = document.getElementById('eyeText');
+    const balanceElements = document.querySelectorAll('.balance-item');
+
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', () => {
+        balancesHidden = !balancesHidden;
+        balanceElements.forEach(el => {
+          if (balancesHidden) {
+            el.dataset.real = el.textContent;
+            el.textContent = '••••••';
+          } else {
+            el.textContent = el.dataset.amount || el.dataset.real;
+          }
+        });
+        if (eyeIcon) eyeIcon.textContent = balancesHidden ? 'visibility_off' : 'visibility';
+        if (eyeText) eyeText.textContent = balancesHidden ? 'Mostrar saldos' : 'Ocultar saldos';
+      });
+    }
+
+    // Live Session JWT Countdown (RNF-03 visual indicator)
+    let totalSeconds = 258; // 4:18
+    const jwtDisplay = document.getElementById('jwtTimer');
+    if (jwtDisplay) {
+      setInterval(() => {
+        if (totalSeconds > 0) {
+          totalSeconds--;
+          const mins = Math.floor(totalSeconds / 60);
+          const secs = totalSeconds % 60;
+          jwtDisplay.textContent = `JWT: ${mins}:${secs < 10 ? '0' : ''}${secs}m`;
+        } else {
+          jwtDisplay.textContent = 'JWT Expiring...';
+        }
+      }, 1000);
+    }
+  })();
+</script></main><nav class="fixed bottom-0 inset-x-0 z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-2px_12px_rgba(0,0,0,0.05)]" data-active-classes="text-secondary-container"><div class="flex justify-around items-center h-20 px-space-xs"><a aria-current="page" class="flex flex-col items-center justify-center gap-0.5 min-w-[56px] min-h-[44px] py-1 transition-colors text-secondary-container" data-path="inicio" href="#"><span class="material-symbols-outlined text-[24px]">account_balance</span><span class="font-label-sm text-label-sm">Inicio</span></a><a class="flex flex-col items-center justify-center gap-0.5 min-w-[56px] min-h-[44px] py-1 text-on-surface-variant transition-colors" data-path="operaciones" href="#"><span class="material-symbols-outlined text-[24px]">sync_alt</span><span class="font-label-sm text-label-sm">Operaciones</span></a><a class="flex flex-col items-center justify-center gap-0.5 min-w-[56px] min-h-[44px] py-1 text-on-surface-variant transition-colors relative" data-path="asistente-ia" href="#"><div class="relative flex items-center justify-center"><span class="material-symbols-outlined text-[24px]">smart_toy</span><span class="absolute -top-1 -right-2 px-1 py-0.2 rounded-full bg-secondary-container text-on-secondary font-telemetry-code text-[9px] font-bold leading-tight uppercase">IA</span></div><span class="font-label-sm text-label-sm">Asistente IA</span></a><a class="flex flex-col items-center justify-center gap-0.5 min-w-[56px] min-h-[44px] py-1 text-on-surface-variant transition-colors" data-path="seguridad" href="#"><span class="material-symbols-outlined text-[24px]">shield</span><span class="font-label-sm text-label-sm">Seguridad</span></a></div></nav></body></html>

@@ -1,0 +1,40 @@
+# Secretos: lo más importante. Nunca deben subir a GitHub.
+.env
+.env.*
+!.env.example
+
+# Entornos virtuales de Python (se regeneran con requirements.txt)
+.venv/
+venv/
+
+# Basura de Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Frontend (cuando llegue)
+node_modules/
+dist/
+frontend/android/app/build/
+*.apk
+*.aab
+*.jks
+*.keystore
+
+# Datos y modelos locales pesados
+*.gguf
+*.bin
+ollama_data/
+
+# Resultados de pruebas de carga y evidencias temporales
+qa/k6/salida/
+*.log
+
+# Editor y sistema operativo
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
