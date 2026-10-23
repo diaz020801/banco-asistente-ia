@@ -91,7 +91,25 @@ respuesta del modelo (preguntas de productos) o derivación a un asesor si la co
 - Transferir o bloquear por chat crea una **acción pendiente**; nada se ejecuta hasta
   `POST /chat/acciones/{id}/confirmar` con huella o TOTP.
 - `done` trae `ttft_ms` (primer fragmento) y `latencia_ms` (total) para RNF-01.
-- El modelo por defecto es `LLMFalso` (`LLM_PROVEEDOR=falso`). Ollama llega en la capa 6.
+- El modelo por defecto es `LLMFalso` (`LLM_PROVEEDOR=falso`). Para usar el modelo real en la
+  laptop con GPU:
+
+  ```powershell
+  winget install Ollama.Ollama
+  ollama pull llama3.1:8b
+  # en backend/.env:  LLM_PROVEEDOR=ollama  y  OLLAMA_MODELO=llama3.1:8b
+  ```
+
+  Las pruebas (`pytest`) siempre usan `LLMFalso`, aunque el `.env` diga `ollama`.
+
+## Mediciones
+
+```powershell
+# RNF-01: latencia con Ollama (levanta su propio uvicorn en el puerto 8077)
+python ..\qa\medir_latencia_llm.py --modelos llama3.1:8b llama3.2:3b --n 50 --guardar
+# RNF-05: acierto de intenciones (con --llm ollama usa el modelo como respaldo de las reglas)
+python ..\qa\evaluar_intenciones.py ..\qa\dataset\consultas_desarrollo.jsonl --llm ollama
+```
 
 ## Endpoints mock
 

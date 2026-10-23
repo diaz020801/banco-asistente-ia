@@ -20,6 +20,7 @@ UMBRAL_CONFIANZA = 0.80
 CONFIANZA_REGLA = 0.95
 CONFIANZA_REGLA_RESUELTA = 0.85  # dos intenciones compatibles resueltas por prioridad
 CONFIANZA_AMBIGUA = 0.60  # varias intenciones críticas a la vez: mejor derivar
+CONFIANZA_CRITICA_LLM = 0.50  # tope para una crítica que solo vio el modelo: siempre se deriva
 
 INTENCIONES_CRITICAS = frozenset(
     {"consultar_saldo", "consultar_movimientos", "transferir", "bloquear_tarjeta"}
@@ -243,7 +244,12 @@ def por_reglas(texto: str) -> Clasificacion | None:
 
 def _desde_llm(salida: dict[str, Any], entidades: dict[str, Any]) -> Clasificacion:
     """Nunca se confía a ciegas en el JSON del modelo: intención desconocida o confianza inválida
-    → confianza 0 (se deriva)."""
+    → confianza 0 (se deriva).
+
+    Además, el modelo NO decide intenciones críticas (decisión del 23/10/2026): medido sin reglas,
+    llama3.1:8b acertó 96,7 % y se equivocó con confianza 0,9-1,0, así que su confianza no sirve
+    de filtro. Si dice saldo, movimientos, transferencia o bloqueo y las reglas no lo vieron, se
+    deriva al asesor."""
     intencion = salida.get("intencion")
     try:
         confianza = float(salida.get("confianza", 0))
@@ -251,6 +257,8 @@ def _desde_llm(salida: dict[str, Any], entidades: dict[str, Any]) -> Clasificaci
         confianza = 0.0
     if intencion not in INTENCIONES or not 0 <= confianza <= 1:
         return Clasificacion("fuera_de_dominio", 0.0, entidades, "llm")
+    if intencion in INTENCIONES_CRITICAS:
+        confianza = min(confianza, CONFIANZA_CRITICA_LLM)
     return Clasificacion(intencion, confianza, entidades, "llm")
 
 

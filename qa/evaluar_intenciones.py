@@ -33,8 +33,9 @@ from app.services.ia.clasificador import (  # noqa: E402
     clasificar,
 )
 from app.services.ia.enmascarado import enmascarar  # noqa: E402
-from app.services.ia.llm import LLMFalso  # noqa: E402
+from app.services.ia.llm import ClienteOllama, LLMFalso  # noqa: E402
 
+MODO_FALSO = "reglas + LLMFalso (sin modelo real: lo que las reglas no deciden se deriva)"
 META_ACIERTO = 98.0
 META_DERIVACION = 5.0
 DERIVAR = "derivar"
@@ -64,8 +65,8 @@ def cargar(ruta: Path) -> list[dict]:
     return filas
 
 
-async def evaluar(filas: list[dict]) -> list[Resultado]:
-    llm = LLMFalso()  # TODO capa 6: opción --llm ollama para medir con el modelo real
+async def evaluar(filas: list[dict], llm=None) -> list[Resultado]:
+    llm = llm or LLMFalso()
     resultados = []
     for fila in filas:
         texto = enmascarar(fila["texto"]).texto
@@ -119,15 +120,16 @@ def matriz(resultados: list[Resultado]) -> list[str]:
     return lineas
 
 
-def reporte(nombre: str, resultados: list[Resultado]) -> str:
+def reporte(nombre: str, resultados: list[Resultado], modo: str = MODO_FALSO) -> str:
     m = metricas(resultados)
+    por_llm = sum(r.fuente == "llm" for r in resultados)
     cumple = "✅" if m["acierto"] >= META_ACIERTO else "❌"
     cumple_der = "✅" if m["derivacion"] <= META_DERIVACION else "❌"
     lineas = [
         f"# RNF-05: acierto de intenciones ({nombre})",
         "",
-        f"Fecha: {datetime.now():%Y-%m-%d %H:%M} · Modo: reglas + LLMFalso (sin modelo real: "
-        "lo que las reglas no deciden se deriva)",
+        f"Fecha: {datetime.now():%Y-%m-%d %H:%M} · Modo: {modo} · "
+        f"Decididas por el modelo: {por_llm} de {len(resultados)}",
         "",
         *(
             [
@@ -173,11 +175,18 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("dataset", type=Path)
     parser.add_argument("--guardar", action="store_true", help="guarda en docs/evidencias/")
+    parser.add_argument("--llm", choices=["falso", "ollama"], default="falso")
+    parser.add_argument("--modelo", default="llama3.1:8b", help="modelo de Ollama")
     argumentos = parser.parse_args()
 
-    resultados = asyncio.run(evaluar(cargar(argumentos.dataset)))
-    nombre = argumentos.dataset.stem
-    texto = reporte(nombre, resultados)
+    llm, modo, sufijo = None, MODO_FALSO, ""
+    if argumentos.llm == "ollama":
+        llm = ClienteOllama("http://localhost:11434", argumentos.modelo)
+        modo = f"reglas + {argumentos.modelo} (Ollama, JSON con esquema, temperatura 0)"
+        sufijo = "_" + argumentos.modelo.replace(":", "-").replace(".", "")
+    resultados = asyncio.run(evaluar(cargar(argumentos.dataset), llm))
+    nombre = argumentos.dataset.stem + sufijo
+    texto = reporte(nombre, resultados, modo)
     sys.stdout.buffer.write(texto.encode("utf-8"))
     if argumentos.guardar:
         destino = RAIZ / "docs" / "evidencias" / f"rnf05_{nombre}_{datetime.now():%Y-%m-%d}.md"

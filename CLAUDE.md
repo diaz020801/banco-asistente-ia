@@ -25,7 +25,10 @@ RNF, cifras (99.999 %, 5,000 TPS) y stack (Java, Kubernetes, Kafka) no aplican a
 saldos, transferir o bloquear una tarjeta lo hace el backend con código normal contra PostgreSQL. Todo lo
 que cambia datos se crea como **acción pendiente** y se ejecuta solo después de una confirmación del
 cliente (huella o TOTP, "step-up"). Las respuestas críticas salen de plantillas con datos reales, no de
-texto generado por el modelo.
+texto generado por el modelo. **El LLM tampoco decide intenciones críticas** (saldo, movimientos,
+transferencia, bloqueo): solo las reglas; si únicamente el modelo cree que es crítica, se deriva al
+asesor (decidido el 23/10/2026: sin reglas acertó 96,7 % con errores de confianza 0,9–1,0). Modelo de
+la demo: `llama3.1:8b`.
 
 ## Stack
 

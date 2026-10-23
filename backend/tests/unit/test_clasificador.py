@@ -105,10 +105,22 @@ def test_desbloquear_no_es_bloquear():
 
 
 async def test_si_las_reglas_no_deciden_pregunta_al_llm():
-    llm = LLMFalso(clasificacion={"intencion": "consultar_saldo", "confianza": 0.9})
+    llm = LLMFalso(clasificacion={"intencion": "consulta_producto", "confianza": 0.9})
     resultado = await clasificar("algo que ninguna regla entiende", llm)
-    assert resultado == Clasificacion("consultar_saldo", 0.9, {}, "llm")
+    assert resultado == Clasificacion("consulta_producto", 0.9, {}, "llm")
+    assert resultado.es_confiable
     assert llm.textos_recibidos() == ["algo que ninguna regla entiende"]
+
+
+@pytest.mark.parametrize(
+    "intencion", ["consultar_saldo", "consultar_movimientos", "transferir", "bloquear_tarjeta"]
+)
+async def test_el_llm_no_decide_intenciones_criticas(intencion):
+    """Aunque diga confianza 1.0: lo crítico sin regla se deriva al asesor."""
+    llm = LLMFalso(clasificacion={"intencion": intencion, "confianza": 1.0})
+    resultado = await clasificar("tengo un problema raro con lo mio", llm)
+    assert resultado.intencion == intencion and resultado.fuente == "llm"
+    assert not resultado.es_confiable
 
 
 async def test_las_reglas_no_llaman_al_llm():

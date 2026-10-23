@@ -15,3 +15,4 @@ pyotp==2.10.0
 qrcode[png]==8.2
 slowapi==0.1.10
 redis==8.1.0
+httpx==0.28.1

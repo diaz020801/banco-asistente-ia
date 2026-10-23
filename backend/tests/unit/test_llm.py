@@ -20,3 +20,18 @@ async def test_llm_falso_clasifica_con_confianza_baja_por_defecto():
 
 def test_por_defecto_se_usa_el_llm_falso():
     assert obtener_llm().nombre == "llm-falso"
+
+
+def test_con_proveedor_ollama_se_usa_el_cliente_real(monkeypatch):
+    from app.config import get_settings
+
+    monkeypatch.setenv("LLM_PROVEEDOR", "ollama")
+    monkeypatch.setenv("OLLAMA_MODELO", "llama3.2:3b")
+    get_settings.cache_clear()
+    obtener_llm.cache_clear()
+    try:
+        assert obtener_llm().nombre == "ollama:llama3.2:3b"
+    finally:
+        monkeypatch.undo()
+        get_settings.cache_clear()
+        obtener_llm.cache_clear()

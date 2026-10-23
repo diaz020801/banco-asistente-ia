@@ -26,6 +26,10 @@ class Settings(BaseSettings):
     cors_origenes: str = "http://localhost:5173"
     # "falso" (pruebas y desarrollo sin GPU) u "ollama" (capa 6)
     llm_proveedor: Literal["falso", "ollama"] = "falso"
+    ollama_url: str = "http://localhost:11434"
+    ollama_modelo: str = "llama3.1:8b"
+    ollama_keep_alive: str = "30m"  # modelo residente en la GPU: sin arranque en frío (RNF-01)
+    ollama_max_tokens: int = 150  # respuestas informativas cortas (RNF-01)
 
     # RNF-03: tiempos de vida y límites de la autenticación
     vida_token_s: int = 900

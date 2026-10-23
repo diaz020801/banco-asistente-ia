@@ -20,6 +20,7 @@ os.environ["CLAVE_HMAC_B64"] = base64.b64encode(b"h" * 32).decode()
 os.environ["JWT_SECRETO_B64"] = base64.b64encode(b"j" * 32).decode()
 os.environ["REDIS_URL"] = os.environ.get("REDIS_URL_PRUEBAS", "redis://localhost:6379/15")
 os.environ["CORS_ORIGENES"] = "http://localhost:5173,https://localhost"
+os.environ["LLM_PROVEEDOR"] = "falso"  # las pruebas NUNCA llaman al LLM real (CLAUDE.md)
 
 import asyncpg  # noqa: E402
 import pytest  # noqa: E402
