@@ -111,6 +111,21 @@ python ..\qa\medir_latencia_llm.py --modelos llama3.1:8b llama3.2:3b --n 50 --gu
 python ..\qa\evaluar_intenciones.py ..\qa\dataset\consultas_desarrollo.jsonl --llm ollama
 ```
 
+## Enmascarado de datos personales (RNF-02, capa 5)
+
+Todo mensaje pasa por dos motores antes de clasificarse, guardarse o llegar al modelo; basta con
+que uno detecte el dato para que se oculte:
+
+1. Expresiones regulares (`services/ia/enmascarado.py`).
+2. Microsoft Presidio + spaCy `es_core_news_md` con reconocedores peruanos
+   (`services/ia/presidio_peru.py`): DNI (con puntos o espacios y contexto), CCI, tarjeta con
+   Luhn (también con puntos), cuenta `193-XXXXXXXX-X-XX`, celular peruano y correo.
+
+Alcance: DNI, CCI, tarjeta, cuenta, correo y teléfono. Los nombres de personas no se enmascaran.
+Costo: ~5 ms por mensaje (spaCy se carga una vez al iniciar). `ENMASCARADO_PRESIDIO=false` lo
+desactiva solo para depurar. Evidencia: `pytest tests/rnf/test_rnf02_pii.py -s` (0 de 391 datos;
+sin Presidio se filtraba el 16,4 %).
+
 ## Blue-Green del modelo (RNF-04)
 
 - Azul = `llama3.1:8b`, verde = `banco-verde` (mismo modelo base, otro Modelfile:

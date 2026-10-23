@@ -16,3 +16,7 @@ qrcode[png]==8.2
 slowapi==0.1.10
 redis==8.1.0
 httpx==0.28.1
+# Enmascarado de datos personales (RNF-02): Presidio + spaCy en español
+presidio-analyzer==2.2.364
+spacy==3.8.16
+es_core_news_md @ https://github.com/explosion/spacy-models/releases/download/es_core_news_md-3.8.0/es_core_news_md-3.8.0-py3-none-any.whl

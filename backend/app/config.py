@@ -26,6 +26,8 @@ class Settings(BaseSettings):
     admin_clave_b64: str | None = Field(default=None, repr=False)
     redis_url: str = "redis://localhost:6379/0"
     cors_origenes: str = "http://localhost:5173"
+    # Segundo motor de enmascarado (Presidio + spaCy). Desactivarlo solo para depurar.
+    enmascarado_presidio: bool = True
     # "falso" (pruebas y desarrollo sin GPU) u "ollama" (capa 6)
     llm_proveedor: Literal["falso", "ollama"] = "falso"
     ollama_url: str = "http://localhost:11434"
