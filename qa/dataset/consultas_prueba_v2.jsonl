@@ -10,7 +10,7 @@
 {"id": "V010", "texto": "mis ahorros?", "intencion": "consultar_saldo"}
 {"id": "V011", "texto": "cuánto suma mi cuenta", "intencion": "consultar_saldo"}
 {"id": "V012", "texto": "consulta de fondos", "intencion": "consultar_saldo"}
-{"id": "V013", "texto": "cuanto tengo ahorrado", "intencion": "consultar_saldo"}
+{"id": "V013", "texto": "cuanto e logrado guardar en mi cta de ahorros", "intencion": "consultar_saldo"}
 {"id": "V014", "texto": "plata en mi cuenta?", "intencion": "consultar_saldo"}
 {"id": "V015", "texto": "Hola, mañana es el cumpleaños de mi esposa y quiero llevarla a cenar a un restaurante del centro. Antes de reservar, ¿me dice cuánto tengo en la cuenta?", "intencion": "consultar_saldo"}
 {"id": "V016", "texto": "Señorita, soy profesora en un colegio de Laberinto y nos pagaron recién el bono. Quisiera saber cuánto hay ahora en mi cuenta sueldo.", "intencion": "consultar_saldo"}
