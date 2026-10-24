@@ -77,7 +77,8 @@ la demo: `llama3.1:8b`.
 - En pantalla solo **datos reales** del backend (intención, confianza, modelo, `ttft_ms`, chips de
   enmascarado). Nada de telemetría inventada como la de Stitch; etiquetas RNF con la numeración del PPT.
 - Los mocks de MSW copian los esquemas reales de `backend/app/schemas/`.
-- Estilo con ESLint + Prettier; `tsc --noEmit` sin errores. Cobertura de Vitest ≥ 80 %.
+- Estilo con **oxlint** (trae la plantilla de Vite: reglas de React, hooks, jsx-a11y, vitest y
+  complejidad ≤ 10) + Prettier; `tsc --noEmit` sin errores. Cobertura de Vitest ≥ 80 %.
 
 ## Reglas que no se rompen
 
