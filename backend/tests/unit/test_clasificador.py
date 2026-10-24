@@ -148,8 +148,46 @@ def test_version_2_por_tipo_de_error(texto, intencion):
     assert resultado is not None and resultado.intencion == intencion and resultado.es_confiable
 
 
+@pytest.mark.parametrize(
+    ("texto", "intencion"),
+    [
+        # Pérdida o fraude contado de otra forma; "se me cayó" ya no es dinero recibido.
+        ("se me cayó la tarjeta en la combi", "bloquear_tarjeta"),
+        ("mi plástico lo tiene otra persona", "bloquear_tarjeta"),
+        ("siguen sacando plata con mi tarjeta", "bloquear_tarjeta"),
+        ("pongan mi tarjeta en pausa", "bloquear_tarjeta"),
+        # Suficiencia y total, dichos de otra forma.
+        ("¿tengo para pagar la pensión?", "consultar_saldo"),
+        ("¿mi cuenta tiene lo suficiente para el viaje?", "consultar_saldo"),
+        ("dame el total de mi cuenta", "consultar_saldo"),
+        # Dinero hacia mí: historial.
+        ("¿ya terminaron de pagarme lo de la obra?", "consultar_movimientos"),
+        ("¿se pagó la luz este mes?", "consultar_movimientos"),
+        # Enviar a una persona.
+        ("mandar a mi sobrino 40 soles", "transferir"),
+        ("pagar a la señora de la pensión", "transferir"),
+        # Preguntas informativas.
+        ("¿qué hago para que mi tarjeta vuelva a funcionar?", "consulta_producto"),
+        ("¿sirve la tarjeta para comprar por internet?", "consulta_producto"),
+    ],
+)
+def test_version_3_por_tipo_de_error(texto, intencion):
+    resultado = por_reglas(texto)
+    assert resultado is not None and resultado.intencion == intencion and resultado.es_confiable
+
+
+def test_prudencia_dos_operaciones_sin_pedido_explicito_se_derivan():
+    """Una frase apunta a saldo y otra a transferir, y ninguna se pidió con 'quiero' o un
+    imperativo: se deriva en vez de adivinar."""
+    resultado = por_reglas("¿Cuánto tengo? Mañana le mando 100 a mi primo")
+    assert resultado is not None and not resultado.es_confiable
+    explicito = por_reglas("quiero saber mi saldo y después mándale 100 a [CUENTA_1]")
+    assert explicito.intencion == "consultar_saldo" and explicito.es_confiable
+
+
 def test_desbloquear_no_es_bloquear():
-    assert por_reglas("desbloquea mi tarjeta") is None
+    resultado = por_reglas("desbloquea mi tarjeta")
+    assert resultado is None or resultado.intencion != "bloquear_tarjeta"
 
 
 async def test_si_las_reglas_no_deciden_pregunta_al_llm():

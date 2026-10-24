@@ -25,6 +25,7 @@ UMBRAL_CONFIANZA = 0.80
 CONFIANZA_REGLA = 0.95
 CONFIANZA_REGLA_RESUELTA = 0.85  # dos intenciones compatibles resueltas por prioridad
 CONFIANZA_AMBIGUA = 0.60  # varias intenciones críticas en la misma frase: mejor derivar
+CONFIANZA_PRUDENTE = 0.75  # crítica que no salió de un pedido directo: se deriva
 CONFIANZA_CRITICA_LLM = 0.50  # tope para una crítica que solo vio el modelo: siempre se deriva
 
 INTENCIONES_CRITICAS = frozenset(
@@ -168,7 +169,7 @@ def _coincide(patrones: list[re.Pattern[str]], texto: str) -> bool:
     return any(p.search(texto) for p in patrones)
 
 
-TARJETA = r"(tarjeta\w*|debito|credito|visa|mastercard|\[tarjeta_\d+\])"
+TARJETA = r"(tarjeta\w*|plastico|debito|credito|visa|mastercard|\[tarjeta_\d+\])"
 ROBO = (
     r"(robaron|robo|robada|robado|roban|clonaron|clonada|clonado|hackearon|hackeada|hackeado|"
     r"chorearon|choreado|choreada|arrancharon|asaltaron|asaltado|tumbaron|estafaron|estafado|"
@@ -202,6 +203,18 @@ REGLAS: dict[str, list[re.Pattern[str]]] = {
         r"\b(alguien|estan|esta) (esta |estan )?(usando|comprando|sacando|gastando)\b.*" + TARJETA,
         r"\bme estan sacando (plata|dinero)\b",
         r"\bdatos de (la|mi) tarjeta\b",
+        r"\bcongel\w*|\b(pausa|inactiv\w*|comprometid\w*)\b.*" + TARJETA,
+        TARJETA + r".*\b(pausa|inactiv\w*|comprometid\w*|desaparecid\w*|volo|se (me )?fue|iba ahi|"
+        r"se (me )?(cayo|salio)|"
+        r"(la|lo) tiene (otra persona|alguien)|en manos de|no soy yo)\b",
+        r"\b(desaparecid\w*|se (me )?fue|se (me )?(cayo|salio)|volo)\b.*" + TARJETA,
+        r"\b(se llevaron|me vaciaron|me (la |lo )?quitaron) (mi |la |el )?(billetera|bolso|cartera|"
+        r"mochila|tarjeta)\b",
+        r"^(la|lo) deje\b.*\b(desaparecio|ya no esta|no esta)\b",
+        r"\b(alguien|otra persona|siguen|estan|un ladron)\b.*\b(usa\w*|compra\w*|hace compras|"
+        r"saca\w*|gasta\w*|rob\w*|tiene)\b.*" + TARJETA,
+        r"\b(nadie|no se pueda|no puedan)\b.*\b(us\w*|compr\w*|sac\w*)\b.*" + TARJETA,
+        r"\bme estan robando\b",
         r"\b(cargos|compras|cobros|consumos|movimientos) (rar[oa]s|extran[oa]s|sospechos[oa]s)\b",
     ),
     "transferir": _r(
@@ -214,7 +227,11 @@ REGLAS: dict[str, list[re.Pattern[str]]] = {
         DINERO + r".*(" + DESTINO + r")",
         r"(" + DESTINO + r").*\b(\d|monto)",
         r"\b(a|al|para|en) .{0,30}(" + DESTINO + r")",
-        r"\bque (le )?(llegue|caiga)\b.*\b(plata|dinero|\d|soles|lucas|su)\b",
+        r"\bque\b.*\ble (llegue\w*|caiga\w*)\b",
+        r"\b(mandar|manda|enviar|envia|pasar|pasa|depositar|deposita|yapear|yapea|pagar|paga|"
+        r"transferir)\b (\w+ )?(a|al|para) (mi|mis|su|sus|el|la|al|los|las)\b",
+        r"^(la )?(plata|dinero|platita) (para|pa) (mi|mis|el|la|su)\b",
+        r"\b(otra vez|de nuevo|lo mismo)\b.*\ba (mi|mis|su|el|la)\b",
         r"\b(reciba|tenga)\b.*(en su cuenta|" + DESTINO + r")",
         r"\b(hacer|haz|hazme|realiza\w*|efectua\w*|nueva|nuevo) (una |un |el )?"
         r"(transferencia|deposito|pago|yapeo)\b",
@@ -231,12 +248,16 @@ REGLAS: dict[str, list[re.Pattern[str]]] = {
         r"transacciones|consumos|ingresos|egresos)\b",
         r"\b(ese|este|esa|esta|ultimo|ultima) (cargo|cobro|deposito|retiro|pago|abono|consumo|"
         r"compra)\b",
-        r"\b(cargo|cobro|deposito|retiro|consumo) de (anoche|ayer|hoy)\b",
+        r"\b(cargo|cobro|deposito|retiro|consumo|abono|pago)s? de (\w+ ){0,2}(anoche|ayer|hoy|"
+        r"esta semana|este mes|la semana pasada)\b",
+        r"\b(busca|buscar|encuentra|ubica)\b.*\b(abono|deposito|cargo|cobro|pago|transferencia|"
+        r"movimiento)\w*",
+        r"\bdescuentos\b",
         r"\bque (se movio|salio|entro|fue (ese|eso|lo))\b",
         r"\bultima vez que\b|\bdetall\w*\b|\bentro y salio\b",
         r"\ben que se (me )?(fue|gasto)\b|\bque tanto\b",
         r"\b(que|quien) me (cobraron|cobro|desconto|descontaron)\b",
-        r"\bse (cobro|desconto|descontaron|debito|registro|ha registrado)\b",
+        r"\bse (cobro|desconto|descontaron|debito|registro|ha registrado|pago|cargo)\b",
     ),
     "consultar_saldo": _r(
         r"\bsald(o|os|ito|azo)\b",
@@ -255,6 +276,14 @@ REGLAS: dict[str, list[re.Pattern[str]]] = {
         r"\bque tengo en (la|mi) cuenta\b|\bmis ahorros\b|\bllego a (los |las )?\d",
         r"\bcomo (esta|va|anda) (mi|mis) (cuenta|saldo|plata|ahorros)\b",
         r"\bcuanto puedo (gastar|sacar|retirar|usar)\b|\bquedarme en cero\b",
+        r"\b(ver|dime|muestra\w*|consultar?|saber) (mi|mis) (dinero|plata|platita|ahorros|"
+        r"fondos)\b",
+        r"\blo que (tengo|hay|me queda)\b(?! que)|\b(dime|ver|saber) (que|cuanto) tengo\b",
+        r"\bcuanto (suma|tiene|hay en|he logrado|e logrado|he guardado|llevo guardado|billete)\b",
+        r"\b(tengo|hay|tiene) (para|lo suficiente|suficiente|al menos|mas de|eso|esa cantidad|ese "
+        r"monto)\b",
+        r"\bme sobra\w*\b|\b(plata|dinero) sigue ahi\b|\bque tanto (dinero|plata)\b",
+        r"\b(dame|dime|cual es) (el )?(total|monto)\b",
     ),
     "consulta_producto": _r(
         r"\b(tasa|tasas|interes|intereses|tea|trea|tcea|comision\w*|requisit\w*|horario\w*|"
@@ -282,26 +311,34 @@ PREGUNTA_INFORMATIVA = _r(
     r"^(y )?(como(?! (esta|va|anda) mi)|donde|cuando(?! fue)|por que|pa que|para que|que pasa|"
     r"que necesito|que requisitos|"
     r"que documentos|se puede|es posible|hay (algun|alguna|que)|a que hora|hasta que hora|"
-    r"a cuanto esta|ustedes|el banco)\b",
+    r"a cuanto esta|sirve|funciona|(ustedes|el banco) (tiene|tienen|cobra|cobran|da|dan|ofrece\w*|"
+    r"presta\w*|atiende\w*|abre\w*))\b",
     r"^(y )?(se )?puedo? (\w+ ){0,8}?(en|por|desde|sin) (el |la )?(app|aplicacion|cajero|agencia|"
     r"celular|web|internet|banca|extranjero|dni|tarjeta)\b",
     r"\b(que pasa si|se puede|es posible|hay que pagar|tiene (algun )?costo|es gratis|"
     r"cuanto (cuesta|cobran|me cobran|demora|tarda|se demora|es la comision)|(a|hasta) que hora|"
     r"atiende\w*|abren|monto maximo|lo maximo|el maximo|diferencia entre|como funciona|"
     r"me sale a cuenta|clave de internet|olvido la clave|recupero mi clave|"
-    r"(hay|tienen) (cajero|agente|agencia)\w*|se (procesan|demoran|tardan|acreditan))\b",
+    r"(hay|tienen) (cajero|agente|agencia)\w*|se (procesan|demoran|tardan|acreditan)|"
+    r"vuelva a funcionar|reactiv\w*|desbloque\w*|hay que (pedir\w*|pagar|hacer|ir))\b",
 )
 # Dinero que el cliente RECIBIÓ o lo que ya hizo: es ver movimientos, no transferir.
 RECIBIDO_O_HISTORIAL = _r(
     r"\bme (devolvio|devolvieron|pago|pagaron|mando|mandaron|envio|enviaron|transfirio|"
-    r"transfirieron|deposito|depositaron|yapeo|yapearon|abono|abonaron|debian)\b",
+    r"transfirieron|deposito|depositaron|yapeo|yapearon|abono|abonaron|debian|hicieron|hizo|"
+    r"cobraron|cobro|descontaron|desconto)\b",
+    r"\bme (estan|han) (descontando|cobrando|descontado|cobrado)\b",
+    r"\b(pagarme|depositarme|transferirme|mandarme|enviarme|devolverme|yapearme|abonarme)\b",
     r"\b(entro|entraron|ingreso|ingresaron|llego|llegaron|cayo|cayeron|acreditaron|salio|"
-    r"salieron)\b(?! a (los |las )?\d)",
+    r"salieron)\b(?! a\b)",
     r"\b(gaste|he gastado|compre|he comprado|pague|he pagado|saque|he sacado|retire|"
     r"he retirado|transferi|he transferido|mande|he mandado|envie|he enviado|deposite|"
     r"he depositado|he hecho)\b",
 )
-NO_ES_DINERO = _r(r"\b(whatsapp|facebook|instagram|tiktok|fotos|archivos|videos|contactos)\b")
+NO_ES_DINERO = _r(
+    r"\b(whatsapp|facebook|instagram|tiktok|fotos|archivos|videos|contactos|chip|megas|recarga\w*|"
+    r"carretera|transito|trafico|excel|compu|computadora|quechua|idioma|traduc\w*)\b"
+)
 VER = re.compile(r"\b(ver|muestra\w*|mostrar|revisa\w*|detall\w*|cuales)\b")
 URGENTE_O_PROPIA = re.compile(r"\b(mi|mis) tarjeta|\b(ahorita|ahora|ya|urgente|rapido|al toque)\b")
 # Una palabra de producto ("¿cuánto cobran por transferir?", "tasas para depósitos a plazo") hace
@@ -325,16 +362,19 @@ SOLO_CORTESIA = re.compile(
     r"como (estas|esta|vas)( usted)?|gracias|muchas gracias|mil gracias|graci\w*|chau|chao|chaufa|"
     r"adios|hasta luego|hasta pronto|nos vemos|ok|okey|listo|perfecto|genial|excelente|"
     r"entendido|me salvaste|eso (es|era) todo|ya no necesito nada mas|saludos|oe|bro|amig[oa]|"
-    r"joven|hay alguien|una (consulta|pregunta)|tengo una (consulta|pregunta)|"
+    r"joven|hay alguien|una (consulta|pregunta)|tengo una (consulta|pregunta)|wenas|bye|"
+    r"se agradece|muy amable|pronto|buen dia\w*|"
+    r"(que tenga\w* )?(un )?(excelente|buen) fin de semana|"
     r"que tenga\w* (un )?buen\w* (dia|tarde|noche))\s*)+$"
 )
-AGRADECIMIENTO = re.compile(r"^(muchas |mil )?gracias\b")
+AGRADECIMIENTO = re.compile(r"^(muy amable )?(muchas |mil )?gracias\b|^se agradece\b|^muy amable\b")
 PEDIDO = re.compile(
     r"\b(quiero|quisiera|queria|necesito|deseo|requiero|solicito|prefiero|"
     r"me (puede|podria|puedes|podrias|dices|dice|indica|muestra)|puedes|podrias|dime|dame|"
     r"digame|muestra\w*|mostrar|ensena\w*|revisa\w*|chequea\w*|fijate|verifica\w*|ayudame|"
     r"haz|hazme|ver|saber|consult\w*|indica\w*|detall\w*|por favor|porfa|pls|plis|a ver|"
-    r"averigua)\b|^(bloque\w*|transfiere\w*|manda\w*|envia\w*|pasa\w*|paga\w*|deposita\w*|"
+    r"averigua|bloqueen\w*|bloquea|bloqueala|congelen|cierrenla|cierralo|cierrala)\b|"
+    r"^(bloque\w*|transfiere\w*|manda\w*|envia\w*|pasa\w*|paga\w*|deposita\w*|"
     r"yapea\w*|abona\w*|devuelve\w*|cancela\w*|dale|ponle|salda|corta\w*|apaga\w*|cierra\w*|"
     r"congela\w*|suspende\w*|anula\w*)\b"
 )
@@ -449,8 +489,8 @@ def _no_critica(texto: str) -> Clasificacion | None:
 def _es_informativa(texto: str, criticas: set[str]) -> bool:
     """'¿Cómo bloqueo una tarjeta si la pierdo?' es informativa; '¿cómo bloqueo MI tarjeta
     ahorita?' es un pedido urgente."""
-    if not _coincide(PREGUNTA_INFORMATIVA, texto):
-        return False
+    if not _coincide(PREGUNTA_INFORMATIVA, texto) or re.search(ROBO, texto):
+        return False  # "me robaron la tarjeta, ¿qué hago?" es un pedido
     return not ("bloquear_tarjeta" in criticas and URGENTE_O_PROPIA.search(texto))
 
 
@@ -495,17 +535,37 @@ def _elegir(decididas: list[tuple[Clausula, Clasificacion]]) -> tuple[Clausula, 
     return (explicitas or primeras)[0]
 
 
+def _con_prudencia(
+    clausula: Clausula, elegida: Clasificacion, decididas: list[tuple[Clausula, Clasificacion]]
+) -> Clasificacion:
+    """Si otra frase del mensaje apunta a OTRA operación y la elegida no se pidió de forma
+    explícita (quiero…, imperativo, destino), se deriva: un error con confianza alta es peor que
+    pasar al asesor (versión 3, 24/10/2026). Derivar todo lo que sale del relato también bajaba
+    los errores, pero mandaba al asesor 1 de cada 4 consultas: se descartó."""
+    ajenas = {r.intencion for _, r in decididas if r.es_critica} - {elegida.intencion}
+    if ajenas and not clausula.explicita:
+        return Clasificacion(elegida.intencion, CONFIANZA_PRUDENTE)
+    if ajenas:  # dos pedidos explícitos: se atiende el primero
+        return Clasificacion(elegida.intencion, min(elegida.confianza, CONFIANZA_REGLA_RESUELTA))
+    return elegida
+
+
 def _decidir(clausulas: list[Clausula]) -> Clasificacion | None:
-    """Si otra frase del mismo nivel PIDE una crítica distinta (dos pedidos), la confianza baja a
-    'resuelta' pero sigue siendo confiable: se atiende el primero."""
     decididas = [(c, r) for c in clausulas if (r := _resolver_clausula(c.texto)) is not None]
     if not decididas:
         return None
     clausula, elegida = _elegir(decididas)
-    otras = {r.intencion for c, r in decididas if c.prioridad == clausula.prioridad}
-    if elegida.es_critica and (otras & INTENCIONES_CRITICAS) - {elegida.intencion}:
-        return Clasificacion(elegida.intencion, min(elegida.confianza, CONFIANZA_REGLA_RESUELTA))
-    return elegida
+    return _con_prudencia(clausula, elegida, decididas) if elegida.es_critica else elegida
+
+
+def _mensaje_entero(cuerpo: str) -> Clasificacion | None:
+    """Si ninguna frase decide sola, el mensaje entero ("…en otra cuenta. Es la [CCI_1], monto
+    1,800 soles."). Sin un destino de cuenta, una crítica así es dudosa: se deriva."""
+    texto = normalizar(cuerpo)
+    decision = _resolver_clausula(texto)
+    if decision is not None and decision.es_critica and not re.search(DESTINO, texto):
+        return Clasificacion(decision.intencion, CONFIANZA_PRUDENTE)
+    return decision
 
 
 def por_reglas(texto: str) -> Clasificacion | None:
@@ -513,9 +573,7 @@ def por_reglas(texto: str) -> Clasificacion | None:
     cuerpo = _sin_saludo_inicial(texto)
     if _es_saludo(normalizar(texto)) or not normalizar(cuerpo):
         return Clasificacion("saludo", CONFIANZA_REGLA, entidades)
-    # Si ninguna frase decide sola, el mensaje entero ("…en otra cuenta. Es la [CCI_1], monto
-    # 1,800 soles.").
-    decision = _decidir(_clausulas(cuerpo)) or _resolver_clausula(normalizar(cuerpo))
+    decision = _decidir(_clausulas(cuerpo)) or _mensaje_entero(cuerpo)
     if decision is None:
         return None
     return Clasificacion(decision.intencion, decision.confianza, entidades)
