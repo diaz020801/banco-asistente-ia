@@ -127,6 +127,11 @@ de recibir el set, el set se selló en un commit propio sin leerlo y se midió *
 - **Para el 98 % haría falta otro enfoque**, no más reglas: un clasificador entrenado con las
   ~2 300 consultas etiquetadas que ya existen (desarrollo, v1, v2, v3), o pedirle al cliente que
   aclare cuando hay duda en vez de adivinar o derivar. Queda como trabajo futuro.
+- **Limitación declarada (24/10/2026):** el integrante que escribió los sets v2 y v3 informó que
+  se apoyó en parte en otra IA para redactarlos, y que revisó y aprobó cada consulta. La
+  independencia se mantiene (ni él ni esa IA vieron el clasificador ni sus errores), pero parte de
+  las frases no son de clientes reales: suelen ser más uniformes que como escribe la gente, así
+  que el 95,4 % podría no reflejar del todo el uso real.
 - **Controles de honestidad:** v1, v2 y v3 están usados; no se ajustó el clasificador después de
   ver los errores de ninguna medición. El modelo no decide intenciones críticas (sin reglas
   acertaba 96,7 % en desarrollo con errores de confianza 0,9–1,0).
