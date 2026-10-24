@@ -5,7 +5,7 @@
 | `consultas_desarrollo.jsonl` | 305 | Backend (quien ajusta el clasificador) | Ajustar reglas y prompt. **Su número NO es evidencia** |
 | `consultas_prueba_v1.jsonl` | 700 | Otro integrante | **Primer set de prueba, ya usado**: midió 93,0 % el 23/10/2026 (`a6a4606`). Desde entonces es de desarrollo: se estudiaron sus fallas para la versión 2 del clasificador |
 | `consultas_prueba_v2.jsonl` | 700 | Otro integrante | **Segundo set de prueba, ya usado**: midió 95,0 % con el clasificador versión 2 (`fca6025`). Desde entonces es de desarrollo |
-| `consultas_prueba_v3.jsonl` | (pendiente) | **Alguien que NO haya visto los resultados del v1 ni del v2** | **Próximo set de prueba vigente**: se sella sin leer y se mide una sola vez. **El 98 % se reporta solo sobre este set** |
+| `consultas_prueba_v3.jsonl` | 700 | Otro integrante | **Tercer set de prueba, ya usado**: sellado sin leer en `45b6b25` y medido una vez con el clasificador versión 3: **95,4 %** (medición final) |
 
 Un set de prueba se "quema" en cuanto alguien mira en qué falla el clasificador: desde ese momento
 pasa a ser de desarrollo y hace falta uno nuevo para medir. Por eso `qa/analizar_fallas.py` (que
