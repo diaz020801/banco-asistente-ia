@@ -6,7 +6,7 @@ qa/dataset/README.md). Solo revisa que el evaluador lo pueda leer y que la prueb
 
 - errores (hay que corregirlos): JSON inválido, campos faltantes o de más, id repetido, intención
   desconocida, texto vacío o de más de 1000 caracteres, consulta repetida, consulta copiada del
-  set de desarrollo o de un set de prueba ya usado (v1), marcador mal escrito.
+  set de desarrollo o de un set de prueba ya usado (v1, v2), marcador mal escrito.
 - avisos (revisar): total distinto de 700, % de críticas lejos del 80 %, intenciones con pocos
   casos.
 
@@ -25,10 +25,11 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 # Sets con los que ya se ajustó el clasificador: un set nuevo no puede repetir sus frases.
-# El v1 fue el primer set de prueba; se usó para medir (93 %) y desde entonces es de desarrollo.
+# v1 y v2 fueron sets de prueba: midieron 93 % y 95 % y desde entonces son de desarrollo.
 SETS_USADOS = [
     RAIZ / "qa" / "dataset" / "consultas_desarrollo.jsonl",
     RAIZ / "qa" / "dataset" / "consultas_prueba_v1.jsonl",
+    RAIZ / "qa" / "dataset" / "consultas_prueba_v2.jsonl",
 ]
 CRITICAS = {"consultar_saldo", "consultar_movimientos", "transferir", "bloquear_tarjeta"}
 INTENCIONES = CRITICAS | {"consulta_producto", "saludo", "fuera_de_dominio"}

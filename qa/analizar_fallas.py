@@ -23,7 +23,7 @@ from app.services.ia.clasificador import (  # noqa: E402
 )
 from app.services.ia.enmascarado import enmascarar  # noqa: E402
 
-PROHIBIDO = "consultas_prueba_v2"
+PROHIBIDO = "consultas_prueba_v3"  # el set de prueba vigente: nunca se analiza
 
 
 def analizar(rutas: list[Path]) -> tuple[Counter, list[str]]:

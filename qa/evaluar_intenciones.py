@@ -135,10 +135,10 @@ def reporte(nombre: str, resultados: list[Resultado], modo: str = MODO_FALSO) ->
             [
                 "> ⚠️ **Set de DESARROLLO: no es evidencia de RNF-05.** Las reglas se ajustaron "
                 "mirando estas consultas. El 98 % se reporta solo sobre el set de prueba vigente "
-                "(`consultas_prueba_v2.jsonl`), medido una sola vez.",
+                "(`consultas_prueba_v3.jsonl`), medido una sola vez.",
                 "",
             ]
-            if "desarrollo" in nombre or "_v1" in nombre
+            if "desarrollo" in nombre or "_v1" in nombre or "_v2" in nombre
             else []
         ),
         "| Consultas | Críticas | Correctas | Derivadas | Errores | Acierto RNF-05 | % derivación "
