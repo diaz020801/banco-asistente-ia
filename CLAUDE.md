@@ -11,6 +11,7 @@ que debe cumplir los 5 requisitos no funcionales (RNF) de nuestra exposición. C
 
 | Archivo | Para qué sirve |
 |---|---|
+| `docs/estado_backend.md` | **Traspaso (24/10/2026):** qué está hecho, resultados de los 5 RNF, cómo levantar todo y cómo retomar RNF-05. Leerlo al empezar una sesión nueva |
 | `docs/especificacion_rnf.md` | **La especificación.** Los 5 RNF, el trade-off y la propuesta técnica. Si algo choca con otro documento, manda este |
 | `docs/CONTENIDO_BACKEND_BANCO.md` | Plan completo: flujo del chat, cómo se mide cada RNF, tecnologías, modelo de datos (sección 8), endpoints (sección 9), tareas y cronograma |
 | `docs/teoria_backend.md` | Orden de trabajo del backend (de un proyecto anterior). Ajustes en la sección 13.1 de CONTENIDO_BACKEND_BANCO.md |
