@@ -1,30 +1,32 @@
-import { render, screen } from '@testing-library/react'
+import { screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { createMemoryRouter, RouterProvider } from 'react-router'
 import { describe, expect, it } from 'vitest'
 import { ErrorApi } from './api/errores'
 import { crearClienteConsultas } from './consultas'
-import { rutas } from './rutas'
-
-function navegarA(ruta: string) {
-  const router = createMemoryRouter(rutas, { initialEntries: [ruta] })
-  render(<RouterProvider router={router} />)
-  return router
-}
+import { iniciarSesionDePrueba, renderizarRuta } from './pruebas/utilidades'
 
 describe('rutas', () => {
-  it('la raíz muestra el inicio', () => {
-    navegarA('/')
-    expect(screen.getByRole('heading', { name: 'Banco Amazónico' })).toBeInTheDocument()
+  it.each(['/', '/no-existe'])('sin sesión, %s lleva al login', async (ruta) => {
+    const { router } = renderizarRuta(ruta)
+    await waitFor(() => expect(router.state.location.pathname).toBe('/login'))
   })
 
-  it('una ruta desconocida vuelve al inicio', () => {
-    const router = navegarA('/no-existe')
-    expect(router.state.location.pathname).toBe('/')
+  it('con sesión, el inicio enlaza a Seguridad', async () => {
+    iniciarSesionDePrueba()
+    const { router } = renderizarRuta('/')
+    await userEvent.click(await screen.findByRole('link', { name: /Seguridad y huella/ }))
+    expect(router.state.location.pathname).toBe('/seguridad')
+  })
+
+  it('cerrar sesión desde el inicio', async () => {
+    iniciarSesionDePrueba()
+    const { router } = renderizarRuta('/inicio')
+    await userEvent.click(await screen.findByRole('button', { name: 'Cerrar sesión' }))
+    await waitFor(() => expect(router.state.location.pathname).toBe('/login'))
   })
 
   it('el catálogo (solo desarrollo) muestra los componentes y abre la hoja', async () => {
-    navegarA('/diseno')
+    renderizarRuta('/diseno')
     expect(screen.getByRole('heading', { name: 'Catálogo' })).toBeInTheDocument()
     await userEvent.click(screen.getByRole('button', { name: 'Ocultar saldos' }))
     expect(screen.getAllByLabelText('Saldo oculto')).toHaveLength(2)

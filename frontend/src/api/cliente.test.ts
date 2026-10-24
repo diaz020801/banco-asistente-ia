@@ -134,6 +134,21 @@ describe('errores', () => {
     expect(sesion.token()).toBe('jwt-sesion')
   })
 
+  it('una respuesta tardía de una sesión anterior no cierra ni renueva la nueva', async () => {
+    let responder: (r: Response) => void = () => undefined
+    servidor.use(http.get(api('/cuentas'), () => new Promise<Response>((r) => (responder = r))))
+    sesion.iniciar(TOKEN)
+    const vieja = pedir('/cuentas').catch((e) => e)
+    sesion.cerrar('salida')
+    sesion.iniciar({ ...TOKEN, access_token: 'jwt-nuevo' })
+    const actividad = sesion.ultimaActividad()
+    await new Promise((r) => setTimeout(r, 5))
+    responder(HttpResponse.json({ detail: 'vencida' }, { status: 401 }))
+    await expect(vieja).resolves.toMatchObject({ status: 401 })
+    expect(sesion.token()).toBe('jwt-nuevo')
+    expect(sesion.ultimaActividad()).toBe(actividad)
+  })
+
   it('sin red lanza ErrorApi con status 0', async () => {
     servidor.use(http.get(api('/eco'), () => HttpResponse.error()))
     await expect(pedir('/eco')).rejects.toMatchObject({ status: SIN_CONEXION })

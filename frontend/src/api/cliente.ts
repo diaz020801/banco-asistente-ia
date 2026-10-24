@@ -15,14 +15,24 @@ export interface Opciones {
 }
 
 export async function pedirRespuesta(ruta: string, opciones: Opciones = {}): Promise<Response> {
-  const usaSesion = opciones.token === undefined
-  const respuesta = await enviar(ruta, opciones, usaSesion ? sesion.token() : opciones.token)
+  const tokenSesion = opciones.token === undefined ? sesion.token() : null
+  const esDeLaSesionActual = vigilarSesion(tokenSesion)
+  const respuesta = await enviar(ruta, opciones, tokenSesion ?? opciones.token)
+  const deLaSesionActual = esDeLaSesionActual()
+  // Toda respuesta autenticada que no sea 401 pasó por usuario_actual y renovó la inactividad.
+  if (deLaSesionActual && respuesta.status !== 401) sesion.marcarActividad()
   if (!respuesta.ok) {
     const error = await leerError(respuesta)
-    if (error.status === 401 && usaSesion) sesion.cerrar('expirada')
+    if (error.status === 401 && deLaSesionActual) sesion.cerrar('expirada')
     throw error
   }
   return respuesta
+}
+
+// Una respuesta tardía de una sesión anterior no debe renovar ni cerrar la sesión nueva.
+function vigilarSesion(tokenSesion: string | null): () => boolean {
+  const generacion = sesion.generacion()
+  return () => tokenSesion !== null && sesion.token() !== null && generacion === sesion.generacion()
 }
 
 function armarCabeceras(opciones: Opciones, token: string | null | undefined) {

@@ -1,20 +1,30 @@
 import { Link } from 'react-router'
+import { Plantilla } from '../componentes/Plantilla'
+import { Boton } from '../componentes/ui/Boton'
 import { Icono } from '../componentes/ui/Icono'
+import { Tarjeta } from '../componentes/ui/Tarjeta'
+import { salir } from '../sesion/ganchos'
 
-// Provisional (fase 1): en la fase 2 esta ruta pasa a ser el login.
+// Provisional (fase 2): en la fase 3 pasa a ser la posición consolidada.
 export function Inicio() {
   return (
-    <main className="mx-auto flex min-h-dvh max-w-md flex-col items-center justify-center gap-4 px-margen text-center">
-      <span className="flex size-14 items-center justify-center rounded-lg bg-primary-container text-white shadow-nivel2">
-        <Icono nombre="account_balance" className="text-[32px]" />
-      </span>
-      <h1 className="font-titulo text-headline-lg text-primary">Banco Amazónico</h1>
-      <p className="text-body-md text-on-surface-variant">Banca Móvil & Asistente IA</p>
-      {import.meta.env.DEV && (
-        <Link to="/diseno" className="text-label-md text-secondary underline">
-          Ver catálogo de componentes
+    <Plantilla titulo="Inicio">
+      <h1 className="pt-2 font-titulo text-headline-lg text-primary">Bienvenido</h1>
+      <Tarjeta className="flex flex-col gap-3">
+        <p className="text-body-md text-on-surface-variant">
+          Sesión verificada con segundo factor. La posición consolidada llega en la fase 3.
+        </p>
+        <Link
+          to="/seguridad"
+          className="flex items-center gap-2 text-label-md text-primary-container underline"
+        >
+          <Icono nombre="fingerprint" />
+          Seguridad y huella
         </Link>
-      )}
-    </main>
+        <Boton variante="secundario" icono="logout" onClick={() => salir('salida')}>
+          Cerrar sesión
+        </Boton>
+      </Tarjeta>
+    </Plantilla>
   )
 }

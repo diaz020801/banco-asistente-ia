@@ -9,5 +9,6 @@ afterEach(() => {
   cleanup()
   servidor.resetHandlers()
   sesion.cerrar('salida')
+  localStorage.clear()
 })
 afterAll(() => servidor.close())
