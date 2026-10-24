@@ -16,6 +16,8 @@ que debe cumplir los 5 requisitos no funcionales (RNF) de nuestra exposición. C
 | `docs/CONTENIDO_BACKEND_BANCO.md` | Plan completo: flujo del chat, cómo se mide cada RNF, tecnologías, modelo de datos (sección 8), endpoints (sección 9), tareas y cronograma |
 | `docs/teoria_backend.md` | Orden de trabajo del backend (de un proyecto anterior). Ajustes en la sección 13.1 de CONTENIDO_BACKEND_BANCO.md |
 | `docs/stitch_asistente_virtual_bancario_ia/` | Pantallas de referencia del frontend (`screen.png`, `code.html`) y `DESIGN.md`. Solo para el frontend y para entender qué pide cada pantalla al backend |
+| `docs/guia_frontend.md` | **Contrato de la API para la app:** login con teclado aleatorio, MFA, huella, chat SSE, errores, certificado del APK |
+| `docs/guia_backend_local.md` | Cómo levantar el backend en desarrollo (sin Ollama) y los clientes de prueba |
 
 La monografía "FinBank Mobile" **no es parte del proyecto**. Solo es un ejemplo de plan de calidad. Sus
 RNF, cifras (99.999 %, 5,000 TPS) y stack (Java, Kubernetes, Kafka) no aplican aquí.
@@ -39,9 +41,16 @@ la demo: `llama3.1:8b`.
   `es_core_news_md`, **pgvector** para el RAG. Sin LangChain ni LlamaIndex. Nada de modelos en la nube.
 - Seguridad: Argon2 (`pwdlib`), PyJWT, `pyotp`, `cryptography` (AES-256-GCM), `slowapi`.
 - Infra: Redis, Caddy (solo TLS 1.3), Docker Compose.
-- Frontend (otra persona del equipo): React + Vite + TypeScript + Tailwind + Capacitor (APK Android).
-- Mi trabajo en este repositorio es el **backend** (`backend/`). Mantén el contrato de la API de la
-  sección 9 de CONTENIDO_BACKEND_BANCO.md para que el frontend del equipo funcione con él.
+- Frontend: **React + Vite + TypeScript** (estricto) + **Tailwind** + **Capacitor** (APK Android),
+  React Router, TanStack Query, Zod. Pruebas con **Vitest** + Testing Library + **MSW** y
+  **Playwright** + `@axe-core/playwright`. Fuentes empaquetadas con `@fontsource` (el APK no depende
+  de Google Fonts).
+- **Backend terminado** (24/10/2026). Desde el 24/10/2026 trabajamos el **frontend** en `frontend/`,
+  rama `feature/BAI-100-frontend`. Otro compañero hace su propio frontend en paralelo y al final se
+  elige uno: **no integrar en `develop`** hasta que se decida.
+- **No cambiar el backend** desde el trabajo del frontend: si la app necesita algo distinto (un campo,
+  una ruta, un error), avisar primero. El contrato está en `docs/guia_frontend.md` y en la sección 9
+  de CONTENIDO_BACKEND_BANCO.md.
 
 ## Convenciones
 
@@ -56,6 +65,20 @@ la demo: `llama3.1:8b`.
   puede decidir (hora, números de secuencia, saldos); el cliente nunca.
 - Nunca confiar en lo que llega de afuera: toda entrada se valida en el backend.
 
+### Frontend
+
+- Componentes y tipos en `PascalCase`, funciones y variables en `camelCase`, en español como el
+  backend (`Monto`, `HojaConfirmacion`, `leerEventos`). Los campos de la API se usan tal cual vienen
+  (`id_cuenta`, `saldo_despues`).
+- **Dinero como texto** (`"4850.75"`): se formatea para mostrarlo, nunca se opera con `number`.
+- El `access_token` vive **solo en memoria**, nunca en `localStorage`. Cualquier 401 → login.
+- La URL de la API sale de `VITE_API_URL` (`http://127.0.0.1:8000/api/v1` en desarrollo,
+  `https://localhost:8443/api/v1` en el APK).
+- En pantalla solo **datos reales** del backend (intención, confianza, modelo, `ttft_ms`, chips de
+  enmascarado). Nada de telemetría inventada como la de Stitch; etiquetas RNF con la numeración del PPT.
+- Los mocks de MSW copian los esquemas reales de `backend/app/schemas/`.
+- Estilo con ESLint + Prettier; `tsc --noEmit` sin errores. Cobertura de Vitest ≥ 80 %.
+
 ## Reglas que no se rompen
 
 - **Nunca** enviar datos personales (DNI, CCI, tarjeta, cuenta, correo, teléfono) al LLM, ni escribirlos
@@ -67,11 +90,15 @@ la demo: `llama3.1:8b`.
 - Los tests **nunca llaman al LLM real**: usan `LLMFalso`. La interfaz del LLM tiene dos
   implementaciones (Ollama y `LLMFalso`).
 - Cada tarea entra con sus pruebas. Cobertura del backend ≥ 80 %.
+- La app **nunca** envía al chat un CCI, cuenta o tarjeta sin enmascarar (capa 1, F-06): van como
+  marcadores en `contenido` y el valor real solo en `entidades`. DNI, correo y teléfono se enmascaran
+  sin enviar el valor.
 
 ## Forma de trabajo
 
 - **Plan primero.** Antes de escribir código, propón el plan de la fase y espera mi aprobación.
-- Una fase o tarea a la vez. Al terminar: corre ruff y pytest, y resume en pocas líneas qué quedó hecho,
+- Una fase o tarea a la vez. Al terminar: corre ruff y pytest (backend) o
+  `npm run lint; npm run typecheck; npm test` (frontend), y resume en pocas líneas qué quedó hecho,
   qué falta y qué decisión tomaste.
 - Si algo del documento es ambiguo o dos documentos se contradicen, **pregúntame** en vez de suponer.
 - Trabaja en una rama por tarea: `feature/BAI-NNN-descripcion`. Commits convencionales:
@@ -89,6 +116,33 @@ la demo: `llama3.1:8b`.
 5. Enmascarado con Presidio y reconocedores peruanos (DNI, CCI, tarjeta con Luhn, cuenta).
 6. Ollama real, RAG con pgvector, caché, derivación a asesor.
 7. Blue-Green del modelo, Docker Compose, Caddy, CI y pruebas de cada RNF.
+
+## Orden de trabajo del frontend (plan aprobado el 24/10/2026)
+
+Cada fase con sus pruebas y probada a mano contra el backend real (`docs/guia_backend_local.md`).
+
+1. F-01: proyecto, Tailwind con los tokens de `DESIGN.md`, componentes base, Vitest y MSW.
+2. F-02 + F-07: login con teclado aleatorio (se envían posiciones), MFA (TOTP con enrolamiento,
+   huella), registro del dispositivo, aviso y cierre por 5 min de inactividad. Primero se prueba el
+   plugin de huella; plan B: huella para entrar + TOTP en las operaciones.
+3. F-03: posición consolidada, movimientos, ocultar saldos, tarjetas.
+4. F-05: hoja de confirmación (step-up con huella o TOTP) para acciones del chat, bloqueo y
+   transferencia; formulario de transferencia con `X-Idempotency-Key`.
+5. F-06: capa 1 de enmascarado en TypeScript con pruebas.
+6. F-04: chat con SSE (`fetch` + `ReadableStream`), acciones, derivación, fuentes.
+7. F-08: panel del asesor (`/asesor`, sesión + `X-Asesor-Key`).
+8. F-10: Playwright (con MSW y humo contra el backend real) + axe; evidencias en `docs/evidencias/`.
+9. F-09: Capacitor Android, CA de Caddy, APK firmado, prueba en el celular con scrcpy.
+
+F-11 (k6) ya está en `qa/k6/`.
+
+```powershell
+cd frontend
+npm install
+npm run dev          # http://localhost:5173 (backend en http://127.0.0.1:8000)
+npm test             # Vitest
+npm run e2e          # Playwright
+```
 
 ## Decisiones pendientes (no las resuelvas tú: pregúntame)
 
