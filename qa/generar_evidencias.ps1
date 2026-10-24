@@ -63,14 +63,12 @@ terminan con 'done', siguen con el azul (drenado) y las nuevas usan el verde. Ve
 rnf04_bluegreen_ollama_*.md.
 "@ @("tests/rnf/test_rnf04_bluegreen.py")
 
+# El set de prueba vigente (v2) se mide UNA sola vez, a mano (qa/dataset/README.md): este script
+# nunca lo vuelve a medir. Solo regenera el reporte del set de desarrollo.
 Correr "RNF-05: set de desarrollo" {
     & $python ..\qa\evaluar_intenciones.py ..\qa\dataset\consultas_desarrollo.jsonl --guardar | Out-Null
-    $prueba = Join-Path $raiz "qa\dataset\consultas_prueba.jsonl"
-    if (Test-Path $prueba) {
-        & $python ..\qa\evaluar_intenciones.py $prueba --guardar | Out-Null
-        if ($ConOllama) { & $python ..\qa\evaluar_intenciones.py $prueba --llm ollama --guardar | Out-Null }
-    } else {
-        $resumen.Add("[PENDIENTE] RNF-05: falta qa/dataset/consultas_prueba.jsonl (700 consultas del equipo)")
+    if (-not (Get-ChildItem (Join-Path $evidencias "rnf05_consultas_prueba_v2_*.md") -ErrorAction SilentlyContinue)) {
+        $resumen.Add("[PENDIENTE] RNF-05: medición única del set v2 (ver qa/dataset/README.md)")
     }
 }
 

@@ -13,7 +13,7 @@ en la laptop de la demo (NVIDIA RTX 5060 Laptop de 8 GB, Windows 11), con el có
 | **RNF-02** Confidencialidad | 0 % de datos personales al modelo en texto plano; TLS 1.3; AES-256 | **0 de 391** datos al modelo, a la base, a la respuesta y a los logs; **solo TLS 1.3** (1.2 rechazado); AES-256-GCM en reposo | ✅ | `rnf02_pii_2026-10-23.txt`, `rnf02_tls13_2026-10-23.txt` |
 | **RNF-03** Autenticidad | 100 % de consultas con sesión verificada; expira a los 5 min | **17 de 17 rutas** de datos (100 %) responden 401 sin token, vencido, manipulado, inactivo 5 min o sin MFA | ✅ | `rnf03_pytest_2026-10-23.txt` |
 | **RNF-04** Modificabilidad | Actualizar el modelo con 0 conversaciones interrumpidas | **0 interrumpidas**: 50 conversaciones en pytest y **0 de 110 mensajes** con Ollama real (Python y k6 por Caddy) | ✅ | `rnf04_pytest_2026-10-23.txt`, `rnf04_bluegreen_ollama_2026-10-23.md`, `rnf04_k6_2026-10-23.md` |
-| **RNF-05** Corrección funcional | ≥ 98 % en intenciones críticas sobre el set de prueba | **93,0 %** con el sistema real (reglas + llama3.1:8b) y 95,5 % solo con reglas, sobre 560 críticas; derivación 29,5 % | ❌ **no cumple** | `rnf05_consultas_prueba_llama31-8b_2026-10-23.md`, `rnf05_consultas_prueba_2026-10-23.md` |
+| **RNF-05** Corrección funcional | ≥ 98 % en intenciones críticas sobre el set de prueba | **95,0 %** con el sistema real sobre el set v2 (96,1 % solo con reglas); derivación 11,2 %. Primera medición (set v1, clasificador anterior): 93,0 % | ❌ **no cumple** (mejoró 2 puntos) | `rnf05_consultas_prueba_v2_llama31-8b_2026-10-23.md`, `rnf05_consultas_prueba_v2_2026-10-23.md`, `rnf05_consultas_prueba_llama31-8b_2026-10-23.md` |
 
 ## RNF-01: cómo se midió y qué significa
 
@@ -74,60 +74,67 @@ de verdad está en curso durante el cambio. La activación del verde tarda **28 
 conversaciones no se cortan mientras tanto. (La primera medición, 3,9 s, usaba una pregunta que
 salía de la caché: era una prueba más fácil y se reemplazó.)
 
-## RNF-05: no cumple, y por qué
+## RNF-05: no cumple (95,0 %), con dos mediciones independientes
 
-Medición final, una sola vez, el 23/10/2026 sobre `qa/dataset/consultas_prueba.jsonl`: 700
-consultas escritas por un integrante que no ajustó el clasificador (commit `a6a4606`, antes de
-medir). Regla acordada: acierto = (correctas + derivadas) / críticas reales (560).
+Regla acordada: acierto = (correctas + derivadas) / críticas reales del set (560). Cada set de
+prueba lo escribió un integrante que no ajusta el clasificador, se subió en un commit propio antes
+de medir y se midió **una sola vez**.
 
-| Modo | Acierto RNF-05 | Errores críticos | Derivación | Acierto sin derivar |
-|---|---|---|---|---|
-| **Sistema real: reglas + llama3.1:8b** | **93,0 %** ❌ | 39 | 29,5 % ❌ | 63,6 % |
-| Solo reglas (lo que no deciden se deriva) | 95,5 % ❌ | 25 | 32,0 % ❌ | 63,6 % |
-| Set de desarrollo (no es evidencia) | 100 % | 0 | — | — |
+| Medición | Set de prueba | Clasificador | Acierto (sistema real) | Solo reglas | Errores críticos | Derivación |
+|---|---|---|---|---|---|---|
+| 1 · 23/10/2026 | v1 (`a6a4606`) | versión 1 | 93,0 % ❌ | 95,5 % | 39 | 29,5 % |
+| **2 · 23/10/2026 (final)** | **v2** (`77360fe` + `9a5b0f1`) | **versión 2** | **95,0 %** ❌ | 96,1 % | **28** | **11,2 %** |
 
-**La lectura más importante:** el clasificador da 100 % en el set con que se ajustó y 93 % en uno
-escrito por otra persona. Es sobreajuste: las reglas aprendieron las frases del set de desarrollo,
-no la forma de hablar de los clientes. Separar los dos sets es lo que permitió verlo.
+### Qué pasó entre las dos mediciones
 
-Tipos de error en las críticas (los 25 del modo solo reglas):
+1. **La medición 1 encontró sobreajuste:** el clasificador daba 100 % con el set con que se ajustó
+   y 93 % con frases escritas por otra persona.
+2. El v1 pasó a ser de **estudio**: se analizaron todas sus fallas (no solo los errores, también
+   las 179 críticas que se derivaban) y se mejoró el clasificador **por tipo de error**: partir el
+   mensaje en frases y atender primero lo que se pide; ignorar negaciones y saludos iniciales;
+   distinguir dinero recibido de enviar; separar preguntas informativas de pedidos; jerga y verbos
+   con "le"; y que el modelo no pueda rebajar un mensaje sobre el dinero propio.
+3. El **v2** se selló **sin leerlo** antes de cambiar una línea del clasificador (hash en el commit
+   `77360fe`); solo se corrigió la fila V013, que repetía una frase del set de desarrollo (`9a5b0f1`,
+   cambia una línea).
+4. En el material de estudio la versión 2 daba 99,8 %; en el v2, **95,0 %**. La diferencia muestra
+   otra vez que el número honesto es el del set que nadie del backend vio.
+
+### En qué falla todavía (28 errores críticos del sistema real)
 
 | Causa | Casos | Ejemplo (id) |
 |---|---|---|
-| Palabras de otra operación dentro del pedido ("me transfirieron", "no quiero bloquear, solo ver…") | 12 | P164, P204 |
-| Mensaje largo que empieza con un saludo y se clasifica como saludo | 5 | P134, P312 |
-| Pedido sobre un producto propio leído como pregunta general (CTS, plazo fijo, préstamo) | 4 | P084, P105 |
-| Verbos o jerga no previstos para transferir ("pásale", "devuélvele", "salda") | 3 | P299, P335 |
-| Dos pedidos en un mensaje | 1 | P288 |
+| Saldo preguntado como "¿me alcanza?" con otras palabras ("¿tengo pa la cuota?", "¿llego a fin de mes con lo que tengo?") o sobre la CTS propia | 12 | V054, V091, V076 |
+| **Introducido por la versión 2:** "se me **cayó** / se **salió** la tarjeta" se lee como dinero recibido | 2 | V440, V461 |
+| Fraude descrito sin las palabras previstas ("cargos de una app que no uso", "mi plástico") | 5 | V448, V466, V479 |
+| Historial preguntado de forma indirecta ("¿mi jefe ya cumplió con pagarme?", "busca un abono") | 7 | V189, V201 |
+| **Introducido por la versión 2:** palabras de un tema ajeno ("fútbol", "pasaje") o narración antes del pedido en transferencias con destino | 2 | V244, V248 |
 
-- **Con el modelo empeora:** el LLM no puede marcar una consulta como crítica (regla de diseño),
-  pero sí la puede etiquetar con seguridad como `consulta_producto` o `saludo`, y entonces no se
-  deriva y cuenta como error. A cambio, acierta mucho más en las no críticas (informativas:
-  81 % de recall contra 52 %).
-- **La derivación (29,5 %) es la otra cara:** ante la duda el asistente pasa la consulta a un
-  asesor humano. Es seguro, pero en un banco real costaría demasiados asesores.
+- **El modelo vuelve a restar** (96,1 % solo con reglas contra 95,0 %): en 113 consultas que las
+  reglas no decidieron, a veces etiqueta como informativa una crítica con confianza alta.
+- **La derivación bajó de 29,5 % a 11,2 %**, todavía sobre la meta de 5 %.
 - **Qué protege al cliente aunque se equivoque:** ninguna intención mal clasificada mueve dinero.
-  Las transferencias y bloqueos son acciones pendientes que el cliente ve y confirma con huella o
-  TOTP; las consultas de saldo y movimientos solo muestran sus propios datos.
-- **Controles de honestidad:** el set se subió en un commit propio antes de medir, se midió una sola
-  vez y **no se ajustó el clasificador después de ver los errores**. Corregirlo mirando estos
-  casos y volver a medir con el mismo set inflaría el número.
-- El modelo solo, sin reglas, acertaba 96,7 % en desarrollo pero con errores de confianza 0,9–1,0;
-  por eso el LLM no decide intenciones críticas.
+  Las transferencias y los bloqueos son acciones pendientes que el cliente ve y confirma con huella
+  o TOTP; las consultas solo muestran sus propios datos.
+- **Controles de honestidad:** el v2 ya está usado; no se ajustó el clasificador después de ver sus
+  errores. Una medición 3 válida necesitaría un set nuevo, escrito por alguien que no vio estos
+  resultados.
+- El modelo solo, sin reglas, acertaba 96,7 % en desarrollo con errores de confianza 0,9–1,0; por
+  eso el LLM no decide intenciones críticas.
 - RAG: las informativas se responden solo con los documentos oficiales y citan la fuente; si nada
   es relevante, el asistente dice que no tiene esa información (umbral calibrado: 18 de 18 casos).
 
 ## Calidad del código (sección 13.3)
 
 ruff sin errores · complejidad ciclomática promedio 2,06 y ninguna función > 10 (xenon) · bandit
-sin hallazgos medios ni altos · pip-audit sin vulnerabilidades · **340 pruebas, cobertura 99,96 %**
+sin hallazgos medios ni altos · pip-audit sin vulnerabilidades · **365 pruebas, cobertura 99,76 %**
 (`calidad_2026-10-23.txt`). El mismo control corre en GitHub Actions (`.github/workflows/ci.yml`).
 
 ## Pendientes para la entrega
 
 | Pendiente | Responsable |
 |---|---|
-| ~~Set de prueba de RNF-05 y su medición~~ hecho: 93,0 % (no cumple) | - |
+| ~~Sets de prueba de RNF-05 y sus mediciones~~ hechas: 93,0 % (v1) y 95,0 % (v2, final); no cumple | - |
 | ~~k6 (F-11)~~ hecho: `qa/k6/correr_k6.ps1` | - |
 | APK que confíe en la CA de Caddy (`docs/guia_frontend.md`, sección 7) y prueba con `infra\demo.ps1` | Frontend |
 | ~~Primera ejecución del CI en GitHub~~ hecho: verde el 23/10/2026 (repositorio privado `diaz020801/banco-asistente-ia`) | - |
