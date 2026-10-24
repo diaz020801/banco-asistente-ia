@@ -2,8 +2,13 @@
 
 | Archivo | Consultas | Quién lo escribe | Para qué |
 |---|---|---|---|
-| `consultas_desarrollo.jsonl` | 300 | Backend (quien ajusta el clasificador) | Ajustar reglas y prompt. **Su número NO es evidencia** |
-| `consultas_prueba.jsonl` | 700 | **Otro integrante** (no quien ajusta las reglas) | Medir RNF-05. **El 98 % se reporta solo sobre este set** |
+| `consultas_desarrollo.jsonl` | 305 | Backend (quien ajusta el clasificador) | Ajustar reglas y prompt. **Su número NO es evidencia** |
+| `consultas_prueba_v1.jsonl` | 700 | Otro integrante | **Primer set de prueba, ya usado**: midió 93,0 % el 23/10/2026 (`a6a4606`). Desde entonces es de desarrollo: se estudiaron sus fallas para la versión 2 del clasificador |
+| `consultas_prueba_v2.jsonl` | 700 | **Otro integrante** (no quien ajusta las reglas) | **Set de prueba vigente.** Sellado sin leer en `77360fe`; se mide una sola vez. **El 98 % se reporta solo sobre este set** |
+
+Un set de prueba se "quema" en cuanto alguien mira en qué falla el clasificador: desde ese momento
+pasa a ser de desarrollo y hace falta uno nuevo para medir. Por eso `qa/analizar_fallas.py` (que
+lista las fallas) se niega a correr sobre el set vigente.
 
 ## Por qué el set de prueba lo escribe otra persona
 
@@ -54,7 +59,7 @@ Igual que el documento (80 % críticas): 210 saldo y movimientos (≈ 120 + 90),
 Desde `backend/` con el entorno virtual activo:
 
 ```powershell
-python ..\qa\validar_dataset.py ..\qa\dataset\consultas_prueba.jsonl
+python ..\qa\validar_dataset.py ..\qa\dataset\consultas_prueba_v2.jsonl
 ```
 
 Revisa JSON, campos, intenciones válidas, ids y consultas repetidas, copias del set de desarrollo,
@@ -65,7 +70,7 @@ muestra aciertos, así el set sigue siendo independiente. Debe terminar en `LIST
 
 ```powershell
 python ..\qa\evaluar_intenciones.py ..\qa\dataset\consultas_desarrollo.jsonl
-python ..\qa\evaluar_intenciones.py ..\qa\dataset\consultas_prueba.jsonl --guardar
+python ..\qa\evaluar_intenciones.py ..\qa\dataset\consultas_prueba_v2.jsonl --llm ollama --guardar
 ```
 
 Hasta la capa 6 el evaluador usa `LLMFalso`: lo que las reglas no deciden se deriva. Con Ollama

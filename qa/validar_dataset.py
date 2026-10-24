@@ -6,7 +6,7 @@ qa/dataset/README.md). Solo revisa que el evaluador lo pueda leer y que la prueb
 
 - errores (hay que corregirlos): JSON inválido, campos faltantes o de más, id repetido, intención
   desconocida, texto vacío o de más de 1000 caracteres, consulta repetida, consulta copiada del
-  set de desarrollo, marcador mal escrito.
+  set de desarrollo o de un set de prueba ya usado (v1), marcador mal escrito.
 - avisos (revisar): total distinto de 700, % de críticas lejos del 80 %, intenciones con pocos
   casos.
 
@@ -24,7 +24,12 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
-DESARROLLO = RAIZ / "qa" / "dataset" / "consultas_desarrollo.jsonl"
+# Sets con los que ya se ajustó el clasificador: un set nuevo no puede repetir sus frases.
+# El v1 fue el primer set de prueba; se usó para medir (93 %) y desde entonces es de desarrollo.
+SETS_USADOS = [
+    RAIZ / "qa" / "dataset" / "consultas_desarrollo.jsonl",
+    RAIZ / "qa" / "dataset" / "consultas_prueba_v1.jsonl",
+]
 CRITICAS = {"consultar_saldo", "consultar_movimientos", "transferir", "bloquear_tarjeta"}
 INTENCIONES = CRITICAS | {"consulta_producto", "saludo", "fuera_de_dominio"}
 CAMPOS = {"id", "texto", "intencion"}
@@ -53,9 +58,12 @@ def normalizar(texto: str) -> str:
     return " ".join(sin_tildes.lower().split())
 
 
-def textos_de_desarrollo(ruta: Path = DESARROLLO) -> set[str]:
-    lineas = ruta.read_text(encoding="utf-8").splitlines() if ruta.exists() else []
-    return {normalizar(json.loads(x)["texto"]) for x in lineas if x.strip()}
+def textos_de_desarrollo(rutas: list[Path] = SETS_USADOS) -> set[str]:
+    textos: set[str] = set()
+    for ruta in rutas:
+        lineas = ruta.read_text(encoding="utf-8").splitlines() if ruta.exists() else []
+        textos |= {normalizar(json.loads(x)["texto"]) for x in lineas if x.strip()}
+    return textos
 
 
 def _revisar_fila(fila: object, numero: int) -> list[str]:

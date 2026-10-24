@@ -140,12 +140,14 @@ def test_los_mensajes_cubren_todos_los_tipos_y_formatos():
 
 
 async def test_0_datos_personales_llegan_al_modelo(cliente_con_sesion, sesion, llm):
-    conversacion = (await cliente_con_sesion.post(f"{API}/chat/conversaciones")).json()
-    ruta = f"{API}/chat/conversaciones/{conversacion['id_conversacion']}/mensajes"
     fugas: list[str] = []
     por_tipo: Counter = Counter()
 
     for texto, datos in generar_mensajes():
+        # Una conversación por mensaje: si uno se deriva al asesor, la conversación queda
+        # "derivada" y los siguientes ya no pasarían por el modelo (la prueba dejaría de valer).
+        conversacion = (await cliente_con_sesion.post(f"{API}/chat/conversaciones")).json()
+        ruta = f"{API}/chat/conversaciones/{conversacion['id_conversacion']}/mensajes"
         llamadas_antes = len(llm.llamadas)
         respuesta = await cliente_con_sesion.post(ruta, json={"contenido": texto})
         assert respuesta.status_code == 200

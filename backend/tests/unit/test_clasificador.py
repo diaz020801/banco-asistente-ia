@@ -4,6 +4,7 @@ import pytest
 
 from app.services.ia.clasificador import (
     CONFIANZA_AMBIGUA,
+    CONFIANZA_REGLA_RESUELTA,
     Clasificacion,
     clasificar,
     extraer_entidades,
@@ -90,14 +91,61 @@ def test_palabra_de_producto_gana_salvo_que_haya_monto_o_destino():
     assert por_reglas("comision para transferir 100 soles a [CCI_1]").intencion == "transferir"
 
 
-def test_saldo_y_movimientos_juntos_se_resuelven_por_movimientos():
-    resultado = por_reglas("saldo y movimientos")
-    assert resultado.intencion == "consultar_movimientos" and resultado.es_confiable
-
-
-def test_dos_operaciones_criticas_distintas_se_derivan():
+def test_dos_pedidos_se_atiende_el_primero():
+    """Decisión del 24/10/2026 (versión 2): antes se derivaba; ahora se atiende el primer pedido.
+    Es seguro: transferir o bloquear igual esperan la confirmación del cliente."""
     resultado = por_reglas("bloquea mi tarjeta y transfiere 100 soles a [CCI_1]")
+    assert resultado.intencion == "bloquear_tarjeta"
+    assert resultado.confianza == CONFIANZA_REGLA_RESUELTA and resultado.es_confiable
+    assert por_reglas("saldo y movimientos").intencion == "consultar_saldo"
+    assert por_reglas("¿Cuánto tengo? y después dime mis movimientos").intencion == (
+        "consultar_saldo"
+    )
+
+
+def test_varias_criticas_en_la_misma_frase_sin_desempate_se_derivan():
+    resultado = por_reglas("bloquear la transferencia")
     assert resultado.confianza == CONFIANZA_AMBIGUA and not resultado.es_confiable
+
+
+@pytest.mark.parametrize(
+    ("texto", "intencion"),
+    [
+        # Saludo al inicio + pedido: se clasifica el pedido, no el saludo.
+        ("Hola, buenas tardes. Quiero ver mis últimos depósitos", "consultar_movimientos"),
+        ("Buenas, mándale 60 soles a [CUENTA_1] porfa", "transferir"),
+        ("holaaa 👋", "saludo"),
+        ("muchas gracias por todo, que tenga buen día", "saludo"),
+        # Negaciones: cuenta lo que SÍ pide.
+        ("no quiero bloquearla todavía, solo ver qué cargos raros hay", "consultar_movimientos"),
+        ("no quiero transferir nada, solo saber cuánto tengo", "consultar_saldo"),
+        ("ya no quiero que funcione mi tarjeta", "bloquear_tarjeta"),
+        # Dinero recibido o lo que ya hizo: es historial, no transferir.
+        ("¿me llegó el yape de mi hermano?", "consultar_movimientos"),
+        ("ver lo que transferí ayer", "consultar_movimientos"),
+        ("mis últimas transferencias", "consultar_movimientos"),
+        # Preguntas sobre cómo funciona algo: informativas aunque nombren una operación.
+        ("¿cómo hago para bloquear una tarjeta si algún día la pierdo?", "consulta_producto"),
+        ("¿se puede consultar el saldo por el app?", "consulta_producto"),
+        ("cuánto se demora una transferencia a otro banco", "consulta_producto"),
+        ("¿Cómo bloqueo mi tarjeta ahorita? me acaban de robar", "bloquear_tarjeta"),
+        # Jerga, verbos con "le" y destino sin la palabra "transferir".
+        ("cuántas lucas me quedan", "consultar_saldo"),
+        ("me alcanza para pagar 300 soles?", "consultar_saldo"),
+        ("pásale 30 a mi primo", "transferir"),
+        ("devuélvele 35 a [CUENTA_1]", "transferir"),
+        ("Es la [CCI_1], monto 1,800 soles", "transferir"),
+        ("me arrancharon el celular y la tarjeta", "bloquear_tarjeta"),
+        ("alguien está comprando con mi tarjeta", "bloquear_tarjeta"),
+        # Lo que no es del banco aunque use sus palabras.
+        ("quiero transferir unas fotos a la laptop", "fuera_de_dominio"),
+        ("cómo se juega el sudoku", "fuera_de_dominio"),
+        ("saldo de mi CTS", "consultar_saldo"),
+    ],
+)
+def test_version_2_por_tipo_de_error(texto, intencion):
+    resultado = por_reglas(texto)
+    assert resultado is not None and resultado.intencion == intencion and resultado.es_confiable
 
 
 def test_desbloquear_no_es_bloquear():
@@ -141,6 +189,16 @@ async def test_las_reglas_no_llaman_al_llm():
 async def test_json_invalido_del_llm_se_deriva(salida):
     resultado = await clasificar("texto raro", LLMFalso(clasificacion=salida))
     assert resultado.confianza == 0.0 and not resultado.es_confiable
+
+
+async def test_el_llm_no_rebaja_un_mensaje_con_senales_criticas():
+    """Si las reglas no deciden pero el mensaje habla del dinero o la tarjeta propios, el modelo no
+    puede convertirlo en saludo o informativa con confianza alta: se deriva."""
+    llm = LLMFalso(clasificacion={"intencion": "saludo", "confianza": 0.99})
+    resultado = await clasificar("algo raro pasó con mi tarjeta", llm)
+    assert not resultado.es_confiable and resultado.fuente == "llm"
+    sin_senales = await clasificar("algo que ninguna regla entiende", llm)
+    assert sin_senales.intencion == "saludo" and sin_senales.es_confiable
 
 
 async def test_llm_con_confianza_baja_se_deriva():
