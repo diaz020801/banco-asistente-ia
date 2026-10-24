@@ -189,7 +189,7 @@ describe('segundo factor TOTP', () => {
     await hastaElSegundoFactor()
     await userEvent.click(screen.getByLabelText('Dígito 1 de 6'))
     await userEvent.keyboard('849201')
-    expect(await screen.findByRole('heading', { name: 'Bienvenido' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: /^Hola/ })).toBeInTheDocument()
     expect(autorizacion).toBe('Bearer jwt-mfa')
     expect(sesion.token()).toBe('jwt-sesion')
     expect(sesion.referencia()).toBe(await referenciaCliente('DNI', '45678912'))
@@ -256,7 +256,7 @@ describe('segundo factor TOTP', () => {
     )
     await userEvent.click(screen.getByLabelText('Dígito 1 de 6'))
     await userEvent.keyboard('849201')
-    expect(await screen.findByRole('heading', { name: 'Bienvenido' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: /^Hola/ })).toBeInTheDocument()
   })
 
   it('si el enrolamiento falla lo muestra', async () => {
@@ -327,7 +327,7 @@ describe('segundo factor con huella (simulada en desarrollo)', () => {
       'true',
     )
     await userEvent.click(screen.getByRole('button', { name: 'Simular huella (desarrollo)' }))
-    expect(await screen.findByRole('heading', { name: 'Bienvenido' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: /^Hola/ })).toBeInTheDocument()
     expect(sesion.token()).toBe('jwt-huella')
     // Login: sin `operacion`. La firma es HMAC-SHA256 en hex (64 caracteres).
     expect(pedidos[0]).toEqual({ id_dispositivo: DISPOSITIVO.id_dispositivo })

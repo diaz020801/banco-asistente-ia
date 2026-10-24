@@ -6,6 +6,9 @@ import type {
   DispositivoSalida,
   EnrolamientoTotpSalida,
   LoginSalida,
+  Movimiento,
+  PosicionSalida,
+  Tarjeta,
   TecladoSalida,
   TokenSalida,
 } from '../../api/tipos'
@@ -50,6 +53,73 @@ export const DESAFIO: DesafioSalida = {
   expira_en: '2026-10-24T20:00:00Z',
 }
 
+// Como en la semilla: la cuenta en dólares llega primero a propósito (la app pone soles primero).
+export const POSICION: PosicionSalida = {
+  nombres: 'Carlos',
+  cuentas: [
+    {
+      id_cuenta: 'c-usd',
+      tipo: 'ahorro',
+      nombre: 'Cuenta Simple Dólares',
+      moneda: 'USD',
+      numero: '193-98765432-1-07',
+      cci: '00219398765432100007',
+      saldo: '1200.00',
+    },
+    {
+      id_cuenta: 'c-pen',
+      tipo: 'ahorro',
+      nombre: 'Cuenta Simple Soles',
+      moneda: 'PEN',
+      numero: '193-45678912-0-35',
+      cci: '00219345678912000035',
+      saldo: '4850.75',
+    },
+  ],
+}
+
+const movimiento = (
+  id: string,
+  fecha: string,
+  tipo: 'cargo' | 'abono',
+  monto: string,
+  descripcion: string,
+  canal: string,
+): Movimiento => ({
+  id_movimiento: id,
+  tipo,
+  monto,
+  descripcion,
+  canal,
+  saldo_resultante: '4850.75',
+  fecha,
+})
+
+export const MOVIMIENTOS: Record<string, Movimiento[]> = {
+  'c-pen': [
+    movimiento('m1', '2026-10-24T19:20:00Z', 'cargo', '184.50', 'Compra Plaza Vea', 'tarjeta'),
+    movimiento('m2', '2026-10-23T15:00:00Z', 'abono', '350.00', 'Pago de haberes', 'transferencia'),
+    movimiento('m3', '2026-10-20T12:00:00Z', 'cargo', '85.00', 'Pago Sedapal', 'app'),
+    movimiento('m4', '2026-10-19T12:00:00Z', 'cargo', '200.00', 'Retiro cajero', 'cajero'),
+    movimiento('m5', '2026-10-18T12:00:00Z', 'cargo', '20.00', 'Recarga Claro', 'app'),
+  ],
+  'c-usd': [
+    movimiento(
+      'u1',
+      '2026-10-22T12:00:00Z',
+      'abono',
+      '100.00',
+      'Depósito en ventanilla',
+      'agencia',
+    ),
+  ],
+}
+
+export const TARJETAS: Tarjeta[] = [
+  { id_tarjeta: 't-1', id_cuenta: 'c-pen', ultimos4: '7890', estado: 'activa' },
+  { id_tarjeta: 't-2', id_cuenta: 'c-usd', ultimos4: '1234', estado: 'bloqueo_temporal' },
+]
+
 export const manejadores = [
   http.get(api('/health'), () => HttpResponse.json({ ok: true })),
   http.get(api('/auth/teclado'), () => HttpResponse.json(TECLADO)),
@@ -60,5 +130,12 @@ export const manejadores = [
   http.post(api('/auth/biometria/verificar'), () => HttpResponse.json(TOKEN)),
   http.post(api('/auth/dispositivos'), () => HttpResponse.json(DISPOSITIVO, { status: 201 })),
   http.post(api('/auth/logout'), () => new HttpResponse(null, { status: 204 })),
-  http.get(api('/tarjetas'), () => HttpResponse.json([])),
+  http.get(api('/tarjetas'), () => HttpResponse.json(TARJETAS)),
+  http.get(api('/cuentas'), () => HttpResponse.json(POSICION)),
+  http.get(api('/cuentas/:id/movimientos'), ({ params, request }) => {
+    const limite = Number(new URL(request.url).searchParams.get('limite') ?? 20)
+    const lista = MOVIMIENTOS[params.id as string]
+    if (!lista) return HttpResponse.json({ detail: 'Cuenta no encontrada' }, { status: 404 })
+    return HttpResponse.json(lista.slice(0, limite))
+  }),
 ]

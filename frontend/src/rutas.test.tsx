@@ -1,4 +1,4 @@
-import { screen, waitFor } from '@testing-library/react'
+import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import { ErrorApi } from './api/errores'
@@ -11,18 +11,23 @@ describe('rutas', () => {
     await waitFor(() => expect(router.state.location.pathname).toBe('/login'))
   })
 
-  it('con sesión, el inicio enlaza a Seguridad', async () => {
+  it.each([
+    ['Operaciones', '/operaciones'],
+    ['Asistente IA', '/asistente'],
+    ['Seguridad', '/seguridad'],
+    ['Inicio', '/inicio'],
+  ])('la barra inferior lleva a %s y lo marca como actual', async (nombre, ruta) => {
     iniciarSesionDePrueba()
-    const { router } = renderizarRuta('/')
-    await userEvent.click(await screen.findByRole('link', { name: /Seguridad y huella/ }))
-    expect(router.state.location.pathname).toBe('/seguridad')
-  })
-
-  it('cerrar sesión desde el inicio', async () => {
-    iniciarSesionDePrueba()
-    const { router } = renderizarRuta('/inicio')
-    await userEvent.click(await screen.findByRole('button', { name: 'Cerrar sesión' }))
-    await waitFor(() => expect(router.state.location.pathname).toBe('/login'))
+    const { router } = renderizarRuta('/seguridad')
+    const nav = await screen.findByRole('navigation', { name: 'Navegación principal' })
+    await userEvent.click(within(nav).getByRole('link', { name: new RegExp(nombre) }))
+    expect(router.state.location.pathname).toBe(ruta)
+    // Cada pantalla monta su propia barra: se vuelve a buscar.
+    const navNueva = await screen.findByRole('navigation', { name: 'Navegación principal' })
+    expect(within(navNueva).getByRole('link', { name: new RegExp(nombre) })).toHaveAttribute(
+      'aria-current',
+      'page',
+    )
   })
 
   it('el catálogo (solo desarrollo) muestra los componentes y abre la hoja', async () => {

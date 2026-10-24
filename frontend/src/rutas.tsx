@@ -1,7 +1,10 @@
 import { Navigate, type RouteObject } from 'react-router'
+import { Asistente } from './paginas/Asistente'
 import { Catalogo } from './paginas/Catalogo'
-import { Inicio } from './paginas/Inicio'
+import { CuentaDetalle } from './paginas/CuentaDetalle'
+import { Inicio } from './paginas/inicio/Inicio'
 import { PaginaIngreso } from './paginas/ingreso/PaginaIngreso'
+import { Operaciones } from './paginas/Operaciones'
 import { Seguridad } from './paginas/Seguridad'
 import { RutaProtegida } from './sesion/RutaProtegida'
 
@@ -11,6 +14,9 @@ export const rutas: RouteObject[] = [
     element: <RutaProtegida />,
     children: [
       { path: '/inicio', element: <Inicio /> },
+      { path: '/cuentas/:idCuenta', element: <CuentaDetalle /> },
+      { path: '/operaciones', element: <Operaciones /> },
+      { path: '/asistente', element: <Asistente /> },
       { path: '/seguridad', element: <Seguridad /> },
     ],
   },
