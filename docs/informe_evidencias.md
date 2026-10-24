@@ -13,7 +13,7 @@ en la laptop de la demo (NVIDIA RTX 5060 Laptop de 8 GB, Windows 11), con el có
 | **RNF-02** Confidencialidad | 0 % de datos personales al modelo en texto plano; TLS 1.3; AES-256 | **0 de 391** datos al modelo, a la base, a la respuesta y a los logs; **solo TLS 1.3** (1.2 rechazado); AES-256-GCM en reposo | ✅ | `rnf02_pii_2026-10-23.txt`, `rnf02_tls13_2026-10-23.txt` |
 | **RNF-03** Autenticidad | 100 % de consultas con sesión verificada; expira a los 5 min | **17 de 17 rutas** de datos (100 %) responden 401 sin token, vencido, manipulado, inactivo 5 min o sin MFA | ✅ | `rnf03_pytest_2026-10-23.txt` |
 | **RNF-04** Modificabilidad | Actualizar el modelo con 0 conversaciones interrumpidas | **0 interrumpidas**: 50 conversaciones en pytest y **0 de 110 mensajes** con Ollama real (Python y k6 por Caddy) | ✅ | `rnf04_pytest_2026-10-23.txt`, `rnf04_bluegreen_ollama_2026-10-23.md`, `rnf04_k6_2026-10-23.md` |
-| **RNF-05** Corrección funcional | ≥ 98 % en intenciones críticas sobre el set de prueba | Clasificador y evaluador listos. Set de desarrollo: 241/241 (no es evidencia) | ⏳ **pendiente** del set de prueba del equipo | `rnf05_consultas_desarrollo_2026-10-23.md` |
+| **RNF-05** Corrección funcional | ≥ 98 % en intenciones críticas sobre el set de prueba | **93,0 %** con el sistema real (reglas + llama3.1:8b) y 95,5 % solo con reglas, sobre 560 críticas; derivación 29,5 % | ❌ **no cumple** | `rnf05_consultas_prueba_llama31-8b_2026-10-23.md`, `rnf05_consultas_prueba_2026-10-23.md` |
 
 ## RNF-01: cómo se midió y qué significa
 
@@ -74,19 +74,46 @@ de verdad está en curso durante el cambio. La activación del verde tarda **28 
 conversaciones no se cortan mientras tanto. (La primera medición, 3,9 s, usaba una pregunta que
 salía de la caché: era una prueba más fácil y se reemplazó.)
 
-## RNF-05: pendiente y controles de honestidad
+## RNF-05: no cumple, y por qué
 
-- **Falta el set de prueba** `qa/dataset/consultas_prueba.jsonl` (700 consultas) que debe escribir un
-  integrante que **no** ajustó el clasificador (`qa/dataset/README.md`). Con él se corre
-  `python ..\qa\evaluar_intenciones.py ..\qa\dataset\consultas_prueba.jsonl --guardar`. Antes, el integrante
-  revisa el formato con `qa\validar_dataset.py` (no evalúa ni muestra aciertos).
-- Regla acordada: acierto = (correctas + derivadas) / críticas del set de prueba (las críticas
-  reales, no 700); se reportan también el % de derivación (meta ≤ 5 %) y el acierto sin derivaciones.
-- El set de desarrollo (305 consultas, 241 críticas) da 100 % **porque las reglas se ajustaron con
-  él**: no es evidencia.
-- Medido el 23/10/2026: el modelo solo, sin reglas, acertaba 96,7 % y se equivocaba con confianza
-  0,9–1,0. Por eso **el modelo no decide intenciones críticas**: si solo él cree que es crítica, se
-  deriva al asesor.
+Medición final, una sola vez, el 23/10/2026 sobre `qa/dataset/consultas_prueba.jsonl`: 700
+consultas escritas por un integrante que no ajustó el clasificador (commit `a6a4606`, antes de
+medir). Regla acordada: acierto = (correctas + derivadas) / críticas reales (560).
+
+| Modo | Acierto RNF-05 | Errores críticos | Derivación | Acierto sin derivar |
+|---|---|---|---|---|
+| **Sistema real: reglas + llama3.1:8b** | **93,0 %** ❌ | 39 | 29,5 % ❌ | 63,6 % |
+| Solo reglas (lo que no deciden se deriva) | 95,5 % ❌ | 25 | 32,0 % ❌ | 63,6 % |
+| Set de desarrollo (no es evidencia) | 100 % | 0 | — | — |
+
+**La lectura más importante:** el clasificador da 100 % en el set con que se ajustó y 93 % en uno
+escrito por otra persona. Es sobreajuste: las reglas aprendieron las frases del set de desarrollo,
+no la forma de hablar de los clientes. Separar los dos sets es lo que permitió verlo.
+
+Tipos de error en las críticas (los 25 del modo solo reglas):
+
+| Causa | Casos | Ejemplo (id) |
+|---|---|---|
+| Palabras de otra operación dentro del pedido ("me transfirieron", "no quiero bloquear, solo ver…") | 12 | P164, P204 |
+| Mensaje largo que empieza con un saludo y se clasifica como saludo | 5 | P134, P312 |
+| Pedido sobre un producto propio leído como pregunta general (CTS, plazo fijo, préstamo) | 4 | P084, P105 |
+| Verbos o jerga no previstos para transferir ("pásale", "devuélvele", "salda") | 3 | P299, P335 |
+| Dos pedidos en un mensaje | 1 | P288 |
+
+- **Con el modelo empeora:** el LLM no puede marcar una consulta como crítica (regla de diseño),
+  pero sí la puede etiquetar con seguridad como `consulta_producto` o `saludo`, y entonces no se
+  deriva y cuenta como error. A cambio, acierta mucho más en las no críticas (informativas:
+  81 % de recall contra 52 %).
+- **La derivación (29,5 %) es la otra cara:** ante la duda el asistente pasa la consulta a un
+  asesor humano. Es seguro, pero en un banco real costaría demasiados asesores.
+- **Qué protege al cliente aunque se equivoque:** ninguna intención mal clasificada mueve dinero.
+  Las transferencias y bloqueos son acciones pendientes que el cliente ve y confirma con huella o
+  TOTP; las consultas de saldo y movimientos solo muestran sus propios datos.
+- **Controles de honestidad:** el set se subió en un commit propio antes de medir, se midió una sola
+  vez y **no se ajustó el clasificador después de ver los errores**. Corregirlo mirando estos
+  casos y volver a medir con el mismo set inflaría el número.
+- El modelo solo, sin reglas, acertaba 96,7 % en desarrollo pero con errores de confianza 0,9–1,0;
+  por eso el LLM no decide intenciones críticas.
 - RAG: las informativas se responden solo con los documentos oficiales y citan la fuente; si nada
   es relevante, el asistente dice que no tiene esa información (umbral calibrado: 18 de 18 casos).
 
@@ -100,7 +127,7 @@ sin hallazgos medios ni altos · pip-audit sin vulnerabilidades · **340 pruebas
 
 | Pendiente | Responsable |
 |---|---|
-| Set de prueba de RNF-05 (700 consultas) y su medición | Integrante que no ajustó el clasificador |
+| ~~Set de prueba de RNF-05 y su medición~~ hecho: 93,0 % (no cumple) | - |
 | ~~k6 (F-11)~~ hecho: `qa/k6/correr_k6.ps1` | - |
 | APK que confíe en la CA de Caddy (`docs/guia_frontend.md`, sección 7) y prueba con `infra\demo.ps1` | Frontend |
 | ~~Primera ejecución del CI en GitHub~~ hecho: verde el 23/10/2026 (repositorio privado `diaz020801/banco-asistente-ia`) | - |
