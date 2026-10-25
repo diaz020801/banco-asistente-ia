@@ -61,9 +61,9 @@ export function HojaInferior({ abierta, titulo, alCerrar, children }: Props) {
               type="button"
               onClick={alCerrar}
               className="-m-2 rounded-full p-2 text-on-surface-variant"
-              aria-label="Cerrar"
             >
               <Icono nombre="close" />
+              <span className="sr-only">Cerrar</span>
             </button>
           )}
         </div>

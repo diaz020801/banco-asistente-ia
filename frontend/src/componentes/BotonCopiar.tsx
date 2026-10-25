@@ -20,13 +20,9 @@ export function BotonCopiar({ texto, etiqueta }: { texto: string; etiqueta: stri
   }
 
   return (
-    <button
-      type="button"
-      onClick={copiar}
-      aria-label={copiado ? 'Copiado' : etiqueta}
-      className="rounded-full p-2 text-primary"
-    >
+    <button type="button" onClick={copiar} className="rounded-full p-2 text-primary">
       <Icono nombre={copiado ? 'check' : 'content_copy'} className="text-[18px]" />
+      <span className="sr-only">{copiado ? 'Copiado' : etiqueta}</span>
     </button>
   )
 }

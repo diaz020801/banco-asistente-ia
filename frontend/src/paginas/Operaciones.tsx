@@ -187,14 +187,14 @@ function TarjetaDebito({
               key={tipo}
               type="button"
               onClick={() => alPedir(tipo)}
-              aria-label={`${ACCION[tipo].boton} de la tarjeta ${tarjeta.ultimos4}`}
               className={`flex h-11 items-center justify-center gap-1.5 rounded-md text-label-md ${tipo === 'bloqueada' ? 'bg-critico/8 text-critico' : 'bg-naranja/10 text-secondary'} ${bloqueos.length === 1 ? 'col-span-2' : ''}`}
             >
               <Icono
                 nombre={tipo === 'bloqueada' ? 'block' : 'credit_card_off'}
                 className="text-[18px]"
               />
-              {ACCION[tipo].boton}
+              <span aria-hidden>{ACCION[tipo].boton}</span>
+              <span className="sr-only">{`${ACCION[tipo].boton} de la tarjeta ${tarjeta.ultimos4}`}</span>
             </button>
           ))}
         </div>

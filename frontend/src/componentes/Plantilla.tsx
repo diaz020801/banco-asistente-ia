@@ -21,12 +21,9 @@ export function Plantilla({ titulo, children, volverA, sinNavegacion = false }: 
         <div className="flex h-16 items-center justify-between gap-2 px-margen">
           <div className="flex items-center gap-2">
             {volverA ? (
-              <Link
-                to={volverA}
-                aria-label="Volver"
-                className="-ml-2 rounded-full p-2 text-primary"
-              >
+              <Link to={volverA} className="-ml-2 rounded-full p-2 text-primary">
                 <Icono nombre="arrow_back" />
+                <span className="sr-only">Volver</span>
               </Link>
             ) : (
               <span className="flex size-8 items-center justify-center rounded bg-primary-container text-white">

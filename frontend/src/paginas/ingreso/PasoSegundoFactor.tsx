@@ -47,7 +47,7 @@ export function PasoSegundoFactor({ login, refCliente, alTerminar, alVolver }: P
     <Tarjeta className="flex flex-col gap-5 p-5">
       <div className="flex items-center justify-between gap-2">
         <h2 className="flex items-center gap-2 font-titulo text-headline-md text-primary">
-          <Icono nombre="verified_user" className="text-naranja" />
+          <Icono nombre="verified_user" className="text-secondary" />
           Segundo factor
         </h2>
         <Chip tono={restante <= 30 ? 'critico' : 'neutro'} icono="timer">

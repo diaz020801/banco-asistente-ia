@@ -40,6 +40,14 @@ F-11 (k6) ya está hecho por el backend en `qa/k6/`.
 - Aprobado: formulario de transferencia manual y bloqueo desde Operaciones (fase 4); se quitaron
   los botones de Stitch sin backend (Pagar servicios, Yape/Plin, Consejo presupuestal).
 
+- **Cuentas recordadas (25/10/2026, como la app del BCP):** con "Recordar en este celular"
+  (desactivado por defecto) el login solo pide la clave con teclado aleatorio y el segundo factor;
+  sigue enviando documento + tarjeta + posiciones al backend (especificación, línea 91; RNF-03 sin
+  cambios). En el APK se guardan **cifrados en el Keystore** (`setData` sin control biométrico); en
+  el navegador solo en desarrollo; en pantalla solo nombre y últimos 4 dígitos. Se recuerda solo
+  tras pasar el segundo factor. La regla "nunca guardar el número completo de una tarjeta" es de la
+  base del backend y sigue intacta. Botones de solo ícono con nombre en texto `sr-only` (axe).
+
 ## 3. Mapa del código (`frontend/src/`)
 
 | Carpeta | Qué hay |

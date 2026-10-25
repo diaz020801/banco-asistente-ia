@@ -59,6 +59,27 @@ test('login y segundo factor', async ({ page }) => {
   await revisar(page, 'Segundo factor (TOTP)')
 })
 
+test('login con cuenta recordada y cuentas guardadas', async ({ page }) => {
+  await page.goto('/login')
+  await page.getByLabel('Número de documento').fill('45678912')
+  await page.getByLabel('N.° de tarjeta de débito').fill('4557891234567890')
+  await page.getByRole('switch', { name: 'Recordar en este celular' }).check()
+  await revisar(page, 'Login (recordar activado)')
+  for (const d of '123456') {
+    await page.locator('.grid.grid-cols-3').getByRole('button', { name: d, exact: true }).click()
+  }
+  await page.getByRole('button', { name: 'Iniciar sesión' }).click()
+  await escribirCodigo(page)
+  await expect(page.getByRole('heading', { name: 'Hola, Carlos' })).toBeVisible()
+  await ir(page, 'Seguridad')
+  await page.getByRole('button', { name: 'Cerrar sesión' }).click()
+  await expect(page.getByText('DNI · Tarjeta •••• 7890')).toBeVisible()
+  await revisar(page, 'Login con cuenta recordada')
+  await page.getByRole('button', { name: 'Cambiar' }).click()
+  await expect(page.getByRole('dialog', { name: 'Cuentas guardadas' })).toBeVisible()
+  await revisar(page, 'Cuentas guardadas')
+})
+
 test('inicio, movimientos, operaciones y seguridad', async ({ page }) => {
   await ingresar(page)
   await expect(page.getByText('Compra Plaza Vea')).toBeVisible()

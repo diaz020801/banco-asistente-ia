@@ -69,9 +69,9 @@ export function TecladoAleatorio({
           className="flex h-14 items-center justify-center rounded-md text-primary disabled:opacity-40"
           onClick={alBorrar}
           disabled={deshabilitado || cantidad === 0}
-          aria-label="Borrar"
         >
           <Icono nombre="backspace" />
+          <span className="sr-only">Borrar</span>
         </button>
       </div>
     </div>

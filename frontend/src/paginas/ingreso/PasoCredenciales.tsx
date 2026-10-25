@@ -1,50 +1,97 @@
 import { useMutation, useQuery } from '@tanstack/react-query'
-import { useState, type FormEvent, type ReactElement } from 'react'
+import { useId, useState, type FormEvent } from 'react'
 import { iniciarLogin, obtenerTeclado } from '../../api/auth'
 import type { LoginSalida, TipoDocumento } from '../../api/tipos'
 import { Boton } from '../../componentes/ui/Boton'
 import { Icono } from '../../componentes/ui/Icono'
 import { Tarjeta } from '../../componentes/ui/Tarjeta'
+import {
+  claveCuentasRecordadas,
+  cuentasRecordadas,
+  type CuentaRecordada,
+} from '../../lib/cuentasRecordadas'
 import { referenciaCliente } from '../../lib/huella'
+import { CuentaElegida } from './CuentasGuardadas'
+import { CamposNuevos } from './CamposNuevos'
 import { TecladoAleatorio } from './TecladoAleatorio'
 import {
-  agruparTarjeta,
   erroresDe,
   esquemaCredenciales,
   mensajeDeIngreso,
   type ErroresCredenciales,
 } from './validacion'
 
-interface Props {
-  aviso?: string | null
-  alIngresar: (login: LoginSalida, ref: string) => void
+export interface Credenciales {
+  tipo_documento: TipoDocumento
+  documento: string
+  numero_tarjeta: string
 }
 
-const TIPOS: { valor: TipoDocumento; etiqueta: string }[] = [
-  { valor: 'DNI', etiqueta: 'DNI' },
-  { valor: 'CE', etiqueta: 'C.E.' },
-  { valor: 'RUC', etiqueta: 'RUC' },
-]
+export interface Ingreso {
+  login: LoginSalida
+  ref: string
+  credenciales: Credenciales
+  // Recordar en este celular después de pasar el segundo factor.
+  recordar: boolean
+}
 
-const CAMPO =
-  'h-13 w-full rounded bg-surface-container-low px-4 font-mono text-body-lg text-primary outline-none border-2 border-transparent focus:border-primary-container aria-invalid:border-critico'
+interface Props {
+  aviso?: string | null
+  alIngresar: (ingreso: Ingreso) => void
+}
 
+// Con una cuenta recordada solo se pide la clave (como el BCP); si no, el formulario completo.
 export function PasoCredenciales({ aviso, alIngresar }: Props) {
-  const [tipo, setTipo] = useState<TipoDocumento>('DNI')
-  const [documento, setDocumento] = useState('')
-  const [tarjeta, setTarjeta] = useState('')
+  const guardadas = useQuery({
+    queryKey: claveCuentasRecordadas,
+    queryFn: () => cuentasRecordadas!.leer(),
+    enabled: cuentasRecordadas !== null,
+    staleTime: Infinity,
+  })
+  const [agregando, setAgregando] = useState(false)
+  const cuentas = guardadas.data?.cuentas ?? []
+  const elegida = cuentas.find((c) => c.id === guardadas.data?.seleccionada) ?? cuentas[0]
+  const ingreso = useIngresoConTeclado(alIngresar)
+
+  // Mientras se leen las cuentas guardadas (un instante) no se muestra el formulario equivocado.
+  const leyendo = cuentasRecordadas !== null && guardadas.isPending
+
+  return (
+    <div className="flex flex-col gap-5">
+      {aviso && (
+        <output className="block rounded bg-primary-fixed px-4 py-3 text-body-md text-primary">
+          {aviso}
+        </output>
+      )}
+      {leyendo ? null : elegida && !agregando ? (
+        <FormularioRecordada
+          cuenta={elegida}
+          ingreso={ingreso}
+          alAgregar={() => setAgregando(true)}
+        />
+      ) : (
+        <FormularioCompleto
+          ingreso={ingreso}
+          alUsarGuardada={cuentas.length ? () => setAgregando(false) : undefined}
+        />
+      )}
+    </div>
+  )
+}
+
+type IngresoConTeclado = ReturnType<typeof useIngresoConTeclado>
+
+function useIngresoConTeclado(alIngresar: (ingreso: Ingreso) => void) {
   const [posiciones, setPosiciones] = useState<number[]>([])
   const [errores, setErrores] = useState<ErroresCredenciales>({})
   // Cada teclado sirve una sola vez: un intento nuevo pide otro.
   const [intento, setIntento] = useState(0)
-
   const teclado = useQuery({
     queryKey: ['teclado', intento],
     queryFn: obtenerTeclado,
     staleTime: Infinity,
     gcTime: 0,
   })
-
   const login = useMutation({
     mutationFn: iniciarLogin,
     onSettled: () => {
@@ -53,133 +100,147 @@ export function PasoCredenciales({ aviso, alIngresar }: Props) {
     },
   })
 
-  const enviar = async (e: FormEvent) => {
-    e.preventDefault()
-    const datos = { tipo_documento: tipo, documento, numero_tarjeta: tarjeta, posiciones }
+  const enviar = async (credenciales: Credenciales, recordar: boolean) => {
+    const datos = { ...credenciales, posiciones }
     const resultado = esquemaCredenciales.safeParse(datos)
     if (!resultado.success) return setErrores(erroresDe(resultado))
     setErrores({})
     const salida = await login
       .mutateAsync({ ...datos, id_teclado: teclado.data!.id_teclado })
       .catch(() => null)
-    if (salida) alIngresar(salida, await referenciaCliente(tipo, documento))
+    if (!salida) return
+    const ref = await referenciaCliente(credenciales.tipo_documento, credenciales.documento)
+    alIngresar({ login: salida, ref, credenciales, recordar })
   }
 
-  const error = login.error ? mensajeDeIngreso(login.error) : null
+  return {
+    teclado,
+    posiciones,
+    setPosiciones,
+    errores,
+    enviar,
+    reintentarTeclado: () => setIntento((i) => i + 1),
+    pendiente: login.isPending,
+    error: login.error ? mensajeDeIngreso(login.error) : null,
+  }
+}
 
+function FormularioRecordada({
+  cuenta,
+  ingreso,
+  alAgregar,
+}: {
+  cuenta: CuentaRecordada
+  ingreso: IngresoConTeclado
+  alAgregar: () => void
+}) {
+  const enviar = (e: FormEvent) => {
+    e.preventDefault()
+    const { tipo_documento, documento, numero_tarjeta } = cuenta
+    void ingreso.enviar({ tipo_documento, documento, numero_tarjeta }, false)
+  }
   return (
     <form onSubmit={enviar} noValidate className="flex flex-col gap-5">
-      {aviso && (
-        <output className="block rounded bg-primary-fixed px-4 py-3 text-body-md text-primary">
-          {aviso}
-        </output>
-      )}
       <Tarjeta className="flex flex-col gap-4 p-5">
-        <fieldset>
-          <legend className="mb-2 text-label-md text-on-surface-variant">
-            Documento de identidad
-          </legend>
-          <div className="grid grid-cols-3 gap-1 rounded-md bg-surface-container p-1">
-            {TIPOS.map((t) => (
-              <label
-                key={t.valor}
-                className="flex h-10 cursor-pointer items-center justify-center rounded text-label-md text-on-surface-variant has-checked:bg-surface-container-lowest has-checked:text-primary has-checked:shadow-nivel1"
-              >
-                <input
-                  type="radio"
-                  name="tipo_documento"
-                  value={t.valor}
-                  checked={tipo === t.valor}
-                  onChange={() => setTipo(t.valor)}
-                  className="sr-only"
-                />
-                {t.etiqueta}
-              </label>
-            ))}
-          </div>
-        </fieldset>
-        <Campo etiqueta="Número de documento" error={errores.documento}>
-          <input
-            className={CAMPO}
-            inputMode="numeric"
-            autoComplete="off"
-            value={documento}
-            maxLength={12}
-            aria-invalid={errores.documento ? true : undefined}
-            onChange={(e) => setDocumento(e.target.value.replace(/\D/g, ''))}
-          />
-        </Campo>
-        <Campo etiqueta="N.° de tarjeta de débito" error={errores.numero_tarjeta}>
-          <input
-            className={CAMPO}
-            inputMode="numeric"
-            autoComplete="off"
-            value={agruparTarjeta(tarjeta)}
-            maxLength={23}
-            aria-invalid={errores.numero_tarjeta ? true : undefined}
-            onChange={(e) => setTarjeta(e.target.value.replace(/\D/g, '').slice(0, 19))}
-          />
-        </Campo>
-        <ClaveConTeclado
-          teclado={teclado.data?.digitos}
-          cargando={teclado.isPending}
-          fallo={teclado.isError}
-          posiciones={posiciones}
-          setPosiciones={setPosiciones}
-          error={errores.posiciones}
-          reintentar={() => setIntento((i) => i + 1)}
-        />
+        <CuentaElegida cuenta={cuenta} alAgregar={alAgregar} />
+        <ClaveYEnvio ingreso={ingreso} />
       </Tarjeta>
-      {error && (
-        <p role="alert" className="rounded bg-error-container px-4 py-3 text-body-md text-critico">
-          {error}
-        </p>
-      )}
-      <Boton type="submit" ancho cargando={login.isPending} disabled={!teclado.data}>
-        Iniciar sesión
-        <Icono nombre="arrow_forward" />
-      </Boton>
+      <ErrorYBoton ingreso={ingreso} />
     </form>
   )
 }
 
-function Campo({
-  etiqueta,
-  error,
-  children,
+function FormularioCompleto({
+  ingreso,
+  alUsarGuardada,
 }: {
-  etiqueta: string
-  error?: string
-  children: ReactElement
+  ingreso: IngresoConTeclado
+  alUsarGuardada?: () => void
 }) {
+  const [tipo, setTipo] = useState<TipoDocumento>('DNI')
+  const [documento, setDocumento] = useState('')
+  const [tarjeta, setTarjeta] = useState('')
+  // Desactivado por defecto (decisión del 25/10/2026): el cliente elige recordar.
+  const [recordar, setRecordar] = useState(false)
+
+  const enviar = (e: FormEvent) => {
+    e.preventDefault()
+    void ingreso.enviar(
+      { tipo_documento: tipo, documento, numero_tarjeta: tarjeta },
+      recordar && cuentasRecordadas !== null,
+    )
+  }
+
   return (
-    <label className="flex flex-col gap-2">
-      <span className="text-label-md text-on-surface-variant">{etiqueta}</span>
-      {children}
-      {error && <span className="text-body-sm text-critico">{error}</span>}
-    </label>
+    <form onSubmit={enviar} noValidate className="flex flex-col gap-5">
+      <Tarjeta className="flex flex-col gap-4 p-5">
+        {alUsarGuardada && (
+          <button
+            type="button"
+            onClick={alUsarGuardada}
+            className="flex items-center gap-1 self-start text-label-md text-primary-container"
+          >
+            <Icono nombre="arrow_back" className="text-[18px]" />
+            Usar una cuenta guardada
+          </button>
+        )}
+        <CamposNuevos
+          tipo={tipo}
+          setTipo={setTipo}
+          documento={documento}
+          setDocumento={setDocumento}
+          tarjeta={tarjeta}
+          setTarjeta={setTarjeta}
+          errores={ingreso.errores}
+        />
+        <ClaveYEnvio ingreso={ingreso} />
+        {cuentasRecordadas && <InterruptorRecordar valor={recordar} alCambiar={setRecordar} />}
+      </Tarjeta>
+      <ErrorYBoton ingreso={ingreso} />
+    </form>
   )
 }
 
-interface PropsClave {
-  teclado?: number[]
-  cargando: boolean
-  fallo: boolean
-  posiciones: number[]
-  setPosiciones: (p: number[]) => void
-  error?: string
-  reintentar: () => void
+function InterruptorRecordar({
+  valor,
+  alCambiar,
+}: {
+  valor: boolean
+  alCambiar: (v: boolean) => void
+}) {
+  const id = useId()
+  return (
+    <div className="flex items-center justify-between gap-3">
+      <span className="flex flex-col">
+        <label htmlFor={id} className="text-body-md text-tinta">
+          Recordar en este celular
+        </label>
+        <span id={`${id}-ayuda`} className="text-body-sm text-on-surface-variant">
+          La próxima vez solo pediremos tu clave. Se guarda cifrado en este celular.
+        </span>
+      </span>
+      <span className="relative shrink-0">
+        <input
+          id={id}
+          type="checkbox"
+          role="switch"
+          aria-checked={valor}
+          aria-describedby={`${id}-ayuda`}
+          checked={valor}
+          onChange={(e) => alCambiar(e.target.checked)}
+          className="peer absolute inset-0 z-10 cursor-pointer opacity-0"
+        />
+        <span
+          aria-hidden
+          className="block h-7 w-12 rounded-full bg-outline-variant transition peer-checked:bg-accion peer-focus-visible:ring-2 peer-focus-visible:ring-primary-container after:absolute after:top-1 after:left-1 after:size-5 after:rounded-full after:bg-white after:transition peer-checked:after:translate-x-5"
+        />
+      </span>
+    </div>
+  )
 }
 
-function ClaveConTeclado({
-  teclado,
-  cargando,
-  fallo,
-  posiciones,
-  setPosiciones,
-  error,
-  reintentar,
-}: PropsClave) {
+function ClaveYEnvio({ ingreso }: { ingreso: IngresoConTeclado }) {
+  const { teclado, posiciones, setPosiciones } = ingreso
   return (
     <div className="flex flex-col gap-2">
       <div className="flex items-center justify-between">
@@ -191,22 +252,42 @@ function ClaveConTeclado({
           Teclado aleatorio
         </span>
       </div>
-      {cargando && <p className="py-8 text-center text-body-md">Preparando teclado seguro…</p>}
-      {fallo && (
-        <Boton variante="secundario" icono="refresh" onClick={reintentar}>
+      {teclado.isPending && (
+        <p className="py-8 text-center text-body-md">Preparando teclado seguro…</p>
+      )}
+      {teclado.isError && (
+        <Boton variante="secundario" icono="refresh" onClick={ingreso.reintentarTeclado}>
           No se pudo cargar el teclado. Reintentar
         </Boton>
       )}
-      {teclado && (
+      {teclado.data && (
         <TecladoAleatorio
-          digitos={teclado}
+          digitos={teclado.data.digitos}
           cantidad={posiciones.length}
           alTocar={(p) => setPosiciones([...posiciones, p])}
           alBorrar={() => setPosiciones(posiciones.slice(0, -1))}
           alLimpiar={() => setPosiciones([])}
         />
       )}
-      {error && <span className="text-body-sm text-critico">{error}</span>}
+      {ingreso.errores.posiciones && (
+        <span className="text-body-sm text-critico">{ingreso.errores.posiciones}</span>
+      )}
     </div>
+  )
+}
+
+function ErrorYBoton({ ingreso }: { ingreso: IngresoConTeclado }) {
+  return (
+    <>
+      {ingreso.error && (
+        <p role="alert" className="rounded bg-error-container px-4 py-3 text-body-md text-critico">
+          {ingreso.error}
+        </p>
+      )}
+      <Boton type="submit" ancho cargando={ingreso.pendiente} disabled={!ingreso.teclado.data}>
+        Iniciar sesión
+        <Icono nombre="arrow_forward" />
+      </Boton>
+    </>
   )
 }
