@@ -21,4 +21,10 @@ structlog==26.1.0
 # Enmascarado de datos personales (RNF-02): Presidio + spaCy en español
 presidio-analyzer==2.2.364
 spacy==3.8.16
+# Dependencias internas de spaCy fijadas (25/10/2026): murmurhash 1.0.16, preshed 3.0.14 y
+# srsly 2.5.5 salieron ese día y el tokenizador de es_core_news_md dejó de cargar
+# (OverflowError en _flush_specials). Con estas versiones funciona; revisar antes de subirlas.
+murmurhash==1.0.15
+preshed==3.0.13
+srsly==2.5.4
 es_core_news_md @ https://github.com/explosion/spacy-models/releases/download/es_core_news_md-3.8.0/es_core_news_md-3.8.0-py3-none-any.whl
