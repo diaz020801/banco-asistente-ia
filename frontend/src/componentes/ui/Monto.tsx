@@ -35,21 +35,17 @@ export function Monto({
 
   if (oculto) {
     return (
-      <span
-        className={`font-titulo tabular ${estilos.numero} ${className}`}
-        aria-label="Saldo oculto"
-      >
-        {SIMBOLO[moneda]} ••••
+      <span className={`font-titulo tabular ${estilos.numero} ${className}`}>
+        <span aria-hidden>{SIMBOLO[moneda]} ••••</span>
+        <span className="sr-only">Saldo oculto</span>
       </span>
     )
   }
 
   const { signo: negativo, entero, decimales } = partesDelMonto(valor)
   return (
-    <span
-      className={`font-titulo tabular whitespace-nowrap ${color} ${className}`}
-      aria-label={`${signo}${formatearMonto(valor, moneda)}`}
-    >
+    // La parte visual se oculta al lector de pantalla, que lee el monto completo de una vez.
+    <span className={`font-titulo tabular whitespace-nowrap ${color} ${className}`}>
       <span className={`${estilos.simbolo} mr-1`} aria-hidden>
         {signo}
         {negativo}
@@ -58,6 +54,7 @@ export function Monto({
       <span className={estilos.numero} aria-hidden>
         {entero}.{decimales}
       </span>
+      <span className="sr-only">{`${signo}${formatearMonto(valor, moneda)}`}</span>
     </span>
   )
 }

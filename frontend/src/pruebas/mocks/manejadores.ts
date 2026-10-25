@@ -5,6 +5,7 @@ import type {
   AccionSalida,
   ConversacionDetalleSalida,
   ConversacionSalida,
+  DerivacionDetalleSalida,
   DesafioSalida,
   DispositivoSalida,
   EnrolamientoTotpSalida,
@@ -177,6 +178,56 @@ export const EVENTOS_SALDO: [string, unknown][] = [
 
 export const HISTORIAL_VACIO: ConversacionDetalleSalida = { ...CONVERSACION, mensajes: [] }
 
+// Respuesta simulada según lo que pide el cliente (para recorrer los flujos en el navegador).
+export function eventosPara(contenido: string): [string, unknown][] {
+  const texto = contenido.toLowerCase()
+  if (texto.includes('bloque')) {
+    return [
+      ['meta', { ...META_SALDO, intencion: 'bloquear_tarjeta' }],
+      ['token', { texto: 'Preparé el bloqueo temporal de tu tarjeta terminada en 7890. ' }],
+      ['token', { texto: 'Confírmalo con tu huella o tu código TOTP.' }],
+      [
+        'accion',
+        {
+          id_accion: 'acc-1',
+          tipo: 'bloquear_tarjeta',
+          resumen: { ultimos4: '7890', tipo: 'bloqueo_temporal' },
+        },
+      ],
+      ['done', DONE],
+    ]
+  }
+  if (texto.includes('asesor')) {
+    return [
+      ['meta', { ...META_SALDO, intencion: 'fuera_de_dominio', confianza: 0.5 }],
+      ['token', { texto: 'Te comunico con Martín Alvarado, que te ayudará enseguida.' }],
+      ['derivar', { asesor: 'Martín Alvarado' }],
+      ['done', DONE],
+    ]
+  }
+  return EVENTOS_SALDO
+}
+
+export const CLAVE_ASESOR_DEMO = 'clave-asesor-demo'
+
+export const DERIVACION_DEMO: DerivacionDetalleSalida = {
+  id_derivacion: 'der-demo',
+  id_conversacion: 'conv-1',
+  motivo: 'confianza 0.50 < 0.80 (fuera_de_dominio, llm)',
+  estado: 'pendiente',
+  fecha: '2026-10-24T19:00:00Z',
+  mensajes: [
+    {
+      id_mensaje: 'dm-1',
+      rol: 'cliente',
+      contenido_enmascarado: 'Mi DNI es [DNI_1], quiero renegociar mi hipoteca con un asesor',
+      intencion: null,
+      confianza: null,
+      fecha: '2026-10-24T19:00:00Z',
+    },
+  ],
+}
+
 export const ACCION_CONFIRMADA: AccionSalida = {
   id_accion: 'acc-1',
   tipo: 'bloquear_tarjeta',
@@ -211,7 +262,30 @@ export const manejadores = [
   http.post(api('/transferencias'), () => HttpResponse.json(TRANSFERENCIA, { status: 201 })),
   http.post(api('/chat/conversaciones'), () => HttpResponse.json(CONVERSACION, { status: 201 })),
   http.get(api('/chat/conversaciones/:id'), () => HttpResponse.json(HISTORIAL_VACIO)),
-  http.post(api('/chat/conversaciones/:id/mensajes'), () => respuestaSse(EVENTOS_SALDO)),
+  http.post(api('/chat/conversaciones/:id/mensajes'), async ({ request }) => {
+    const { contenido } = (await request.json()) as { contenido: string }
+    return respuestaSse(eventosPara(contenido))
+  }),
+  http.get(api('/asesor/derivaciones'), ({ request }) =>
+    request.headers.get('X-Asesor-Key') === CLAVE_ASESOR_DEMO
+      ? HttpResponse.json([DERIVACION_DEMO])
+      : HttpResponse.json({ detail: 'Se requiere la clave de asesor' }, { status: 403 }),
+  ),
+  http.post(api('/asesor/derivaciones/:id/mensajes'), async ({ request }) => {
+    const { contenido } = (await request.json()) as { contenido: string }
+    return HttpResponse.json(
+      {
+        ...DERIVACION_DEMO.mensajes[0]!,
+        id_mensaje: crypto.randomUUID(),
+        rol: 'asesor',
+        contenido_enmascarado: contenido,
+      },
+      { status: 201 },
+    )
+  }),
+  http.post(api('/asesor/derivaciones/:id/cerrar'), () =>
+    HttpResponse.json({ ...DERIVACION_DEMO, estado: 'cerrada' }),
+  ),
   http.post(api('/chat/acciones/:id/confirmar'), () => HttpResponse.json(ACCION_CONFIRMADA)),
   http.get(api('/cuentas/:id/movimientos'), ({ params, request }) => {
     const limite = Number(new URL(request.url).searchParams.get('limite') ?? 20)

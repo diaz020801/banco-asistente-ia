@@ -184,7 +184,7 @@ function CabeceraChat({ chat }: { chat: ReturnType<typeof useChat> }) {
 function Bienvenida() {
   return (
     <li className="flex flex-col items-center gap-2 py-6 text-center">
-      <span className="flex size-14 items-center justify-center rounded-lg bg-naranja text-white shadow-cta">
+      <span className="flex size-14 items-center justify-center rounded-lg bg-accion text-white shadow-cta">
         <Icono nombre="smart_toy" className="text-[30px]" />
       </span>
       <h1 className="font-titulo text-headline-md text-primary">Asistente IA Amazónico</h1>

@@ -11,7 +11,7 @@ import { Tarjeta } from './Tarjeta'
 describe('Monto', () => {
   it('se anuncia con el formato peruano', () => {
     render(<Monto valor="4850.2" moneda="PEN" tamano="hero" />)
-    expect(screen.getByLabelText('S/ 4,850.20')).toBeInTheDocument()
+    expect(screen.getByText('S/ 4,850.20')).toBeInTheDocument()
   })
 
   it('cargo en rojo con signo menos, abono en verde con signo más', () => {
@@ -21,13 +21,14 @@ describe('Monto', () => {
         <Monto valor="350" moneda="USD" tipo="abono" />
       </>,
     )
-    expect(screen.getByLabelText('-S/ 184.50')).toHaveClass('text-critico')
-    expect(screen.getByLabelText('+US$ 350.00')).toHaveClass('text-exito')
+    // El lector de pantalla oye el monto completo; el color está en el contenedor.
+    expect(screen.getByText('-S/ 184.50').parentElement).toHaveClass('text-critico')
+    expect(screen.getByText('+US$ 350.00').parentElement).toHaveClass('text-exito')
   })
 
   it('oculto no muestra el número', () => {
     render(<Monto valor="4850.20" moneda="PEN" oculto tamano="tarjeta" />)
-    expect(screen.getByLabelText('Saldo oculto')).toHaveTextContent('S/ ••••')
+    expect(screen.getByText('Saldo oculto').parentElement).toHaveTextContent('S/ ••••')
     expect(screen.queryByText(/4,850/)).not.toBeInTheDocument()
   })
 })

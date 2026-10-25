@@ -1,9 +1,21 @@
+import { rm } from 'node:fs/promises'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vitest/config'
 
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [
+    react(),
+    tailwindcss(),
+    // El worker de MSW (public/) solo sirve para pruebas: no va en el build ni en el APK.
+    {
+      name: 'sin-mocks-en-el-build',
+      apply: 'build',
+      async closeBundle() {
+        await rm('dist/mockServiceWorker.js', { force: true })
+      },
+    },
+  ],
   server: { port: 5173, strictPort: true },
   test: {
     environment: 'jsdom',

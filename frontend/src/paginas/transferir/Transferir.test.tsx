@@ -124,8 +124,8 @@ describe('confirmación e idempotencia', () => {
     await llenar({ monto: '850.75' })
     await continuar()
     const hoja = screen.getByRole('dialog', { name: 'Confirmar transferencia' })
-    expect(within(hoja).getByLabelText('S/ 850.75')).toBeInTheDocument()
-    expect(within(hoja).getByLabelText('S/ 4,000.00')).toBeInTheDocument()
+    expect(within(hoja).getByText('S/ 850.75')).toBeInTheDocument()
+    expect(within(hoja).getByText('S/ 4,000.00')).toBeInTheDocument()
     expect(within(hoja).getByText('002-193-112233440120-12')).toBeInTheDocument()
     expect(within(hoja).getByText('Ana M*** R***')).toBeInTheDocument()
   })
@@ -147,7 +147,7 @@ describe('confirmación e idempotencia', () => {
     })
     expect(pedidos[0]!.clave).toMatch(UUID)
     expect(screen.getByText('Ana M*** R***')).toBeInTheDocument()
-    expect(screen.getByLabelText('S/ 4,840.75')).toBeInTheDocument()
+    expect(screen.getByText('S/ 4,840.75')).toBeInTheDocument()
   })
 
   it('con huella, el desafío lleva exactamente los mismos datos de la transferencia', async () => {

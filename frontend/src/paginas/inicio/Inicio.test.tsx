@@ -28,8 +28,8 @@ describe('posición consolidada (F-03)', () => {
       .map((h) => h.textContent)
     expect(nombres).toEqual(['Cuenta Simple Soles'])
     expect(within(cuentas).getByText('Principal')).toBeInTheDocument()
-    expect(within(cuentas).getByLabelText('S/ 4,850.75')).toBeInTheDocument()
-    expect(within(cuentas).getByLabelText('US$ 1,200.00')).toBeInTheDocument()
+    expect(within(cuentas).getByText('S/ 4,850.75')).toBeInTheDocument()
+    expect(within(cuentas).getByText('US$ 1,200.00')).toBeInTheDocument()
   })
 
   it('muestra el CCI agrupado y lo copia completo', async () => {
@@ -57,12 +57,12 @@ describe('posición consolidada (F-03)', () => {
 
   it('ocultar saldos oculta cuentas y movimientos, y se recuerda', async () => {
     const { unmount } = abrirInicio()
-    await screen.findByLabelText('S/ 4,850.75')
+    await screen.findByText('S/ 4,850.75')
     await screen.findByText('Compra Plaza Vea')
     await userEvent.click(screen.getByRole('button', { name: 'Ocultar saldos' }))
-    expect(screen.queryByLabelText('S/ 4,850.75')).not.toBeInTheDocument()
-    expect(screen.queryByLabelText('-S/ 184.50')).not.toBeInTheDocument()
-    expect(screen.getAllByLabelText('Saldo oculto').length).toBeGreaterThanOrEqual(7)
+    expect(screen.queryByText('S/ 4,850.75')).not.toBeInTheDocument()
+    expect(screen.queryByText('-S/ 184.50')).not.toBeInTheDocument()
+    expect(screen.getAllByText('Saldo oculto').length).toBeGreaterThanOrEqual(7)
     expect(screen.getByRole('button', { name: 'Mostrar saldos' })).toHaveAttribute(
       'aria-pressed',
       'true',
@@ -72,7 +72,7 @@ describe('posición consolidada (F-03)', () => {
     renderizarRuta('/inicio')
     expect(await screen.findByRole('button', { name: 'Mostrar saldos' })).toBeInTheDocument()
     await userEvent.click(screen.getByRole('button', { name: 'Mostrar saldos' }))
-    expect(await screen.findByLabelText('S/ 4,850.75')).toBeInTheDocument()
+    expect(await screen.findByText('S/ 4,850.75')).toBeInTheDocument()
   })
 
   it('los últimos 5 movimientos de todas las cuentas, del más reciente, cada uno en su moneda', async () => {
@@ -86,8 +86,8 @@ describe('posición consolidada (F-03)', () => {
       'Pago Sedapal',
       'Retiro cajero',
     ])
-    expect(within(movimientos[2]!).getByLabelText('+US$ 100.00')).toBeInTheDocument()
-    expect(within(movimientos[0]!).getByLabelText('-S/ 184.50')).toBeInTheDocument()
+    expect(within(movimientos[2]!).getByText('+US$ 100.00')).toBeInTheDocument()
+    expect(within(movimientos[0]!).getByText('-S/ 184.50')).toBeInTheDocument()
   })
 
   it('"Ver todos" lleva al detalle de la cuenta principal', async () => {

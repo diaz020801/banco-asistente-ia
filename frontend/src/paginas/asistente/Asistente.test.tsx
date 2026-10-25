@@ -281,7 +281,7 @@ describe('acciones del chat: la IA prepara, el cliente autoriza', () => {
     await userEvent.keyboard('849201')
     await userEvent.click(within(hoja).getByRole('button', { name: 'Autorizar' }))
     expect(await screen.findByText('Transferencia realizada a Ana M*** R***.')).toBeInTheDocument()
-    expect(screen.getByLabelText('S/ 4,800.75', { selector: 'output *' })).toBeInTheDocument()
+    expect(screen.getByText('S/ 4,800.75', { selector: 'output *' })).toBeInTheDocument()
   })
 
   it('acción vencida (409): la tarjeta pasa a no disponible', async () => {

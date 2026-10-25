@@ -7,7 +7,7 @@ Traspaso al 24/10/2026. Para retomar el trabajo en una sesión nueva de Claude o
 - Carpeta `frontend/`, rama **`feature/BAI-100-frontend`** (subida a GitHub). **No integrar en
   `develop`**: otro compañero hace un frontend en paralelo y al final se elige uno.
 - **No cambiar el backend** desde el frontend: si hace falta algo, avisar primero.
-- Avance: **fases 0 a 7 de 10 terminadas (~80 %)**. 301 pruebas (Vitest + MSW), 99,5 % de líneas,
+- Avance: **fases 0 a 8 de 10 terminadas (~90 %)**. 303 pruebas (Vitest + MSW) + 13 e2e (Playwright) + humo real, 99,5 % de líneas,
   oxlint + Prettier + `tsc` sin errores. Cada fase se probó también contra el backend real.
 
 | Fase | Contenido | Estado |
@@ -20,8 +20,8 @@ Traspaso al 24/10/2026. Para retomar el trabajo en una sesión nueva de Claude o
 | 5 | F-06: capa 1 de enmascarado en TS (CCI, cuenta, tarjeta con Luhn, DNI, correo, teléfono) | ✅ |
 | 6 | F-04: chat con SSE (`fetch` + `ReadableStream`), acciones, derivación, fuentes | ✅ |
 | 7 | F-08: panel del asesor (`/asesor`, sesión + `X-Asesor-Key`) | ✅ |
-| 8 | F-10: Playwright (MSW + humo contra backend real) + axe; evidencias en `docs/evidencias/` | **siguiente** |
-| 9 | F-09: Capacitor Android, CA de Caddy, APK firmado, prueba en el celular con scrcpy | pendiente |
+| 8 | F-10: Playwright (MSW + humo contra backend real) + axe; evidencias en `docs/evidencias/` | ✅ |
+| 9 | F-09: Capacitor Android, CA de Caddy, APK firmado, prueba en el celular con scrcpy | **siguiente** |
 
 F-11 (k6) ya está hecho por el backend en `qa/k6/`.
 
@@ -64,6 +64,8 @@ cd frontend
 npm install
 npm run dev          # http://localhost:5173  (catálogo de componentes en /diseno)
 npm test             # Vitest;  npm run cobertura
+npm run e2e          # Playwright con MSW (levanta Vite en modo mocks, puerto 5174)
+npm run evidencias   # todo lo anterior + axe → docs/evidencias/frontend_calidad_<fecha>.md
 npm run lint; npm run typecheck; npm run build
 ```
 
@@ -78,16 +80,29 @@ Clientes de `docs/guia_backend_local.md` (clave `123456`). Estado de la base de 
 - Carlos y Ana: sin TOTP (el primer ingreso muestra el QR).
 - Tres claves o códigos errados bloquean la cuenta 30 min.
 
-## 6. Qué sigue: fase 8 (F-10, Playwright + axe)
+## 6. Qué sigue: fase 9 (F-09, APK de Android)
 
-1. `@playwright/test` ya está instalado; falta `playwright.config.ts` y `npm run e2e`.
-2. Flujos principales contra la app con MSW en el navegador (`msw/browser`, worker en `public/`),
-   repetibles y sin backend: login + MFA, inicio, transferencia, bloqueo, chat con acción, asesor.
-3. Humo contra el backend real (uvicorn + LLMFalso): login con TOTP de Luis y consulta de saldo.
-   Los scripts de recorrido usados en cada fase son la base.
-4. Accesibilidad con `@axe-core/playwright` en login, inicio, chat, confirmación y panel del asesor;
-   resultado en `docs/evidencias/` con la fecha.
-5. Automatizar la medición de la capa 1 contra el set del backend (fase 5) para la evidencia.
+1. Capacitor 8 (`@capacitor/core` ya está): `@capacitor/cli` + `@capacitor/android`, `npx cap init`
+   (appId tipo `pe.unamad.bancoamazonico`), `npx cap add android`. Revisar si pide **JDK 21** (la
+   laptop tiene JDK 17).
+2. `VITE_API_URL=https://localhost:8443/api/v1` en el build del APK (es el valor por defecto en
+   producción, `src/config.ts`).
+3. CA de Caddy: `infra\caddy_root.crt` (lo exporta `infra\demo.ps1`) → `android/app/src/main/res/raw/`
+   + `network_security_config.xml` + `android:networkSecurityConfig` (sección 7 de `guia_frontend.md`).
+4. Plugin de huella `@capgo/capacitor-native-biometric`: `npx cap sync`, permiso
+   `USE_BIOMETRIC`, probar en el Redmi que `setData`/`getSecureData` con BIOMETRY_CURRENT_SET pide la
+   huella de verdad (es lo único que no se pudo probar en el navegador).
+5. Ícono de la app, APK firmado (keystore fuera del repo: `*.jks` ya está en `.gitignore`), instalar
+   con `adb install`, `adb reverse tcp:8443 tcp:8443` y ensayo con scrcpy (`infra\demo.ps1 -Scrcpy`).
+6. Bundle de 512 kB: cargar las pantallas bajo demanda (`lazy` de React Router).
+
+Fase 8 (hecha): `npm run e2e` (13 pruebas en Chrome modo Pixel 7 con MSW en el navegador; el worker
+se quita del build), `npm run e2e:real` (humo contra el backend real; se omite sin las variables
+`E2E_*`), axe WCAG 2.1 AA en 17 pantallas y estados con 0 violaciones, el set de RNF-02 del backend
+como fixture (0/391 con la capa 1, prueba permanente) y `npm run evidencias`, que escribe
+`docs/evidencias/frontend_calidad_<fecha>.md`. axe obligó a oscurecer el naranja de los botones
+(`--color-accion` #C84C00; #FF7800 con texto blanco daba 2,6:1) y un poco el verde, el celeste y el
+rojo, y a cambiar `aria-label` en `<span>` por texto `sr-only`.
 
 Fase 7 (hecha): `paginas/asesor/` (clave solo en memoria, bandeja con sondeo que no cuenta como
 actividad, historial enmascarado, responder, cerrar). Para que funcione desde un navegador hubo que
@@ -124,6 +139,6 @@ corriendo (`develop` no tiene `frontend/` y Vite pierde el CSS); reiniciar Vite 
 ## 7. Para una sesión nueva con Claude
 
 Empezar con: *"Lee CLAUDE.md, docs/estado_frontend.md y docs/guia_frontend.md. Seguimos con la
-fase 8 del frontend en la rama feature/BAI-100-frontend."* Para el detalle visual, las pantallas
+fase 9 del frontend en la rama feature/BAI-100-frontend."* Para el detalle visual, las pantallas
 de `docs/stitch_asistente_virtual_bancario_ia/`. La conversación original se puede reabrir con
 `claude --resume`.

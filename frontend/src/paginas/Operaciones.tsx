@@ -66,7 +66,7 @@ export function Operaciones() {
         to="/transferir"
         className="flex items-center gap-3 rounded-lg border border-tinta/6 bg-surface-container-lowest p-4 shadow-nivel1 transition active:scale-[0.985]"
       >
-        <span className="flex size-11 items-center justify-center rounded-md bg-naranja text-white">
+        <span className="flex size-11 items-center justify-center rounded-md bg-accion text-white">
           <Icono nombre="send_money" />
         </span>
         <span className="flex flex-1 flex-col">
@@ -173,11 +173,9 @@ function TarjetaDebito({
           </Chip>
         </div>
         <div className="flex items-center justify-between">
-          <span
-            className="font-mono text-headline-sm tracking-widest"
-            aria-label={`Tarjeta terminada en ${tarjeta.ultimos4}`}
-          >
-            •••• •••• •••• {tarjeta.ultimos4}
+          <span className="font-mono text-headline-sm tracking-widest">
+            <span aria-hidden>•••• •••• •••• {tarjeta.ultimos4}</span>
+            <span className="sr-only">Tarjeta terminada en {tarjeta.ultimos4}</span>
           </span>
           <Icono nombre="contactless" className="text-[28px] text-primary-fixed-dim" />
         </div>

@@ -20,7 +20,7 @@ export function NavegacionInferior() {
             <NavLink
               to={d.a}
               className={({ isActive }) =>
-                `flex min-h-11 min-w-16 flex-col items-center justify-center gap-0.5 text-label-sm ${isActive ? 'text-naranja' : 'text-on-surface-variant'}`
+                `flex min-h-11 min-w-16 flex-col items-center justify-center gap-0.5 text-label-sm ${isActive ? 'text-secondary' : 'text-on-surface-variant'}`
               }
             >
               {({ isActive }) => (
@@ -28,7 +28,7 @@ export function NavegacionInferior() {
                   <span className="relative">
                     <Icono nombre={d.icono} relleno={isActive} className="text-[24px]" />
                     {d.ia && (
-                      <span className="absolute -top-1 -right-3 rounded-full bg-naranja px-1 font-mono text-[9px] leading-tight font-bold text-white">
+                      <span className="absolute -top-1 -right-3 rounded-full bg-accion px-1 font-mono text-[9px] leading-tight font-bold text-white">
                         IA
                       </span>
                     )}

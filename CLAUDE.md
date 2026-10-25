@@ -143,7 +143,9 @@ cd frontend
 npm install
 npm run dev          # http://localhost:5173 (backend en http://127.0.0.1:8000)
 npm test             # Vitest
-npm run e2e          # Playwright
+npm run e2e          # Playwright con MSW (sin backend)
+npm run e2e:real     # humo contra el backend real (variables E2E_*, ver e2e/real.spec.ts)
+npm run evidencias   # lint + tipos + Vitest + Playwright + axe → docs/evidencias/
 ```
 
 ## Decisiones pendientes (no las resuelvas tú: pregúntame)

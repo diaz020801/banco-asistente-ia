@@ -85,7 +85,7 @@ export function BurbujaAsistente({ mensaje: m, alReintentar, children }: PropsAs
         >
           {m.texto ? <TextoConMarcadores texto={m.texto} /> : <Escribiendo />}
           {m.estado === 'escribiendo' && m.texto && (
-            <span className="ml-0.5 inline-block h-4 w-1.5 animate-pulse bg-naranja align-middle" />
+            <span className="ml-0.5 inline-block h-4 w-1.5 animate-pulse bg-accion align-middle" />
           )}
         </div>
         {children}
@@ -110,7 +110,8 @@ export function BurbujaAsistente({ mensaje: m, alReintentar, children }: PropsAs
 
 function Escribiendo() {
   return (
-    <span className="flex gap-1 py-1" aria-label="El asistente está escribiendo">
+    <span className="flex gap-1 py-1">
+      <span className="sr-only">El asistente está escribiendo</span>
       {[0, 150, 300].map((retraso) => (
         <span
           key={retraso}
@@ -149,7 +150,7 @@ function Telemetria({ mensaje: m }: { mensaje: MensajeAsistente }) {
 export function TarjetaDerivacion({ asesor }: { asesor: string | null | undefined }) {
   return (
     <div className="flex items-center gap-3 rounded-lg border border-naranja/30 bg-naranja/8 p-3">
-      <Avatar icono="support_agent" tono="bg-naranja text-white" />
+      <Avatar icono="support_agent" tono="bg-accion text-white" />
       <div className="flex flex-col">
         <span className="font-titulo text-headline-sm text-primary">
           {asesor ? `Te atiende ${asesor}` : 'Te atiende un asesor'}
@@ -165,7 +166,7 @@ export function TarjetaDerivacion({ asesor }: { asesor: string | null | undefine
 export function BurbujaAsesor({ texto }: { texto: string }) {
   return (
     <li className="flex gap-2">
-      <Avatar icono="support_agent" tono="bg-naranja text-white" />
+      <Avatar icono="support_agent" tono="bg-accion text-white" />
       <div className="flex flex-col gap-1">
         <span className="text-label-sm text-secondary">Asesor</span>
         <p className="rounded-lg rounded-tl-sm bg-secondary-fixed px-4 py-3 text-body-lg whitespace-pre-wrap text-tinta">

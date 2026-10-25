@@ -49,10 +49,16 @@
   --color-tinta: #0f172a;
   --color-divisor: #e2e8f0;
   --color-naranja: #ff7800;
-  --color-exito: #00875a;
-  --color-mascara: #0284c7;
+  /* Naranja de acción para fondos con texto blanco (botones, insignias): #FF7800 da 2,6:1 con
+     blanco y WCAG AA pide 4,5:1. #C84C00 da 4,7:1 (axe, 24/10/2026). El #FF7800 queda para
+     bordes, tintes y acentos decorativos. */
+  --color-accion: #c84c00;
+  /* Éxito, enmascarado y crítico un poco más oscuros que en el DESIGN.md (#00875A, #0284C7,
+     #DC2626) para que el texto sobre sus tintes cumpla WCAG AA (4,5:1) según axe. */
+  --color-exito: #00704a;
+  --color-mascara: #0369a1;
   --color-biometria: #7c3aed;
-  --color-critico: #dc2626;
+  --color-critico: #c01c1c;
   --color-burbuja-ia: #eef2f6;
 
   --font-titulo: 'Space Grotesk', system-ui, sans-serif;

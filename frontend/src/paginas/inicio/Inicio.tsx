@@ -88,7 +88,7 @@ function BannerAsistente() {
     >
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-start gap-3">
-          <span className="flex size-10 shrink-0 items-center justify-center rounded-md bg-naranja">
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-md bg-accion">
             <Icono nombre="smart_toy" />
           </span>
           <div className="flex flex-col">
@@ -122,7 +122,7 @@ function AccesosRapidos() {
           <li key={a.a}>
             <Link to={a.a} className="flex flex-col items-center gap-1.5 text-center">
               <span
-                className={`flex size-14 items-center justify-center rounded-lg shadow-nivel1 ${a.destacado ? 'bg-naranja text-white' : 'bg-surface-container-lowest text-primary'}`}
+                className={`flex size-14 items-center justify-center rounded-lg shadow-nivel1 ${a.destacado ? 'bg-accion text-white' : 'bg-surface-container-lowest text-primary'}`}
               >
                 <Icono nombre={a.icono} />
               </span>

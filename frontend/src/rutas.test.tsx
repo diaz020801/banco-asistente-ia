@@ -34,7 +34,7 @@ describe('rutas', () => {
     renderizarRuta('/diseno')
     expect(screen.getByRole('heading', { name: 'Catálogo' })).toBeInTheDocument()
     await userEvent.click(screen.getByRole('button', { name: 'Ocultar saldos' }))
-    expect(screen.getAllByLabelText('Saldo oculto')).toHaveLength(2)
+    expect(screen.getAllByText('Saldo oculto')).toHaveLength(2)
     await userEvent.click(screen.getByRole('button', { name: 'Abrir hoja inferior' }))
     expect(screen.getByRole('dialog', { name: 'Confirmar operación' })).toBeInTheDocument()
     await userEvent.click(screen.getByRole('button', { name: 'Cerrar' }))

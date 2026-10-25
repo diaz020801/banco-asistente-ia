@@ -66,7 +66,7 @@ export function Compositor({ deshabilitado, conSugerencias, alEnviar }: Props) {
           type="submit"
           disabled={deshabilitado || !texto.trim()}
           aria-label="Enviar"
-          className="flex size-12 shrink-0 items-center justify-center rounded-full bg-naranja text-white shadow-cta disabled:opacity-40"
+          className="flex size-12 shrink-0 items-center justify-center rounded-full bg-accion text-white shadow-cta disabled:opacity-40"
         >
           <Icono nombre="send" />
         </button>

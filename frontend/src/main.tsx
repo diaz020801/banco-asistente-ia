@@ -14,8 +14,18 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { App } from './App'
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
+// Pruebas e2e sin backend: MSW intercepta la API. Fuera de desarrollo este bloque no existe.
+async function prepararMocks() {
+  if (import.meta.env.DEV && import.meta.env.MODE === 'mocks') {
+    const { iniciarMocks } = await import('./pruebas/mocks/navegador')
+    await iniciarMocks()
+  }
+}
+
+void prepararMocks().then(() =>
+  createRoot(document.getElementById('root')!).render(
+    <StrictMode>
+      <App />
+    </StrictMode>,
+  ),
 )

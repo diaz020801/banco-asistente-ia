@@ -8,9 +8,10 @@ export function ChipSesion() {
   const segundos = String(restanteS % 60).padStart(2, '0')
   return (
     <Chip tono={aviso ? 'critico' : 'exito'} icono="lock">
-      <span className="tabular" aria-label={`La sesión vence en ${minutos} min ${segundos} s`}>
+      <span className="tabular" aria-hidden>
         Sesión {minutos}:{segundos}
       </span>
+      <span className="sr-only">{`La sesión vence en ${minutos} min ${segundos} s`}</span>
     </Chip>
   )
 }

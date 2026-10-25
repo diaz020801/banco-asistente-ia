@@ -12,7 +12,11 @@
     "typecheck": "tsc -b --noEmit",
     "test": "vitest run",
     "cobertura": "vitest run --coverage",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "dev:mocks": "vite --mode mocks --port 5174 --strictPort",
+    "e2e": "playwright test --project=mocks",
+    "e2e:real": "playwright test --project=real",
+    "evidencias": "node scripts/evidencias.mjs"
   },
   "dependencies": {
     "@capacitor/core": "^8.5.3",
@@ -28,6 +32,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.0",
     "@playwright/test": "^1.64.1",
     "@tailwindcss/vite": "^4.3.3",
     "@testing-library/jest-dom": "^7.0.1",
@@ -46,5 +51,10 @@
     "typescript": "~6.0.3",
     "vite": "^8.3.4",
     "vitest": "^5.0.5"
+  },
+  "msw": {
+    "workerDirectory": [
+      "public"
+    ]
   }
 }

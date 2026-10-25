@@ -34,7 +34,7 @@ describe('detalle de cuenta', () => {
     expect(await screen.findByRole('heading', { name: 'Cuenta Simple Soles' })).toBeInTheDocument()
     const historial = await screen.findByRole('region', { name: 'Historial' })
     expect(await within(historial).findByText('Compra Plaza Vea')).toBeInTheDocument()
-    expect(within(historial).getByLabelText('S/ 4,666.25')).toBeInTheDocument()
+    expect(within(historial).getByText('S/ 4,666.25')).toBeInTheDocument()
     expect(limite).toBe('50')
   })
 

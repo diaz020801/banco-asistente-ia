@@ -97,7 +97,7 @@ describe('aviso y cierre por inactividad en pantalla', () => {
     expect(screen.getByText('Sesión 4:55')).toHaveClass('tabular')
     await avanzar(240)
     expect(
-      screen.getByLabelText('La sesión vence en 0 min 55 s').closest('span.rounded-full'),
+      screen.getByText('La sesión vence en 0 min 55 s').closest('span.rounded-full'),
     ).toHaveClass('text-critico')
   })
 

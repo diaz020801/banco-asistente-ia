@@ -5,11 +5,11 @@ import { Boton } from './ui/Boton'
 
 export function Esqueleto({ alto = 'h-24', cantidad = 1 }: { alto?: string; cantidad?: number }) {
   return (
-    <div className="flex flex-col gap-3" aria-busy="true" aria-label="Cargando">
+    <output className="flex flex-col gap-3" aria-busy="true" aria-label="Cargando">
       {Array.from({ length: cantidad }, (_, i) => (
         <div key={i} className={`${alto} animate-pulse rounded-lg bg-surface-container`} />
       ))}
-    </div>
+    </output>
   )
 }
 

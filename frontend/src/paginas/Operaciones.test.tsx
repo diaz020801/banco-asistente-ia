@@ -14,8 +14,8 @@ function abrir() {
 describe('Operaciones: mis tarjetas', () => {
   it('muestra solo los últimos 4 dígitos, la cuenta y el estado', async () => {
     abrir()
-    expect(await screen.findByLabelText('Tarjeta terminada en 7890')).toBeInTheDocument()
-    expect(screen.getByLabelText('Tarjeta terminada en 1234')).toBeInTheDocument()
+    expect(await screen.findByText('Tarjeta terminada en 7890')).toBeInTheDocument()
+    expect(screen.getByText('Tarjeta terminada en 1234')).toBeInTheDocument()
     expect(await screen.findByText('Cuenta Simple Soles')).toBeInTheDocument()
     expect(screen.getByText('Activa')).toBeInTheDocument()
     // El chip del estado (el botón "Bloqueo temporal" de la otra tarjeta tiene otro nombre accesible).

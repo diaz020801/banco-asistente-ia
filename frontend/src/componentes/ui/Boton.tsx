@@ -15,7 +15,7 @@ const BASE =
 
 const ESTILOS: Record<Variante, string> = {
   // CTA naranja del DESIGN.md: 52 px de alto, radio 12 px, sombra naranja.
-  primario: 'h-13 rounded-md bg-naranja text-white shadow-cta text-headline-sm font-titulo',
+  primario: 'h-13 rounded-md bg-accion text-white shadow-cta text-headline-sm font-titulo',
   secundario: 'h-11 rounded-md bg-primary-container/8 text-primary-container text-label-md',
   fantasma: 'h-11 rounded-md text-primary-container text-label-md',
   peligro: 'h-13 rounded-md bg-critico text-white text-headline-sm font-titulo',
