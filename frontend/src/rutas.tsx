@@ -1,5 +1,5 @@
 import { Navigate, type RouteObject } from 'react-router'
-import { Asistente } from './paginas/Asistente'
+import { Asistente } from './paginas/asistente/Asistente'
 import { Catalogo } from './paginas/Catalogo'
 import { CuentaDetalle } from './paginas/CuentaDetalle'
 import { Inicio } from './paginas/inicio/Inicio'

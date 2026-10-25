@@ -12,6 +12,8 @@ export interface Opciones {
   token?: string | null
   cabeceras?: Record<string, string>
   senal?: AbortSignal
+  // false en peticiones automáticas (sondeo): no cuentan como actividad del cliente (RNF-03).
+  renovarActividad?: boolean
 }
 
 export async function pedirRespuesta(ruta: string, opciones: Opciones = {}): Promise<Response> {
@@ -20,7 +22,8 @@ export async function pedirRespuesta(ruta: string, opciones: Opciones = {}): Pro
   const respuesta = await enviar(ruta, opciones, tokenSesion ?? opciones.token)
   const deLaSesionActual = esDeLaSesionActual()
   // Toda respuesta autenticada que no sea 401 pasó por usuario_actual y renovó la inactividad.
-  if (deLaSesionActual && respuesta.status !== 401) sesion.marcarActividad()
+  const esActividad = opciones.renovarActividad !== false && respuesta.status !== 401
+  if (deLaSesionActual && esActividad) sesion.marcarActividad()
   if (!respuesta.ok) {
     const error = await leerError(respuesta)
     if (error.status === 401 && deLaSesionActual) sesion.cerrar('expirada')

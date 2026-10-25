@@ -7,7 +7,7 @@ Traspaso al 24/10/2026. Para retomar el trabajo en una sesión nueva de Claude o
 - Carpeta `frontend/`, rama **`feature/BAI-100-frontend`** (subida a GitHub). **No integrar en
   `develop`**: otro compañero hace un frontend en paralelo y al final se elige uno.
 - **No cambiar el backend** desde el frontend: si hace falta algo, avisar primero.
-- Avance: **fases 0 a 5 de 10 terminadas (~55 %)**. 259 pruebas (Vitest + MSW), 99,5 % de líneas,
+- Avance: **fases 0 a 6 de 10 terminadas (~70 %)**. 290 pruebas (Vitest + MSW), 99,5 % de líneas,
   oxlint + Prettier + `tsc` sin errores. Cada fase se probó también contra el backend real.
 
 | Fase | Contenido | Estado |
@@ -18,8 +18,8 @@ Traspaso al 24/10/2026. Para retomar el trabajo en una sesión nueva de Claude o
 | 3 | F-03: posición consolidada, movimientos, tarjetas, barra inferior | ✅ |
 | 4 | F-05: hoja de confirmación (step-up huella/TOTP), bloqueo de tarjeta, transferencia con idempotencia | ✅ |
 | 5 | F-06: capa 1 de enmascarado en TS (CCI, cuenta, tarjeta con Luhn, DNI, correo, teléfono) | ✅ |
-| 6 | F-04: chat con SSE (`fetch` + `ReadableStream`), acciones, derivación, fuentes | **siguiente** |
-| 7 | F-08: panel del asesor (`/asesor`, sesión + `X-Asesor-Key`) | pendiente |
+| 6 | F-04: chat con SSE (`fetch` + `ReadableStream`), acciones, derivación, fuentes | ✅ |
+| 7 | F-08: panel del asesor (`/asesor`, sesión + `X-Asesor-Key`) | **siguiente** |
 | 8 | F-10: Playwright (MSW + humo contra backend real) + axe; evidencias en `docs/evidencias/` | pendiente |
 | 9 | F-09: Capacitor Android, CA de Caddy, APK firmado, prueba en el celular con scrcpy | pendiente |
 
@@ -72,24 +72,28 @@ npm run lint; npm run typecheck; npm run build
 Clientes de `docs/guia_backend_local.md` (clave `123456`). Estado de la base de desarrollo:
 
 - **Luis (CE 001234567, tarjeta 4557 8977 7798 7650)**: TOTP ya enrolado en las pruebas. Secreto
-  para Google Authenticator: `4H25GJRV6CQNMYVO6R72PO2SJS4MWLDX`. Tiene 3 dispositivos registrados y
-  hizo 2 transferencias de prueba de S/ 1.00 a Carlos (saldo en soles: S/ 978.40). Su tarjeta sigue activa.
+  para Google Authenticator: `4H25GJRV6CQNMYVO6R72PO2SJS4MWLDX`. Tiene 5 dispositivos registrados y
+  hizo 3 transferencias de prueba de S/ 1.00 a Carlos (saldo en soles: S/ 977.40). Su tarjeta sigue
+  activa (las acciones de bloqueo del chat se dejaron sin confirmar y vencen solas).
 - Carlos y Ana: sin TOTP (el primer ingreso muestra el QR).
 - Tres claves o códigos errados bloquean la cuenta 30 min.
 
-## 6. Qué sigue: fase 6 (F-04, el chat)
+## 6. Qué sigue: fase 7 (F-08, panel del asesor)
 
-Pantalla `/asistente` (hoy provisional) según la pantalla de Stitch del chatbot:
-1. `POST /chat/conversaciones` al entrar (muestra modelo y color reales).
-2. Antes de enviar: `prepararMensaje(texto)` de `src/lib/enmascarado.ts` → `{ contenido, entidades? }`
-   y chips "[CCI_1] protegido" con `protegidos`. El texto original no sale del celular salvo en
-   `entidades` (CCI, cuenta, tarjeta).
-3. Lector SSE con `fetch` + `ReadableStream` (sección 5 de `docs/guia_frontend.md`): eventos `meta`,
-   `token`, `accion`, `derivar`, `done`; si no llega `done`, "no se pudo completar" + reintentar.
-4. Evento `accion` → `HojaConfirmacion` con `operacion: { tipo: 'accion', id_accion }` y
-   `POST /chat/acciones/{id}/confirmar` (cuerpo = la prueba MFA). 409 = venció.
-5. `derivar` → tarjeta del asesor; consultar `GET /chat/conversaciones/{id}` cada pocos segundos para
-   mostrar sus respuestas. `done.fuentes` → chips de documentos (RAG).
+Ruta `/asesor` (fuera de la barra del cliente): inicia sesión como un cliente (la API exige sesión)
+y pide la clave `X-Asesor-Key` (`ASESOR_CLAVE_B64` del `.env` del backend; no guardarla en
+`localStorage`). `GET /asesor/derivaciones` (bandeja con historial enmascarado), responder con
+`POST /asesor/derivaciones/{id}/mensajes` y cerrar con `POST /asesor/derivaciones/{id}/cerrar`
+(409 si ya estaba cerrada). Sondeo de la bandeja cada pocos segundos.
+
+Fase 6 (hecha): `paginas/asistente/` con `useChat` (reducer puro `estadoChat.ts`), lector SSE propio
+(`lib/sse.ts`, maneja `
+`, pings y trozos partidos), chips con datos reales (intención,
+confianza, origen, ttft, fuentes, modelo y color), acciones con `HojaConfirmacion`
+(`operacion: { tipo: 'accion' }`), derivación con sondeo del historial cada 4 s que **no** cuenta
+como actividad del cliente (`renovarActividad: false`): si el cliente deja el celular 5 min, igual
+se cierra la sesión. Probado contra el backend real (saldo, transferencia por chat confirmada con
+huella, bloqueo preparado sin confirmar, derivación, respuesta y cierre del asesor por su API).
 
 Fase 5 (hecha): capa 1 con el mismo algoritmo que la capa 2 del backend + DNI agrupado. Evidencia en
 `docs/evidencias/rnf02_capa1_app_2026-10-24.md`: 0 de 391 datos del set del backend y 0 de 1 000 del
@@ -106,6 +110,6 @@ Observación del backend (no se cambió): `GET /transferencias/titular` no depen
 ## 7. Para una sesión nueva con Claude
 
 Empezar con: *"Lee CLAUDE.md, docs/estado_frontend.md y docs/guia_frontend.md. Seguimos con la
-fase 6 del frontend en la rama feature/BAI-100-frontend."* Para el detalle visual, las pantallas
+fase 7 del frontend en la rama feature/BAI-100-frontend."* Para el detalle visual, las pantallas
 de `docs/stitch_asistente_virtual_bancario_ia/`. La conversación original se puede reabrir con
 `claude --resume`.

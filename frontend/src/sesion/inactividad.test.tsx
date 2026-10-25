@@ -77,7 +77,7 @@ describe('salir', () => {
   })
 })
 
-// En /asistente (provisional) no hay consultas: una respuesta de la API renovaría la actividad.
+// En /seguridad no hay consultas a la API: una respuesta renovaría la actividad.
 describe('aviso y cierre por inactividad en pantalla', () => {
   beforeEach(() => {
     vi.useFakeTimers({ toFake: ['Date', 'setInterval', 'clearInterval'] })
@@ -110,7 +110,7 @@ describe('aviso y cierre por inactividad en pantalla', () => {
       }),
     )
     iniciarSesionDePrueba()
-    renderizarRuta('/asistente')
+    renderizarRuta('/seguridad')
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
 
     await avanzar(300 - MARGEN_S - AVISO_ANTES_S)
@@ -128,7 +128,7 @@ describe('aviso y cierre por inactividad en pantalla', () => {
 
   it('a los 5 min sin actividad cierra la sesión y lleva al login con el motivo', async () => {
     iniciarSesionDePrueba()
-    const { router } = renderizarRuta('/asistente')
+    const { router } = renderizarRuta('/seguridad')
     await avanzar(300)
     vi.useRealTimers()
     await waitFor(() => expect(router.state.location.pathname).toBe('/login'))
@@ -138,7 +138,7 @@ describe('aviso y cierre por inactividad en pantalla', () => {
 
   it('"Cerrar sesión" desde el aviso', async () => {
     iniciarSesionDePrueba()
-    const { router } = renderizarRuta('/asistente')
+    const { router } = renderizarRuta('/seguridad')
     await avanzar(300 - MARGEN_S - AVISO_ANTES_S)
     vi.useRealTimers()
     await userEvent.click(
@@ -155,7 +155,7 @@ describe('aviso y cierre por inactividad en pantalla', () => {
       ),
     )
     iniciarSesionDePrueba()
-    const { router } = renderizarRuta('/asistente')
+    const { router } = renderizarRuta('/seguridad')
     await avanzar(300 - MARGEN_S - AVISO_ANTES_S)
     const usuario = userEvent.setup({ advanceTimers: (ms) => vi.advanceTimersByTime(ms) })
     await usuario.click(screen.getByRole('button', { name: 'Seguir conectado' }))
@@ -168,7 +168,7 @@ describe('aviso y cierre por inactividad en pantalla', () => {
 
   it('cerca del vencimiento del token no ofrece renovar', async () => {
     sesion.iniciar({ ...TOKEN, expira_en_s: 120 })
-    renderizarRuta('/asistente')
+    renderizarRuta('/seguridad')
     await avanzar(120 - MARGEN_S - AVISO_ANTES_S)
     expect(screen.getByRole('dialog')).toHaveTextContent('la sesión llegó a su tiempo máximo')
     expect(screen.queryByRole('button', { name: 'Seguir conectado' })).not.toBeInTheDocument()
@@ -184,7 +184,7 @@ describe('RutaProtegida (RNF-03)', () => {
   it('un 401 de la API cierra la sesión y lleva al login', async () => {
     servidor.use(http.get(api('/tarjetas'), () => HttpResponse.json({}, { status: 401 })))
     iniciarSesionDePrueba()
-    const { router } = renderizarRuta('/asistente')
+    const { router } = renderizarRuta('/seguridad')
     await act(async () => {
       await pedir('/tarjetas').catch(() => undefined)
     })

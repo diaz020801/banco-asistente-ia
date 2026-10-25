@@ -18,12 +18,20 @@ interface Props {
   icono?: string
   children: ReactNode
   className?: string
+  // Las etiquetas cortas van en mayúsculas (DESIGN.md); los textos largos del chat, no.
+  mayusculas?: boolean
 }
 
-export function Chip({ tono = 'neutro', icono, children, className = '' }: Props) {
+export function Chip({
+  tono = 'neutro',
+  icono,
+  children,
+  className = '',
+  mayusculas = true,
+}: Props) {
   return (
     <span
-      className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 font-mono text-telemetria uppercase ${TONOS[tono]} ${className}`}
+      className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 font-mono text-telemetria ${mayusculas ? 'uppercase' : ''} ${TONOS[tono]} ${className}`}
     >
       {icono && <Icono nombre={icono} className="text-[14px]" />}
       {children}

@@ -2,6 +2,9 @@
 // Cada fase agrega las rutas que usa; las pruebas sobrescriben con servidor.use(...).
 import { http, HttpResponse } from 'msw'
 import type {
+  AccionSalida,
+  ConversacionDetalleSalida,
+  ConversacionSalida,
   DesafioSalida,
   DispositivoSalida,
   EnrolamientoTotpSalida,
@@ -133,6 +136,54 @@ export const TRANSFERENCIA: TransferenciaSalida = {
   fecha: '2026-10-24T20:00:00Z',
 }
 
+// ---------------------------------------------------------------- chat
+
+export const CONVERSACION: ConversacionSalida = {
+  id_conversacion: 'conv-1',
+  estado: 'activa',
+  modelo: { nombre: 'llama3.1:8b', version: '1.0', color: 'azul' },
+}
+
+// Como sse-starlette: líneas con \r\n y una línea vacía entre eventos.
+export function respuestaSse(eventos: [string, unknown][], { cortar = false } = {}): Response {
+  const texto = eventos
+    .map(([e, d]) => `event: ${e}\r\ndata: ${JSON.stringify(d)}\r\n\r\n`)
+    .join('')
+  const cuerpo = new ReadableStream<Uint8Array>({
+    start(control) {
+      control.enqueue(new TextEncoder().encode(texto))
+      if (cortar) control.error(new TypeError('network error'))
+      else control.close()
+    },
+  })
+  return new Response(cuerpo, { headers: { 'Content-Type': 'text/event-stream' } })
+}
+
+export const META_SALDO = {
+  intencion: 'consultar_saldo',
+  confianza: 0.95,
+  trace_id: 't-1',
+  modelo: { color: 'azul', version: '1.0' },
+}
+
+export const DONE = { latencia_ms: 120, ttft_ms: 80, origen: 'plantilla', fuentes: [] }
+
+export const EVENTOS_SALDO: [string, unknown][] = [
+  ['meta', META_SALDO],
+  ['token', { texto: 'Tu Cuenta Simple Soles ' }],
+  ['token', { texto: 'tiene S/ 4,850.75.' }],
+  ['done', DONE],
+]
+
+export const HISTORIAL_VACIO: ConversacionDetalleSalida = { ...CONVERSACION, mensajes: [] }
+
+export const ACCION_CONFIRMADA: AccionSalida = {
+  id_accion: 'acc-1',
+  tipo: 'bloquear_tarjeta',
+  estado: 'confirmada',
+  resultado: { ultimos4: '7890', estado_tarjeta: 'bloqueo_temporal' },
+}
+
 export const manejadores = [
   http.get(api('/health'), () => HttpResponse.json({ ok: true })),
   http.get(api('/auth/teclado'), () => HttpResponse.json(TECLADO)),
@@ -158,6 +209,10 @@ export const manejadores = [
     return HttpResponse.json({ cci, titular: 'Ana M*** R***' })
   }),
   http.post(api('/transferencias'), () => HttpResponse.json(TRANSFERENCIA, { status: 201 })),
+  http.post(api('/chat/conversaciones'), () => HttpResponse.json(CONVERSACION, { status: 201 })),
+  http.get(api('/chat/conversaciones/:id'), () => HttpResponse.json(HISTORIAL_VACIO)),
+  http.post(api('/chat/conversaciones/:id/mensajes'), () => respuestaSse(EVENTOS_SALDO)),
+  http.post(api('/chat/acciones/:id/confirmar'), () => HttpResponse.json(ACCION_CONFIRMADA)),
   http.get(api('/cuentas/:id/movimientos'), ({ params, request }) => {
     const limite = Number(new URL(request.url).searchParams.get('limite') ?? 20)
     const lista = MOVIMIENTOS[params.id as string]

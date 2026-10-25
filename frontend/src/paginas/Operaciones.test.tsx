@@ -50,10 +50,4 @@ describe('Operaciones: mis tarjetas', () => {
     await userEvent.click(await screen.findByRole('button', { name: 'Reintentar' }))
     expect(await screen.findByText('Activa')).toBeInTheDocument()
   })
-
-  it('el asistente (provisional) tiene su pantalla', async () => {
-    iniciarSesionDePrueba()
-    renderizarRuta('/asistente')
-    expect(await screen.findByRole('heading', { name: 'Asistente IA' })).toBeInTheDocument()
-  })
 })
