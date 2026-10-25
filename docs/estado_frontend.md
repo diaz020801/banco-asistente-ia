@@ -104,8 +104,14 @@ reutiliza el chat con `operacion: { tipo: 'accion', id_accion }` y
 `POST /chat/acciones/{id}/confirmar`. La idempotencia se probó contra el backend real con un corte
 de red simulado (Playwright): el saldo bajó una sola vez y el reintento recibió 409.
 
-Observación del backend (no se cambió): `GET /transferencias/titular` no depende de
-`usuario_actual`, a diferencia del resto de rutas de transferencias.
+Corrección: `GET /transferencias/titular` SÍ exige sesión (dependencia `usuario_actual` a nivel de
+router en `main.py`; sin token responde 401). Una observación anterior de este documento era
+incorrecta.
+
+**Bloqueo para el panel del asesor (fase 7):** el CORS del backend (`main.py`) solo permite las
+cabeceras `Authorization`, `Content-Type` y `X-Idempotency-Key`. El preflight con `X-Asesor-Key`
+(y `X-Admin-Key`) responde 400, así que ningún navegador puede usar esas rutas. Hace falta agregar
+esas cabeceras a `allow_headers` en el backend (pendiente de decisión del usuario).
 
 ## 7. Para una sesión nueva con Claude
 

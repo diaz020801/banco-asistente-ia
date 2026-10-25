@@ -1,5 +1,6 @@
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
+import { Link } from 'react-router'
 import { registrarDispositivo } from '../api/auth'
 import { mensajeParaCliente } from '../api/errores'
 import { sesion } from '../api/sesion'
@@ -28,6 +29,13 @@ export function Seguridad() {
           Cerrar sesión
         </Boton>
       </Tarjeta>
+      <Link
+        to="/asesor"
+        className="flex items-center justify-center gap-1.5 py-2 text-label-md text-on-surface-variant underline"
+      >
+        <Icono nombre="support_agent" className="text-[18px]" />
+        Panel del asesor (personal del banco)
+      </Link>
     </Plantilla>
   )
 }

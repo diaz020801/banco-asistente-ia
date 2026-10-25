@@ -1,4 +1,5 @@
 import { Navigate, type RouteObject } from 'react-router'
+import { PanelAsesor } from './paginas/asesor/PanelAsesor'
 import { Asistente } from './paginas/asistente/Asistente'
 import { Catalogo } from './paginas/Catalogo'
 import { CuentaDetalle } from './paginas/CuentaDetalle'
@@ -20,6 +21,7 @@ export const rutas: RouteObject[] = [
       { path: '/transferir', element: <Transferir /> },
       { path: '/asistente', element: <Asistente /> },
       { path: '/seguridad', element: <Seguridad /> },
+      { path: '/asesor', element: <PanelAsesor /> },
     ],
   },
   // Catálogo de componentes: solo en desarrollo.

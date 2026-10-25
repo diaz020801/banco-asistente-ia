@@ -9,10 +9,12 @@ interface Props {
   children: ReactNode
   // Pantallas de segundo nivel (detalle de cuenta): flecha para volver.
   volverA?: string
+  // El panel del asesor no usa la barra del cliente.
+  sinNavegacion?: boolean
 }
 
 // Cabecera y navegación de las pantallas con sesión.
-export function Plantilla({ titulo, children, volverA }: Props) {
+export function Plantilla({ titulo, children, volverA, sinNavegacion = false }: Props) {
   return (
     <div className="mx-auto flex min-h-dvh max-w-md flex-col">
       <header className="sticky top-0 z-30 bg-lienzo/90 pt-segura backdrop-blur-xl">
@@ -39,8 +41,12 @@ export function Plantilla({ titulo, children, volverA }: Props) {
           <ChipSesion />
         </div>
       </header>
-      <main className="flex flex-1 flex-col gap-5 px-margen pt-2 pb-28">{children}</main>
-      <NavegacionInferior />
+      <main
+        className={`flex flex-1 flex-col gap-5 px-margen pt-2 ${sinNavegacion ? 'pb-8' : 'pb-28'}`}
+      >
+        {children}
+      </main>
+      {!sinNavegacion && <NavegacionInferior />}
     </div>
   )
 }
