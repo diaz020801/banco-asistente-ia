@@ -63,3 +63,29 @@ async def test_cors_permite_solo_el_frontend(cliente_con_sesion):
         f"{API}/cuentas", headers=preflight("https://malicioso.example")
     )
     assert "access-control-allow-origin" not in ajeno.headers
+
+
+@pytest.mark.parametrize(
+    ("ruta", "metodo", "cabeceras"),
+    [
+        ("/transferencias", "POST", "authorization,content-type,x-idempotency-key"),
+        ("/asesor/derivaciones", "GET", "authorization,x-asesor-key"),
+        ("/admin/modelos", "GET", "authorization,x-admin-key"),
+    ],
+)
+async def test_cors_permite_las_cabeceras_propias_de_la_api(
+    cliente_con_sesion, ruta, metodo, cabeceras
+):
+    """Un navegador pregunta antes (preflight) si puede mandar cabeceras propias; sin permiso, la
+    bandeja del asesor y el cambio Blue-Green no se pueden usar desde la app."""
+    respuesta = await cliente_con_sesion.options(
+        f"{API}{ruta}",
+        headers={
+            "Origin": "http://localhost:5173",
+            "Access-Control-Request-Method": metodo,
+            "Access-Control-Request-Headers": cabeceras,
+        },
+    )
+    assert respuesta.status_code == 200
+    permitidas = respuesta.headers["access-control-allow-headers"].lower()
+    assert all(c in permitidas for c in cabeceras.split(","))
