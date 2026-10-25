@@ -62,7 +62,14 @@ def crear_app() -> FastAPI:
         allow_origins=get_settings().lista_cors,
         allow_credentials=False,
         allow_methods=["GET", "POST"],
-        allow_headers=["Authorization", "Content-Type", "X-Idempotency-Key"],
+        # Las cabeceras propias de la API: sin ellas el navegador bloquea el preflight (400).
+        allow_headers=[
+            "Authorization",
+            "Content-Type",
+            "X-Idempotency-Key",
+            "X-Asesor-Key",
+            "X-Admin-Key",
+        ],
         expose_headers=["X-Trace-Id"],
     )
     app.add_middleware(TraceIdMiddleware)
