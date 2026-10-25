@@ -16,9 +16,11 @@
     "dev:mocks": "vite --mode mocks --port 5174 --strictPort",
     "e2e": "playwright test --project=mocks",
     "e2e:real": "playwright test --project=real",
-    "evidencias": "node scripts/evidencias.mjs"
+    "evidencias": "node scripts/evidencias.mjs",
+    "apk": "node scripts/apk.mjs"
   },
   "dependencies": {
+    "@capacitor/android": "^8.5.3",
     "@capacitor/core": "^8.5.3",
     "@capgo/capacitor-native-biometric": "^8.9.1",
     "@fontsource-variable/material-symbols-outlined": "^5.3.9",
@@ -33,6 +35,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",
+    "@capacitor/cli": "^8.5.3",
     "@playwright/test": "^1.64.1",
     "@tailwindcss/vite": "^4.3.3",
     "@testing-library/jest-dom": "^7.0.1",
