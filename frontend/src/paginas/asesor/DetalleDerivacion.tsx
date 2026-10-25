@@ -102,6 +102,7 @@ export function DetalleDerivacion({ clave, derivacion: d, alVolver }: Props) {
         <div className="grid grid-cols-2 gap-2">
           <Boton
             variante="secundario"
+            className="h-13"
             icono="task_alt"
             cargando={cerrar.isPending}
             onClick={() => cerrar.mutate()}

@@ -7,7 +7,7 @@ Traspaso al 24/10/2026. Para retomar el trabajo en una sesión nueva de Claude o
 - Carpeta `frontend/`, rama **`feature/BAI-100-frontend`** (subida a GitHub). **No integrar en
   `develop`**: otro compañero hace un frontend en paralelo y al final se elige uno.
 - **No cambiar el backend** desde el frontend: si hace falta algo, avisar primero.
-- Avance: **fases 0 a 6 de 10 terminadas (~70 %)**. 290 pruebas (Vitest + MSW), 99,5 % de líneas,
+- Avance: **fases 0 a 7 de 10 terminadas (~80 %)**. 301 pruebas (Vitest + MSW), 99,5 % de líneas,
   oxlint + Prettier + `tsc` sin errores. Cada fase se probó también contra el backend real.
 
 | Fase | Contenido | Estado |
@@ -19,8 +19,8 @@ Traspaso al 24/10/2026. Para retomar el trabajo en una sesión nueva de Claude o
 | 4 | F-05: hoja de confirmación (step-up huella/TOTP), bloqueo de tarjeta, transferencia con idempotencia | ✅ |
 | 5 | F-06: capa 1 de enmascarado en TS (CCI, cuenta, tarjeta con Luhn, DNI, correo, teléfono) | ✅ |
 | 6 | F-04: chat con SSE (`fetch` + `ReadableStream`), acciones, derivación, fuentes | ✅ |
-| 7 | F-08: panel del asesor (`/asesor`, sesión + `X-Asesor-Key`) | **siguiente** |
-| 8 | F-10: Playwright (MSW + humo contra backend real) + axe; evidencias en `docs/evidencias/` | pendiente |
+| 7 | F-08: panel del asesor (`/asesor`, sesión + `X-Asesor-Key`) | ✅ |
+| 8 | F-10: Playwright (MSW + humo contra backend real) + axe; evidencias en `docs/evidencias/` | **siguiente** |
 | 9 | F-09: Capacitor Android, CA de Caddy, APK firmado, prueba en el celular con scrcpy | pendiente |
 
 F-11 (k6) ya está hecho por el backend en `qa/k6/`.
@@ -78,13 +78,21 @@ Clientes de `docs/guia_backend_local.md` (clave `123456`). Estado de la base de 
 - Carlos y Ana: sin TOTP (el primer ingreso muestra el QR).
 - Tres claves o códigos errados bloquean la cuenta 30 min.
 
-## 6. Qué sigue: fase 7 (F-08, panel del asesor)
+## 6. Qué sigue: fase 8 (F-10, Playwright + axe)
 
-Ruta `/asesor` (fuera de la barra del cliente): inicia sesión como un cliente (la API exige sesión)
-y pide la clave `X-Asesor-Key` (`ASESOR_CLAVE_B64` del `.env` del backend; no guardarla en
-`localStorage`). `GET /asesor/derivaciones` (bandeja con historial enmascarado), responder con
-`POST /asesor/derivaciones/{id}/mensajes` y cerrar con `POST /asesor/derivaciones/{id}/cerrar`
-(409 si ya estaba cerrada). Sondeo de la bandeja cada pocos segundos.
+1. `@playwright/test` ya está instalado; falta `playwright.config.ts` y `npm run e2e`.
+2. Flujos principales contra la app con MSW en el navegador (`msw/browser`, worker en `public/`),
+   repetibles y sin backend: login + MFA, inicio, transferencia, bloqueo, chat con acción, asesor.
+3. Humo contra el backend real (uvicorn + LLMFalso): login con TOTP de Luis y consulta de saldo.
+   Los scripts de recorrido usados en cada fase son la base.
+4. Accesibilidad con `@axe-core/playwright` en login, inicio, chat, confirmación y panel del asesor;
+   resultado en `docs/evidencias/` con la fecha.
+5. Automatizar la medición de la capa 1 contra el set del backend (fase 5) para la evidencia.
+
+Fase 7 (hecha): `paginas/asesor/` (clave solo en memoria, bandeja con sondeo que no cuenta como
+actividad, historial enmascarado, responder, cerrar). Para que funcione desde un navegador hubo que
+corregir el CORS del backend (rama `feature/BAI-101-cors-cabeceras`, ya integrada en la rama del
+frontend; **falta llevarla a `develop`** con un PR). Probado contra el backend real de punta a punta.
 
 Fase 6 (hecha): `paginas/asistente/` con `useChat` (reducer puro `estadoChat.ts`), lector SSE propio
 (`lib/sse.ts`, maneja `
@@ -108,14 +116,14 @@ Corrección: `GET /transferencias/titular` SÍ exige sesión (dependencia `usuar
 router en `main.py`; sin token responde 401). Una observación anterior de este documento era
 incorrecta.
 
-**Bloqueo para el panel del asesor (fase 7):** el CORS del backend (`main.py`) solo permite las
-cabeceras `Authorization`, `Content-Type` y `X-Idempotency-Key`. El preflight con `X-Asesor-Key`
-(y `X-Admin-Key`) responde 400, así que ningún navegador puede usar esas rutas. Hace falta agregar
-esas cabeceras a `allow_headers` en el backend (pendiente de decisión del usuario).
+**CORS (resuelto en BAI-101):** el backend solo permitía `Authorization`, `Content-Type` y
+`X-Idempotency-Key`; el preflight con `X-Asesor-Key` / `X-Admin-Key` respondía 400. Se agregaron a
+`allow_headers` con su prueba (382 pruebas, 99,70 %). Ojo: no cambiar de rama con `npm run dev`
+corriendo (`develop` no tiene `frontend/` y Vite pierde el CSS); reiniciar Vite si pasa.
 
 ## 7. Para una sesión nueva con Claude
 
 Empezar con: *"Lee CLAUDE.md, docs/estado_frontend.md y docs/guia_frontend.md. Seguimos con la
-fase 7 del frontend en la rama feature/BAI-100-frontend."* Para el detalle visual, las pantallas
+fase 8 del frontend en la rama feature/BAI-100-frontend."* Para el detalle visual, las pantallas
 de `docs/stitch_asistente_virtual_bancario_ia/`. La conversación original se puede reabrir con
 `claude --resume`.
