@@ -7,7 +7,7 @@ Traspaso al 24/10/2026. Para retomar el trabajo en una sesión nueva de Claude o
 - Carpeta `frontend/`, rama **`feature/BAI-100-frontend`** (subida a GitHub). **No integrar en
   `develop`**: otro compañero hace un frontend en paralelo y al final se elige uno.
 - **No cambiar el backend** desde el frontend: si hace falta algo, avisar primero.
-- Avance: **fases 0 a 4 de 10 terminadas (~50 %)**. 221 pruebas (Vitest + MSW), 99,4 % de líneas,
+- Avance: **fases 0 a 5 de 10 terminadas (~55 %)**. 259 pruebas (Vitest + MSW), 99,5 % de líneas,
   oxlint + Prettier + `tsc` sin errores. Cada fase se probó también contra el backend real.
 
 | Fase | Contenido | Estado |
@@ -17,8 +17,8 @@ Traspaso al 24/10/2026. Para retomar el trabajo en una sesión nueva de Claude o
 | 2 | F-02 + F-07: login con teclado aleatorio, MFA (TOTP con enrolamiento, huella), inactividad | ✅ |
 | 3 | F-03: posición consolidada, movimientos, tarjetas, barra inferior | ✅ |
 | 4 | F-05: hoja de confirmación (step-up huella/TOTP), bloqueo de tarjeta, transferencia con idempotencia | ✅ |
-| 5 | F-06: capa 1 de enmascarado en TS (CCI, cuenta, tarjeta con Luhn, DNI, correo, teléfono) | **siguiente** |
-| 6 | F-04: chat con SSE (`fetch` + `ReadableStream`), acciones, derivación, fuentes | pendiente |
+| 5 | F-06: capa 1 de enmascarado en TS (CCI, cuenta, tarjeta con Luhn, DNI, correo, teléfono) | ✅ |
+| 6 | F-04: chat con SSE (`fetch` + `ReadableStream`), acciones, derivación, fuentes | **siguiente** |
 | 7 | F-08: panel del asesor (`/asesor`, sesión + `X-Asesor-Key`) | pendiente |
 | 8 | F-10: Playwright (MSW + humo contra backend real) + axe; evidencias en `docs/evidencias/` | pendiente |
 | 9 | F-09: Capacitor Android, CA de Caddy, APK firmado, prueba en el celular con scrcpy | pendiente |
@@ -77,14 +77,23 @@ Clientes de `docs/guia_backend_local.md` (clave `123456`). Estado de la base de 
 - Carlos y Ana: sin TOTP (el primer ingreso muestra el QR).
 - Tres claves o códigos errados bloquean la cuenta 30 min.
 
-## 6. Qué sigue: fase 5 (F-06)
+## 6. Qué sigue: fase 6 (F-04, el chat)
 
-Capa 1 de enmascarado en `src/lib/enmascarado.ts` (sección 5 de `docs/guia_frontend.md`): antes de
-enviar un mensaje al chat, reemplazar CCI (20 dígitos), cuenta (`123-12345678-1-12`) y tarjeta
-(13-19 dígitos que pasan Luhn) por `[CCI_n]`, `[CUENTA_n]`, `[TARJETA_n]` y mandar el valor real en
-`entidades` (máximo 5; cada marcador debe aparecer en `contenido`, si no → 422). DNI, correo y
-teléfono se reemplazan por `[DNI_n]`, `[CORREO_n]`, `[TELEFONO_n]` **sin** enviar el valor. Con muchas
-pruebas en Vitest (casos límite: números pegados a texto, varios del mismo tipo, Luhn inválido).
+Pantalla `/asistente` (hoy provisional) según la pantalla de Stitch del chatbot:
+1. `POST /chat/conversaciones` al entrar (muestra modelo y color reales).
+2. Antes de enviar: `prepararMensaje(texto)` de `src/lib/enmascarado.ts` → `{ contenido, entidades? }`
+   y chips "[CCI_1] protegido" con `protegidos`. El texto original no sale del celular salvo en
+   `entidades` (CCI, cuenta, tarjeta).
+3. Lector SSE con `fetch` + `ReadableStream` (sección 5 de `docs/guia_frontend.md`): eventos `meta`,
+   `token`, `accion`, `derivar`, `done`; si no llega `done`, "no se pudo completar" + reintentar.
+4. Evento `accion` → `HojaConfirmacion` con `operacion: { tipo: 'accion', id_accion }` y
+   `POST /chat/acciones/{id}/confirmar` (cuerpo = la prueba MFA). 409 = venció.
+5. `derivar` → tarjeta del asesor; consultar `GET /chat/conversaciones/{id}` cada pocos segundos para
+   mostrar sus respuestas. `done.fuentes` → chips de documentos (RAG).
+
+Fase 5 (hecha): capa 1 con el mismo algoritmo que la capa 2 del backend + DNI agrupado. Evidencia en
+`docs/evidencias/rnf02_capa1_app_2026-10-24.md`: 0 de 391 datos del set del backend y 0 de 1 000 del
+corpus propio; 0 diferencias con la capa 2 (sin Presidio) en 321 mensajes.
 
 Fase 4 (hecha): `componentes/HojaConfirmacion.tsx` es genérica (`operacion`, `ejecutar(prueba)`), la
 reutiliza el chat con `operacion: { tipo: 'accion', id_accion }` y
@@ -97,6 +106,6 @@ Observación del backend (no se cambió): `GET /transferencias/titular` no depen
 ## 7. Para una sesión nueva con Claude
 
 Empezar con: *"Lee CLAUDE.md, docs/estado_frontend.md y docs/guia_frontend.md. Seguimos con la
-fase 5 del frontend en la rama feature/BAI-100-frontend."* Para el detalle visual, las pantallas
+fase 6 del frontend en la rama feature/BAI-100-frontend."* Para el detalle visual, las pantallas
 de `docs/stitch_asistente_virtual_bancario_ia/`. La conversación original se puede reabrir con
 `claude --resume`.
