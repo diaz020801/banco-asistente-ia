@@ -40,13 +40,22 @@ export function TarjetaCuentaPrincipal({ cuenta, oculto }: { cuenta: Cuenta; ocu
         <span className="text-body-sm text-on-surface-variant">Saldo disponible</span>
         <Monto valor={cuenta.saldo} moneda={cuenta.moneda} tamano="hero" oculto={oculto} />
       </div>
-      <Link
-        to={`/cuentas/${cuenta.id_cuenta}`}
-        className="flex h-11 items-center justify-center gap-2 rounded-md bg-primary-container/8 text-label-md text-primary-container"
-      >
-        <Icono nombre="receipt_long" className="text-[18px]" />
-        Ver movimientos
-      </Link>
+      <div className="grid grid-cols-2 gap-2">
+        <Link
+          to={`/transferir?origen=${cuenta.id_cuenta}`}
+          className="flex h-11 items-center justify-center gap-2 rounded-md bg-primary-container/8 text-label-md text-primary-container"
+        >
+          <Icono nombre="send" className="text-[18px]" />
+          Transferir
+        </Link>
+        <Link
+          to={`/cuentas/${cuenta.id_cuenta}`}
+          className="flex h-11 items-center justify-center gap-2 rounded-md bg-primary-container/8 text-label-md text-primary-container"
+        >
+          <Icono nombre="receipt_long" className="text-[18px]" />
+          Ver movimientos
+        </Link>
+      </div>
     </Tarjeta>
   )
 }

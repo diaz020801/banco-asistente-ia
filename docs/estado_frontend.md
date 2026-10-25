@@ -7,7 +7,7 @@ Traspaso al 24/10/2026. Para retomar el trabajo en una sesión nueva de Claude o
 - Carpeta `frontend/`, rama **`feature/BAI-100-frontend`** (subida a GitHub). **No integrar en
   `develop`**: otro compañero hace un frontend en paralelo y al final se elige uno.
 - **No cambiar el backend** desde el frontend: si hace falta algo, avisar primero.
-- Avance: **fases 0 a 3 de 10 terminadas (~40 %)**. 179 pruebas (Vitest + MSW), 99,5 % de líneas,
+- Avance: **fases 0 a 4 de 10 terminadas (~50 %)**. 221 pruebas (Vitest + MSW), 99,4 % de líneas,
   oxlint + Prettier + `tsc` sin errores. Cada fase se probó también contra el backend real.
 
 | Fase | Contenido | Estado |
@@ -16,8 +16,8 @@ Traspaso al 24/10/2026. Para retomar el trabajo en una sesión nueva de Claude o
 | 1 | F-01: Vite + React 19 + TS + Tailwind 4, tokens del DESIGN.md, componentes base | ✅ |
 | 2 | F-02 + F-07: login con teclado aleatorio, MFA (TOTP con enrolamiento, huella), inactividad | ✅ |
 | 3 | F-03: posición consolidada, movimientos, tarjetas, barra inferior | ✅ |
-| 4 | F-05: hoja de confirmación (step-up huella/TOTP), bloqueo de tarjeta, transferencia | **siguiente** |
-| 5 | F-06: capa 1 de enmascarado en TS (CCI, cuenta, tarjeta con Luhn, DNI, correo, teléfono) | pendiente |
+| 4 | F-05: hoja de confirmación (step-up huella/TOTP), bloqueo de tarjeta, transferencia con idempotencia | ✅ |
+| 5 | F-06: capa 1 de enmascarado en TS (CCI, cuenta, tarjeta con Luhn, DNI, correo, teléfono) | **siguiente** |
 | 6 | F-04: chat con SSE (`fetch` + `ReadableStream`), acciones, derivación, fuentes | pendiente |
 | 7 | F-08: panel del asesor (`/asesor`, sesión + `X-Asesor-Key`) | pendiente |
 | 8 | F-10: Playwright (MSW + humo contra backend real) + axe; evidencias en `docs/evidencias/` | pendiente |
@@ -72,27 +72,31 @@ npm run lint; npm run typecheck; npm run build
 Clientes de `docs/guia_backend_local.md` (clave `123456`). Estado de la base de desarrollo:
 
 - **Luis (CE 001234567, tarjeta 4557 8977 7798 7650)**: TOTP ya enrolado en las pruebas. Secreto
-  para Google Authenticator: `4H25GJRV6CQNMYVO6R72PO2SJS4MWLDX`. Tiene 2 dispositivos registrados.
+  para Google Authenticator: `4H25GJRV6CQNMYVO6R72PO2SJS4MWLDX`. Tiene 3 dispositivos registrados y
+  hizo 2 transferencias de prueba de S/ 1.00 a Carlos (saldo en soles: S/ 978.40). Su tarjeta sigue activa.
 - Carlos y Ana: sin TOTP (el primer ingreso muestra el QR).
 - Tres claves o códigos errados bloquean la cuenta 30 min.
 
-## 6. Qué sigue: fase 4 (F-05)
+## 6. Qué sigue: fase 5 (F-06)
 
-1. `HojaConfirmacion` reutilizable (la usará también el chat): resumen de la operación + huella o
-   TOTP. Huella = `POST /auth/biometria/desafio` con `Bearer access_token` y la `operacion` exacta
-   (`transferencia`, `bloqueo` o `accion`), firmar con `firmarConHuella`, enviar
-   `step_up: { metodo: "biometria", id_desafio, firma }`; TOTP = `{ metodo: "totp", codigo_totp }`.
-2. Bloqueo de tarjeta en Operaciones: `POST /tarjetas/{id}/bloqueo` con `tipo` y `step_up`;
-   409 si ya está en ese estado.
-3. Formulario de transferencia: cuenta origen, CCI (20 dígitos) o cuenta destino, monto (texto),
-   `GET /transferencias/titular?cci=` para mostrar a quién se envía, `POST /transferencias` con
-   `X-Idempotency-Key` (un UUID por intención; el mismo al reintentar; 409 = ya hecha, no cobrar dos
-   veces). Errores 400 (saldo insuficiente, monedas distintas), 403 (step-up inválido).
-4. Agregar los accesos "Transferir" y "Bloquear tarjeta" en el inicio.
+Capa 1 de enmascarado en `src/lib/enmascarado.ts` (sección 5 de `docs/guia_frontend.md`): antes de
+enviar un mensaje al chat, reemplazar CCI (20 dígitos), cuenta (`123-12345678-1-12`) y tarjeta
+(13-19 dígitos que pasan Luhn) por `[CCI_n]`, `[CUENTA_n]`, `[TARJETA_n]` y mandar el valor real en
+`entidades` (máximo 5; cada marcador debe aparecer en `contenido`, si no → 422). DNI, correo y
+teléfono se reemplazan por `[DNI_n]`, `[CORREO_n]`, `[TELEFONO_n]` **sin** enviar el valor. Con muchas
+pruebas en Vitest (casos límite: números pegados a texto, varios del mismo tipo, Luhn inválido).
+
+Fase 4 (hecha): `componentes/HojaConfirmacion.tsx` es genérica (`operacion`, `ejecutar(prueba)`), la
+reutiliza el chat con `operacion: { tipo: 'accion', id_accion }` y
+`POST /chat/acciones/{id}/confirmar`. La idempotencia se probó contra el backend real con un corte
+de red simulado (Playwright): el saldo bajó una sola vez y el reintento recibió 409.
+
+Observación del backend (no se cambió): `GET /transferencias/titular` no depende de
+`usuario_actual`, a diferencia del resto de rutas de transferencias.
 
 ## 7. Para una sesión nueva con Claude
 
 Empezar con: *"Lee CLAUDE.md, docs/estado_frontend.md y docs/guia_frontend.md. Seguimos con la
-fase 4 del frontend en la rama feature/BAI-100-frontend."* Para el detalle visual, las pantallas
+fase 5 del frontend en la rama feature/BAI-100-frontend."* Para el detalle visual, las pantallas
 de `docs/stitch_asistente_virtual_bancario_ia/`. La conversación original se puede reabrir con
 `claude --resume`.

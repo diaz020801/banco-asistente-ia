@@ -64,11 +64,11 @@ export async function pedir<T>(ruta: string, opciones: Opciones = {}): Promise<T
 
 async function leerError(respuesta: Response): Promise<ErrorApi> {
   const traceId = respuesta.headers.get('X-Trace-Id')
-  let detalle: unknown = null
+  let cuerpo: Record<string, unknown> = {}
   try {
-    detalle = ((await respuesta.json()) as { detail?: unknown }).detail ?? null
+    cuerpo = ((await respuesta.json()) as Record<string, unknown> | null) ?? {}
   } catch {
     // Sin cuerpo JSON (p. ej. un proxy): queda el mensaje genérico del código.
   }
-  return new ErrorApi(respuesta.status, detalle, traceId)
+  return new ErrorApi(respuesta.status, cuerpo.detail ?? null, traceId, cuerpo)
 }

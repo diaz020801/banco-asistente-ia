@@ -12,13 +12,21 @@ export class ErrorApi extends Error {
   readonly status: number
   readonly detalle: unknown
   readonly traceId: string | null
+  // Cuerpo completo: algunos errores traen más que `detail` (409 con `id_transferencia`).
+  readonly cuerpo: Record<string, unknown>
 
-  constructor(status: number, detalle: unknown, traceId: string | null = null) {
+  constructor(
+    status: number,
+    detalle: unknown,
+    traceId: string | null = null,
+    cuerpo: Record<string, unknown> = {},
+  ) {
     super(textoDelDetalle(detalle) ?? `Error ${status}`)
     this.name = 'ErrorApi'
     this.status = status
     this.detalle = detalle
     this.traceId = traceId
+    this.cuerpo = cuerpo
   }
 }
 

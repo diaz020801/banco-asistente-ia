@@ -137,7 +137,12 @@ describe('posición consolidada (F-03)', () => {
       within(accesos)
         .getAllByRole('link')
         .map((a) => a.textContent),
-    ).toEqual(['credit_cardMis tarjetas', 'smart_toyAsistente IA', 'fingerprintHuella y seguridad'])
+    ).toEqual([
+      'sync_altTransferir',
+      'smart_toyAsistente IA',
+      'credit_card_offBloquear tarjeta',
+      'fingerprintHuella y seguridad',
+    ])
   })
 
   it('el detalle de una cuenta compacta se abre al tocarla', async () => {

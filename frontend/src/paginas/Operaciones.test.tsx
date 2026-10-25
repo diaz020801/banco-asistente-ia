@@ -18,7 +18,10 @@ describe('Operaciones: mis tarjetas', () => {
     expect(screen.getByLabelText('Tarjeta terminada en 1234')).toBeInTheDocument()
     expect(await screen.findByText('Cuenta Simple Soles')).toBeInTheDocument()
     expect(screen.getByText('Activa')).toBeInTheDocument()
-    expect(screen.getByText('Bloqueo temporal')).toBeInTheDocument()
+    // El chip del estado (el botón "Bloqueo temporal" de la otra tarjeta tiene otro nombre accesible).
+    expect(
+      screen.getAllByText('Bloqueo temporal').filter((e) => e.closest('button') === null),
+    ).toHaveLength(1)
   })
 
   it('tarjeta bloqueada', async () => {

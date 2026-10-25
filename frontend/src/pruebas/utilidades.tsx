@@ -10,7 +10,10 @@ import { TOKEN } from './mocks/manejadores'
 export function renderizarRuta(ruta: string, estado?: unknown) {
   const consultas = crearClienteConsultas()
   consultas.setDefaultOptions({ queries: { retry: false }, mutations: { retry: false } })
-  const router = createMemoryRouter(rutas, { initialEntries: [{ pathname: ruta, state: estado }] })
+  const { pathname, search } = new URL(ruta, 'http://app')
+  const router = createMemoryRouter(rutas, {
+    initialEntries: [{ pathname, search, state: estado }],
+  })
   const resultado = render(
     <QueryClientProvider client={consultas}>
       <RouterProvider router={router} />

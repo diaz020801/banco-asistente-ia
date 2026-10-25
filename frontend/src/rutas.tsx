@@ -6,6 +6,7 @@ import { Inicio } from './paginas/inicio/Inicio'
 import { PaginaIngreso } from './paginas/ingreso/PaginaIngreso'
 import { Operaciones } from './paginas/Operaciones'
 import { Seguridad } from './paginas/Seguridad'
+import { Transferir } from './paginas/transferir/Transferir'
 import { RutaProtegida } from './sesion/RutaProtegida'
 
 export const rutas: RouteObject[] = [
@@ -16,6 +17,7 @@ export const rutas: RouteObject[] = [
       { path: '/inicio', element: <Inicio /> },
       { path: '/cuentas/:idCuenta', element: <CuentaDetalle /> },
       { path: '/operaciones', element: <Operaciones /> },
+      { path: '/transferir', element: <Transferir /> },
       { path: '/asistente', element: <Asistente /> },
       { path: '/seguridad', element: <Seguridad /> },
     ],

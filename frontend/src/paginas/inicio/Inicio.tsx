@@ -105,8 +105,9 @@ function BannerAsistente() {
 }
 
 const ACCESOS = [
-  { a: '/operaciones', etiqueta: 'Mis tarjetas', icono: 'credit_card' },
+  { a: '/transferir', etiqueta: 'Transferir', icono: 'sync_alt' },
   { a: '/asistente', etiqueta: 'Asistente IA', icono: 'smart_toy', destacado: true },
+  { a: '/operaciones', etiqueta: 'Bloquear tarjeta', icono: 'credit_card_off' },
   { a: '/seguridad', etiqueta: 'Huella y seguridad', icono: 'fingerprint' },
 ]
 
@@ -116,7 +117,7 @@ function AccesosRapidos() {
       <h2 id="titulo-accesos" className="px-1 text-label-md text-on-surface-variant">
         Operaciones frecuentes
       </h2>
-      <ul className="grid grid-cols-3 gap-3">
+      <ul className="grid grid-cols-4 gap-2">
         {ACCESOS.map((a) => (
           <li key={a.a}>
             <Link to={a.a} className="flex flex-col items-center gap-1.5 text-center">

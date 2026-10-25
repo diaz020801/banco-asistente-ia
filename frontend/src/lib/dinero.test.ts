@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest'
-import { esMontoValido, formatearMonto, partesDelMonto } from './dinero'
+import {
+  aCentimos,
+  deCentimos,
+  esMontoValido,
+  formatearMonto,
+  normalizarMonto,
+  partesDelMonto,
+  restarMontos,
+} from './dinero'
 
 describe('formatearMonto', () => {
   it.each([
@@ -34,5 +42,31 @@ describe('esMontoValido', () => {
     ['', false],
   ])('%j → %s', (texto, esperado) => {
     expect(esMontoValido(texto)).toBe(esperado)
+  })
+})
+
+describe('montos en céntimos (BigInt)', () => {
+  it.each([
+    ['10', 1000n],
+    ['10.5', 1050n],
+    ['0.01', 1n],
+    ['-3.20', -320n],
+  ] as const)('%s → %s céntimos', (texto, centimos) => {
+    expect(aCentimos(texto)).toBe(centimos)
+  })
+
+  it('vuelve a texto con 2 decimales', () => {
+    expect(deCentimos(1050n)).toBe('10.50')
+    expect(deCentimos(-5n)).toBe('-0.05')
+    expect(normalizarMonto('50')).toBe('50.00')
+  })
+
+  it('resta exacta (0.30 - 0.10 = 0.20, sin errores de coma flotante)', () => {
+    expect(restarMontos('0.30', '0.10')).toBe('0.20')
+    expect(restarMontos('4850.75', '850.75')).toBe('4000.00')
+  })
+
+  it('rechaza textos inválidos', () => {
+    expect(() => aCentimos('1,000')).toThrow('Monto inválido')
   })
 })

@@ -11,6 +11,7 @@ import type {
   Tarjeta,
   TecladoSalida,
   TokenSalida,
+  TransferenciaSalida,
 } from '../../api/tipos'
 import { API_URL } from '../../config'
 
@@ -120,6 +121,18 @@ export const TARJETAS: Tarjeta[] = [
   { id_tarjeta: 't-2', id_cuenta: 'c-usd', ultimos4: '1234', estado: 'bloqueo_temporal' },
 ]
 
+export const CCI_ANA = '00219311223344012012'
+
+export const TRANSFERENCIA: TransferenciaSalida = {
+  id_transferencia: '9d1e2f3a-4b5c-4d6e-8f90-a1b2c3d4e5f6',
+  estado: 'completada',
+  monto: '10.00',
+  moneda: 'PEN',
+  titular_destino: 'Ana M*** R***',
+  saldo_resultante: '4840.75',
+  fecha: '2026-10-24T20:00:00Z',
+}
+
 export const manejadores = [
   http.get(api('/health'), () => HttpResponse.json({ ok: true })),
   http.get(api('/auth/teclado'), () => HttpResponse.json(TECLADO)),
@@ -132,6 +145,19 @@ export const manejadores = [
   http.post(api('/auth/logout'), () => new HttpResponse(null, { status: 204 })),
   http.get(api('/tarjetas'), () => HttpResponse.json(TARJETAS)),
   http.get(api('/cuentas'), () => HttpResponse.json(POSICION)),
+  http.post(api('/tarjetas/:id/bloqueo'), async ({ params, request }) => {
+    const { tipo } = (await request.json()) as { tipo: Tarjeta['estado'] }
+    const tarjeta = TARJETAS.find((t) => t.id_tarjeta === params.id)
+    if (!tarjeta) return HttpResponse.json({ detail: 'Tarjeta no encontrada' }, { status: 404 })
+    return HttpResponse.json({ ...tarjeta, estado: tipo })
+  }),
+  http.get(api('/transferencias/titular'), ({ request }) => {
+    const cci = new URL(request.url).searchParams.get('cci')
+    if (cci !== CCI_ANA)
+      return HttpResponse.json({ detail: 'Cuenta no encontrada' }, { status: 404 })
+    return HttpResponse.json({ cci, titular: 'Ana M*** R***' })
+  }),
+  http.post(api('/transferencias'), () => HttpResponse.json(TRANSFERENCIA, { status: 201 })),
   http.get(api('/cuentas/:id/movimientos'), ({ params, request }) => {
     const limite = Number(new URL(request.url).searchParams.get('limite') ?? 20)
     const lista = MOVIMIENTOS[params.id as string]
