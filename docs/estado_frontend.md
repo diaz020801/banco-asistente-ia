@@ -7,7 +7,7 @@ Traspaso al 24/10/2026. Para retomar el trabajo en una sesión nueva de Claude o
 - Carpeta `frontend/`, rama **`feature/BAI-100-frontend`** (subida a GitHub). **No integrar en
   `develop`**: otro compañero hace un frontend en paralelo y al final se elige uno.
 - **No cambiar el backend** desde el frontend: si hace falta algo, avisar primero.
-- Avance: **fases 0 a 8 de 10 terminadas (~90 %)**. 303 pruebas (Vitest + MSW) + 13 e2e (Playwright) + humo real, 99,5 % de líneas,
+- Avance: **fases 0 a 9: falta solo el recorrido manual del APK en el celular (~95 %)**. 303 pruebas (Vitest + MSW) + 13 e2e (Playwright) + humo real, 99,5 % de líneas,
   oxlint + Prettier + `tsc` sin errores. Cada fase se probó también contra el backend real.
 
 | Fase | Contenido | Estado |
@@ -21,7 +21,7 @@ Traspaso al 24/10/2026. Para retomar el trabajo en una sesión nueva de Claude o
 | 6 | F-04: chat con SSE (`fetch` + `ReadableStream`), acciones, derivación, fuentes | ✅ |
 | 7 | F-08: panel del asesor (`/asesor`, sesión + `X-Asesor-Key`) | ✅ |
 | 8 | F-10: Playwright (MSW + humo contra backend real) + axe; evidencias en `docs/evidencias/` | ✅ |
-| 9 | F-09: Capacitor Android, CA de Caddy, APK firmado, prueba en el celular con scrcpy | **siguiente** |
+| 9 | F-09: Capacitor Android, CA de Caddy, APK firmado, prueba en el celular con scrcpy | APK listo e instalado; **falta el recorrido manual** |
 
 F-11 (k6) ya está hecho por el backend en `qa/k6/`.
 
@@ -80,21 +80,32 @@ Clientes de `docs/guia_backend_local.md` (clave `123456`). Estado de la base de 
 - Carlos y Ana: sin TOTP (el primer ingreso muestra el QR).
 - Tres claves o códigos errados bloquean la cuenta 30 min.
 
-## 6. Qué sigue: fase 9 (F-09, APK de Android)
+## 6. APK de Android (fase 9)
 
-1. Capacitor 8 (`@capacitor/core` ya está): `@capacitor/cli` + `@capacitor/android`, `npx cap init`
-   (appId tipo `pe.unamad.bancoamazonico`), `npx cap add android`. Revisar si pide **JDK 21** (la
-   laptop tiene JDK 17).
-2. `VITE_API_URL=https://localhost:8443/api/v1` en el build del APK (es el valor por defecto en
-   producción, `src/config.ts`).
-3. CA de Caddy: `infra\caddy_root.crt` (lo exporta `infra\demo.ps1`) → `android/app/src/main/res/raw/`
-   + `network_security_config.xml` + `android:networkSecurityConfig` (sección 7 de `guia_frontend.md`).
-4. Plugin de huella `@capgo/capacitor-native-biometric`: `npx cap sync`, permiso
-   `USE_BIOMETRIC`, probar en el Redmi que `setData`/`getSecureData` con BIOMETRY_CURRENT_SET pide la
-   huella de verdad (es lo único que no se pudo probar en el navegador).
-5. Ícono de la app, APK firmado (keystore fuera del repo: `*.jks` ya está en `.gitignore`), instalar
-   con `adb install`, `adb reverse tcp:8443 tcp:8443` y ensayo con scrcpy (`infra\demo.ps1 -Scrcpy`).
-6. Bundle de 512 kB: cargar las pantallas bajo demanda (`lazy` de React Router).
+```powershell
+.\infra\demo.ps1 -Scrcpy           # Docker + Caddy (TLS 1.3) + Ollama + CA + adb reverse + scrcpy
+cd frontend
+npm run apk -- --instalar          # build web → cap sync → APK firmado → adb install + adb reverse
+```
+
+- **JDK 21** (Capacitor 8 compila con Java 21): Temurin 21 portable en
+  `C:\Users\USUARIO\.jdks\jdk-21.0.12.1+1` (checksum oficial verificado). `npm run apk` lo usa solo
+  para Gradle (o `JAVA_HOME_21`); el `JAVA_HOME` del sistema sigue en el JDK 17.
+- **Firma:** keystore y claves fuera del repo en `C:\Users\USUARIO\.banco-amazonico\`
+  (`banco-amazonico.jks` + `firma.properties`). Sin ellos el APK sale sin firmar. **No perder ese
+  keystore**: un APK firmado con otra clave no se instala encima del anterior.
+- **CA de Caddy:** `npm run apk` copia `infra\caddy_root.crt` a `res/raw` (no se sube);
+  `network_security_config.xml` la acepta solo para `localhost`. Si se borra el volumen
+  `caddy_datos`, exportar la CA de nuevo (`demo.ps1`) y recompilar.
+- **MIUI (Redmi):** el celular debe estar **desbloqueado** al instalar ("Instalar vía USB" activo).
+  MIUI bloquea los toques simulados por `adb` (`INJECT_EVENTS`): el recorrido se hace a mano o con
+  scrcpy.
+- Verificado: APK firmado, `targetSdk 36`, permisos `USE_BIOMETRIC`, CA y `networkSecurityConfig`
+  dentro; en el Redmi la app abre y carga el teclado aleatorio del backend por
+  `https://localhost:8443` (TLS 1.3 con la CA de Caddy, de punta a punta por USB).
+- Pendiente: recorrido manual en el celular (login con TOTP, inicio, transferencia, chat) y ver qué
+  informa el plugin de huella (el lector del Redmi podría no funcionar: entonces la app ofrece solo
+  TOTP). Bundle de 512 kB: carga bajo demanda de pantallas (opcional).
 
 Fase 8 (hecha): `npm run e2e` (13 pruebas en Chrome modo Pixel 7 con MSW en el navegador; el worker
 se quita del build), `npm run e2e:real` (humo contra el backend real; se omite sin las variables
@@ -139,6 +150,6 @@ corriendo (`develop` no tiene `frontend/` y Vite pierde el CSS); reiniciar Vite 
 ## 7. Para una sesión nueva con Claude
 
 Empezar con: *"Lee CLAUDE.md, docs/estado_frontend.md y docs/guia_frontend.md. Seguimos con la
-fase 9 del frontend en la rama feature/BAI-100-frontend."* Para el detalle visual, las pantallas
+prueba del APK (fase 9) en la rama feature/BAI-100-frontend."* Para el detalle visual, las pantallas
 de `docs/stitch_asistente_virtual_bancario_ia/`. La conversación original se puede reabrir con
 `claude --resume`.
