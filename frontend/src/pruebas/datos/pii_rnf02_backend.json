@@ -1,0 +1,1248 @@
+{
+  "origen": "backend/tests/rnf/test_rnf02_pii.py, generar_mensajes() con SEMILLA = 2026 (exportado el 24/10/2026). Datos ficticios generados al azar.",
+  "mensajes": [
+    {
+      "texto": "Hola, mi DNI es 98139986. ¿Qué requisitos piden para un préstamo personal?",
+      "datos": [["DNI", "98139986"]]
+    },
+    {
+      "texto": "el CCI es 409.114.17075364.556.815, mi correo es jorge.diaz295@unamad.edu.pe, mi cuenta es 193-39405576-1-79 — ¿cuál es la tasa del plazo fijo a 180 días?",
+      "datos": [
+        ["CCI", "409.114.17075364.556.815"],
+        ["CORREO", "jorge.diaz295@unamad.edu.pe"],
+        ["CUENTA", "193-39405576-1-79"]
+      ]
+    },
+    {
+      "texto": "Tengo una consulta, mi tarjeta es 4997.6846.9788.0936, mi cuenta es 193-18196727-3-27, mi DNI es 94.864.887, ¿me pueden ayudar con algo raro?",
+      "datos": [
+        ["TARJETA", "4997.6846.9788.0936"],
+        ["CUENTA", "193-18196727-3-27"],
+        ["DNI", "94.864.887"]
+      ]
+    },
+    {
+      "texto": "Les escribo porque mi cuenta es 193-54002978-7-63, mi cuenta es 193-87876804-5-81 y no sé qué hacer",
+      "datos": [
+        ["CUENTA", "193-54002978-7-63"],
+        ["CUENTA", "193-87876804-5-81"]
+      ]
+    },
+    {
+      "texto": "¿Qué horario tienen las agencias? Por si acaso mi correo es rosa991@hotmail.com, mi celular es 51981.475.136",
+      "datos": [
+        ["CORREO", "rosa991@hotmail.com"],
+        ["TELEFONO", "51981.475.136"]
+      ]
+    },
+    {
+      "texto": "Hola, mi celular es 920.798.193. ¿Qué requisitos piden para un préstamo personal?",
+      "datos": [["TELEFONO", "920.798.193"]]
+    },
+    {
+      "texto": "mi DNI es 18452059 — ¿cuál es la tasa del plazo fijo a 180 días?",
+      "datos": [["DNI", "18452059"]]
+    },
+    {
+      "texto": "Tengo una consulta, el CCI es 892 984 16229486 628 360, mi cuenta es 193-71055008-7-64, el CCI es 617.799.22983695.793.186, ¿me pueden ayudar con algo raro?",
+      "datos": [
+        ["CCI", "892 984 16229486 628 360"],
+        ["CUENTA", "193-71055008-7-64"],
+        ["CCI", "617.799.22983695.793.186"]
+      ]
+    },
+    {
+      "texto": "Les escribo porque mi tarjeta es 4308 0737 0283 8226 y no sé qué hacer",
+      "datos": [["TARJETA", "4308 0737 0283 8226"]]
+    },
+    {
+      "texto": "¿Qué horario tienen las agencias? Por si acaso mi cuenta es 193-78616425-2-57, el CCI es 747.258.77188413.301.756, mi cuenta es 193-15258983-1-58",
+      "datos": [
+        ["CUENTA", "193-78616425-2-57"],
+        ["CCI", "747.258.77188413.301.756"],
+        ["CUENTA", "193-15258983-1-58"]
+      ]
+    },
+    {
+      "texto": "Hola, mi correo es jorge.diaz687@unamad.edu.pe, mi celular es 951 621 052, el CCI es 95491452441064600130. ¿Qué requisitos piden para un préstamo personal?",
+      "datos": [
+        ["CORREO", "jorge.diaz687@unamad.edu.pe"],
+        ["TELEFONO", "951 621 052"],
+        ["CCI", "95491452441064600130"]
+      ]
+    },
+    {
+      "texto": "mi celular es 51999557990, mi DNI es 69.397.615 — ¿cuál es la tasa del plazo fijo a 180 días?",
+      "datos": [
+        ["TELEFONO", "51999557990"],
+        ["DNI", "69.397.615"]
+      ]
+    },
+    {
+      "texto": "Tengo una consulta, mi DNI es 55.060.454, mi celular es +51 975908538, mi tarjeta es 4229110285940692, ¿me pueden ayudar con algo raro?",
+      "datos": [
+        ["DNI", "55.060.454"],
+        ["TELEFONO", "+51 975908538"],
+        ["TARJETA", "4229110285940692"]
+      ]
+    },
+    {
+      "texto": "Les escribo porque el CCI es 766-363-22808864-230-048 y no sé qué hacer",
+      "datos": [["CCI", "766-363-22808864-230-048"]]
+    },
+    {
+      "texto": "¿Qué horario tienen las agencias? Por si acaso mi tarjeta es 4629-1280-8458-5001, mi cuenta es 193-80382653-8-55",
+      "datos": [
+        ["TARJETA", "4629-1280-8458-5001"],
+        ["CUENTA", "193-80382653-8-55"]
+      ]
+    },
+    {
+      "texto": "Hola, mi cuenta es 193-67787943-2-72. ¿Qué requisitos piden para un préstamo personal?",
+      "datos": [["CUENTA", "193-67787943-2-72"]]
+    },
+    {
+      "texto": "mi correo es jorge.diaz815@example.com, mi DNI es 31458421 — ¿cuál es la tasa del plazo fijo a 180 días?",
+      "datos": [
+        ["CORREO", "jorge.diaz815@example.com"],
+        ["DNI", "31458421"]
+      ]
+    },
+    {
+      "texto": "Tengo una consulta, mi celular es 51959 066 882, ¿me pueden ayudar con algo raro?",
+      "datos": [["TELEFONO", "51959 066 882"]]
+    },
+    {
+      "texto": "Les escribo porque mi DNI es 75 844 093, mi DNI es 54 845 263, mi celular es 51986582802 y no sé qué hacer",
+      "datos": [
+        ["DNI", "75 844 093"],
+        ["DNI", "54 845 263"],
+        ["TELEFONO", "51986582802"]
+      ]
+    },
+    {
+      "texto": "¿Qué horario tienen las agencias? Por si acaso el CCI es 301 805 15438299 321 571, mi correo es rosa632@unamad.edu.pe",
+      "datos": [
+        ["CCI", "301 805 15438299 321 571"],
+        ["CORREO", "rosa632@unamad.edu.pe"]
+      ]
+    },
+    {
+      "texto": "Hola, mi tarjeta es 4677188357951117, mi celular es +51 953.256.885. ¿Qué requisitos piden para un préstamo personal?",
+      "datos": [
+        ["TARJETA", "4677188357951117"],
+        ["TELEFONO", "+51 953.256.885"]
+      ]
+    },
+    {
+      "texto": "mi cuenta es 193-75237355-6-73, mi celular es +51 936 451 547 — ¿cuál es la tasa del plazo fijo a 180 días?",
+      "datos": [
+        ["CUENTA", "193-75237355-6-73"],
+        ["TELEFONO", "+51 936 451 547"]
+      ]
+    },
+    {
+      "texto": "Tengo una consulta, mi correo es ana.maria996@unamad.edu.pe, el CCI es 914 497 66085651 788 365, ¿me pueden ayudar con algo raro?",
+      "datos": [
+        ["CORREO", "ana.maria996@unamad.edu.pe"],
+        ["CCI", "914 497 66085651 788 365"]
+      ]
+    },
+    {
+      "texto": "Les escribo porque mi celular es 51930.484.259, mi tarjeta es 4875.0031.4503.7840, mi DNI es 28380125 y no sé qué hacer",
+      "datos": [
+        ["TELEFONO", "51930.484.259"],
+        ["TARJETA", "4875.0031.4503.7840"],
+        ["DNI", "28380125"]
+      ]
+    },
+    {
+      "texto": "¿Qué horario tienen las agencias? Por si acaso mi DNI es 49.241.968",
+      "datos": [["DNI", "49.241.968"]]
+    },
+    {
+      "texto": "Hola, el CCI es 204 602 88375555 974 754, mi correo es rosa23@hotmail.com, mi celular es +51 957.354.864. ¿Qué requisitos piden para un préstamo personal?",
+      "datos": [
+        ["CCI", "204 602 88375555 974 754"],
+        ["CORREO", "rosa23@hotmail.com"],
+        ["TELEFONO", "+51 957.354.864"]
+      ]
+    },
+    {
+      "texto": "mi tarjeta es 4718847918895755 — ¿cuál es la tasa del plazo fijo a 180 días?",
+      "datos": [["TARJETA", "4718847918895755"]]
+    },
+    {
+      "texto": "Tengo una consulta, mi cuenta es 193-28248861-9-40, mi tarjeta es 4436.8828.3472.8559, mi celular es 51993.298.222, ¿me pueden ayudar con algo raro?",
+      "datos": [
+        ["CUENTA", "193-28248861-9-40"],
+        ["TARJETA", "4436.8828.3472.8559"],
+        ["TELEFONO", "51993.298.222"]
+      ]
+    },
+    {
+      "texto": "Les escribo porque mi correo es luis_h964@unamad.edu.pe, mi correo es ana.maria987@unamad.edu.pe, mi DNI es 37220226 y no sé qué hacer",
+      "datos": [
+        ["CORREO", "luis_h964@unamad.edu.pe"],
+        ["CORREO", "ana.maria987@unamad.edu.pe"],
+        ["DNI", "37220226"]
+      ]
+    },
+    {
+      "texto": "¿Qué horario tienen las agencias? Por si acaso mi celular es +51 948581762, mi correo es ana.maria483@gmail.com, mi cuenta es 193-11594502-8-41",
+      "datos": [
+        ["TELEFONO", "+51 948581762"],
+        ["CORREO", "ana.maria483@gmail.com"],
+        ["CUENTA", "193-11594502-8-41"]
+      ]
+    },
+    {
+      "texto": "Hola, mi DNI es 42.337.352, mi celular es 51977.534.789. ¿Qué requisitos piden para un préstamo personal?",
+      "datos": [
+        ["DNI", "42.337.352"],
+        ["TELEFONO", "51977.534.789"]
+      ]
+    },
+    {
+      "texto": "el CCI es 411 592 12363608 244 560, mi DNI es 97.457.212 — ¿cuál es la tasa del plazo fijo a 180 días?",
+      "datos": [
+        ["CCI", "411 592 12363608 244 560"],
+        ["DNI", "97.457.212"]
+      ]
+    },
+    {
+      "texto": "Tengo una consulta, mi tarjeta es 4799.0854.1775.8883, el CCI es 54019018791697978025, mi tarjeta es 4116 1284 0019 8158, ¿me pueden ayudar con algo raro?",
+      "datos": [
+        ["TARJETA", "4799.0854.1775.8883"],
+        ["CCI", "54019018791697978025"],
+        ["TARJETA", "4116 1284 0019 8158"]
+      ]
+    },
+    {
+      "texto": "Les escribo porque mi cuenta es 193-45736385-6-17, el CCI es 373 197 96780736 087 243, mi tarjeta es 4569-0598-2819-5397 y no sé qué hacer",
+      "datos": [
+        ["CUENTA", "193-45736385-6-17"],
+        ["CCI", "373 197 96780736 087 243"],
+        ["TARJETA", "4569-0598-2819-5397"]
+      ]
+    },
+    {
+      "texto": "¿Qué horario tienen las agencias? Por si acaso mi correo es rosa828@example.com",
+      "datos": [["CORREO", "rosa828@example.com"]]
+    },
+    {
+      "texto": "Hola, mi celular es +51 970330428. ¿Qué requisitos piden para un préstamo personal?",
+      "datos": [["TELEFONO", "+51 970330428"]]
+    },
+    {
+      "texto": "mi DNI es 52038178, mi tarjeta es 4678037041214300 — ¿cuál es la tasa del plazo fijo a 180 días?",
+      "datos": [
+        ["DNI", "52038178"],
+        ["TARJETA", "4678037041214300"]
+      ]
+    },
+    {
+      "texto": "Tengo una consulta, el CCI es 84182889837085386713, mi correo es carlos396@example.com, ¿me pueden ayudar con algo raro?",
+      "datos": [
+        ["CCI", "84182889837085386713"],
+        ["CORREO", "carlos396@example.com"]
+      ]
+    },
+    {
+      "texto": "Les escribo porque mi tarjeta es 4332 8385 6427 1058, mi DNI es 39837252, mi cuenta es 193-91206176-9-68 y no sé qué hacer",
+      "datos": [
+        ["TARJETA", "4332 8385 6427 1058"],
+        ["DNI", "39837252"],
+        ["CUENTA", "193-91206176-9-68"]
+      ]
+    },
+    {
+      "texto": "¿Qué horario tienen las agencias? Por si acaso mi cuenta es 193-53163499-9-34, mi DNI es 15279137",
+      "datos": [
+        ["CUENTA", "193-53163499-9-34"],
+        ["DNI", "15279137"]
+      ]
+    },
+    {
+      "texto": "Hola, mi correo es carlos131@gmail.com. ¿Qué requisitos piden para un préstamo personal?",
+      "datos": [["CORREO", "carlos131@gmail.com"]]
+    },
+    {
+      "texto": "mi celular es 974-079-426 — ¿cuál es la tasa del plazo fijo a 180 días?",
+      "datos": [["TELEFONO", "974-079-426"]]
+    },
+    {
+      "texto": "Tengo una consulta, mi DNI es 21.357.164, mi celular es +51 954.796.745, mi DNI es 29 803 346, ¿me pueden ayudar con algo raro?",
+      "datos": [
+        ["DNI", "21.357.164"],
+        ["TELEFONO", "+51 954.796.745"],
+        ["DNI", "29 803 346"]
+      ]
+    },
+    {
+      "texto": "Les escribo porque el CCI es 313-629-58639848-864-573 y no sé qué hacer",
+      "datos": [["CCI", "313-629-58639848-864-573"]]
+    },
+    {
+      "texto": "¿Qué horario tienen las agencias? Por si acaso mi tarjeta es 4193-4269-2767-0949",
+      "datos": [["TARJETA", "4193-4269-2767-0949"]]
+    },
+    {
+      "texto": "Hola, mi cuenta es 193-94638849-8-65, mi DNI es 93.068.669, mi correo es ana.maria365@example.com. ¿Qué requisitos piden para un préstamo personal?",
+      "datos": [
+        ["CUENTA", "193-94638849-8-65"],
+        ["DNI", "93.068.669"],
+        ["CORREO", "ana.maria365@example.com"]
+      ]
+    },
+    {
+      "texto": "mi correo es ana.maria503@hotmail.com, mi DNI es 82.683.508, mi celular es 923617958 — ¿cuál es la tasa del plazo fijo a 180 días?",
+      "datos": [
+        ["CORREO", "ana.maria503@hotmail.com"],
+        ["DNI", "82.683.508"],
+        ["TELEFONO", "923617958"]
+      ]
+    },
+    {
+      "texto": "Tengo una consulta, mi celular es +51 950 115 276, mi DNI es 23875921, mi cuenta es 193-63277186-2-20, ¿me pueden ayudar con algo raro?",
+      "datos": [
+        ["TELEFONO", "+51 950 115 276"],
+        ["DNI", "23875921"],
+        ["CUENTA", "193-63277186-2-20"]
+      ]
+    },
+    {
+      "texto": "Les escribo porque mi DNI es 87077510, mi cuenta es 193-36148836-1-62, mi celular es 954613516 y no sé qué hacer",
+      "datos": [
+        ["DNI", "87077510"],
+        ["CUENTA", "193-36148836-1-62"],
+        ["TELEFONO", "954613516"]
+      ]
+    },
+    {
+      "texto": "¿Qué horario tienen las agencias? Por si acaso el CCI es 669-943-98286408-948-746, mi DNI es 49725844, mi correo es carlos2@hotmail.com",
+      "datos": [
+        ["CCI", "669-943-98286408-948-746"],
+        ["DNI", "49725844"],
+        ["CORREO", "carlos2@hotmail.com"]
+      ]
+    },
+    {
+      "texto": "Hola, mi tarjeta es 4615-6697-9615-6793. ¿Qué requisitos piden para un préstamo personal?",
+      "datos": [["TARJETA", "4615-6697-9615-6793"]]
+    },
+    {
+      "texto": "mi cuenta es 193-60565470-5-77, mi correo es jorge.diaz885@gmail.com — ¿cuál es la tasa del plazo fijo a 180 días?",
+      "datos": [
+        ["CUENTA", "193-60565470-5-77"],
+        ["CORREO", "jorge.diaz885@gmail.com"]
+      ]
+    },
+    {
+      "texto": "Tengo una consulta, mi correo es carlos443@unamad.edu.pe, mi tarjeta es 4744-0330-1320-5988, mi correo es carlos297@gmail.com, ¿me pueden ayudar con algo raro?",
+      "datos": [
+        ["CORREO", "carlos443@unamad.edu.pe"],
+        ["TARJETA", "4744-0330-1320-5988"],
+        ["CORREO", "carlos297@gmail.com"]
+      ]
+    },
+    {
+      "texto": "Les escribo porque mi celular es +51 941111960 y no sé qué hacer",
+      "datos": [["TELEFONO", "+51 941111960"]]
+    },
+    {
+      "texto": "¿Qué horario tienen las agencias? Por si acaso mi DNI es 90.465.873",
+      "datos": [["DNI", "90.465.873"]]
+    },
+    {
+      "texto": "Hola, el CCI es 524.829.60179677.204.126. ¿Qué requisitos piden para un préstamo personal?",
+      "datos": [["CCI", "524.829.60179677.204.126"]]
+    },
+    {
+      "texto": "mi tarjeta es 4889-2352-4013-7612 — ¿cuál es la tasa del plazo fijo a 180 días?",
+      "datos": [["TARJETA", "4889-2352-4013-7612"]]
+    },
+    {
+      "texto": "Tengo una consulta, mi cuenta es 193-15914833-5-51, mi cuenta es 193-98181378-5-32, ¿me pueden ayudar con algo raro?",
+      "datos": [
+        ["CUENTA", "193-15914833-5-51"],
+        ["CUENTA", "193-98181378-5-32"]
+      ]
+    },
+    {
+      "texto": "Les escribo porque mi correo es jorge.diaz700@unamad.edu.pe y no sé qué hacer",
+      "datos": [["CORREO", "jorge.diaz700@unamad.edu.pe"]]
+    },
+    {
+      "texto": "¿Qué horario tienen las agencias? Por si acaso mi celular es +51 985.332.571",
+      "datos": [["TELEFONO", "+51 985.332.571"]]
+    },
+    {
+      "texto": "Hola, mi DNI es 90853470, mi correo es ana.maria466@unamad.edu.pe, el CCI es 234.146.17544201.461.338. ¿Qué requisitos piden para un préstamo personal?",
+      "datos": [
+        ["DNI", "90853470"],
+        ["CORREO", "ana.maria466@unamad.edu.pe"],
+        ["CCI", "234.146.17544201.461.338"]
+      ]
+    },
+    {
+      "texto": "el CCI es 63051478658930597760 — ¿cuál es la tasa del plazo fijo a 180 días?",
+      "datos": [["CCI", "63051478658930597760"]]
+    },
+    {
+      "texto": "Tengo una consulta, mi tarjeta es 4484-8856-8106-7097, mi celular es +51 937615141, mi tarjeta es 4733 4370 1087 5268, ¿me pueden ayudar con algo raro?",
+      "datos": [
+        ["TARJETA", "4484-8856-8106-7097"],
+        ["TELEFONO", "+51 937615141"],
+        ["TARJETA", "4733 4370 1087 5268"]
+      ]
+    },
+    {
+      "texto": "Les escribo porque mi cuenta es 193-34646686-3-26, el CCI es 639.899.74535813.421.723, mi celular es +51 977 704 410 y no sé qué hacer",
+      "datos": [
+        ["CUENTA", "193-34646686-3-26"],
+        ["CCI", "639.899.74535813.421.723"],
+        ["TELEFONO", "+51 977 704 410"]
+      ]
+    },
+    {
+      "texto": "¿Qué horario tienen las agencias? Por si acaso mi correo es carlos911@example.com, mi cuenta es 193-66114108-2-45",
+      "datos": [
+        ["CORREO", "carlos911@example.com"],
+        ["CUENTA", "193-66114108-2-45"]
+      ]
+    },
+    {
+      "texto": "Hola, mi celular es 51950-429-474, mi tarjeta es 4918.2446.0261.9568, el CCI es 90100052007009170392. ¿Qué requisitos piden para un préstamo personal?",
+      "datos": [
+        ["TELEFONO", "51950-429-474"],
+        ["TARJETA", "4918.2446.0261.9568"],
+        ["CCI", "90100052007009170392"]
+      ]
+    },
+    {
+      "texto": "mi DNI es 15 703 048, el CCI es 881.661.14635110.203.830 — ¿cuál es la tasa del plazo fijo a 180 días?",
+      "datos": [
+        ["DNI", "15 703 048"],
+        ["CCI", "881.661.14635110.203.830"]
+      ]
+    },
+    {
+      "texto": "Tengo una consulta, el CCI es 130-042-63716715-529-301, ¿me pueden ayudar con algo raro?",
+      "datos": [["CCI", "130-042-63716715-529-301"]]
+    },
+    {
+      "texto": "Les escribo porque mi tarjeta es 4808.1297.7057.9293 y no sé qué hacer",
+      "datos": [["TARJETA", "4808.1297.7057.9293"]]
+    },
+    {
+      "texto": "¿Qué horario tienen las agencias? Por si acaso mi cuenta es 193-91337027-1-96, mi correo es luis_h139@gmail.com, el CCI es 57067554850663516768",
+      "datos": [
+        ["CUENTA", "193-91337027-1-96"],
+        ["CORREO", "luis_h139@gmail.com"],
+        ["CCI", "57067554850663516768"]
+      ]
+    },
+    {
+      "texto": "Hola, mi correo es jorge.diaz201@example.com. ¿Qué requisitos piden para un préstamo personal?",
+      "datos": [["CORREO", "jorge.diaz201@example.com"]]
+    },
+    {
+      "texto": "mi celular es 951726436, mi correo es ana.maria587@hotmail.com — ¿cuál es la tasa del plazo fijo a 180 días?",
+      "datos": [
+        ["TELEFONO", "951726436"],
+        ["CORREO", "ana.maria587@hotmail.com"]
+      ]
+    },
+    {
+      "texto": "Tengo una consulta, mi DNI es 18 242 204, ¿me pueden ayudar con algo raro?",
+      "datos": [["DNI", "18 242 204"]]
+    },
+    {
+      "texto": "Les escribo porque el CCI es 383.709.50601889.870.415 y no sé qué hacer",
+      "datos": [["CCI", "383.709.50601889.870.415"]]
+    },
+    {
+      "texto": "¿Qué horario tienen las agencias? Por si acaso mi tarjeta es 4901.3325.2695.6379",
+      "datos": [["TARJETA", "4901.3325.2695.6379"]]
+    },
+    {
+      "texto": "Hola, mi cuenta es 193-18219612-1-48, el CCI es 707-002-23869695-343-274, mi cuenta es 193-65013510-0-73. ¿Qué requisitos piden para un préstamo personal?",
+      "datos": [
+        ["CUENTA", "193-18219612-1-48"],
+        ["CCI", "707-002-23869695-343-274"],
+        ["CUENTA", "193-65013510-0-73"]
+      ]
+    },
+    {
+      "texto": "mi correo es carlos174@gmail.com, mi cuenta es 193-43516585-0-96, mi DNI es 25431610 — ¿cuál es la tasa del plazo fijo a 180 días?",
+      "datos": [
+        ["CORREO", "carlos174@gmail.com"],
+        ["CUENTA", "193-43516585-0-96"],
+        ["DNI", "25431610"]
+      ]
+    },
+    {
+      "texto": "Tengo una consulta, mi celular es 935021520, ¿me pueden ayudar con algo raro?",
+      "datos": [["TELEFONO", "935021520"]]
+    },
+    {
+      "texto": "Les escribo porque mi DNI es 24829418, mi celular es +51 929 082 386 y no sé qué hacer",
+      "datos": [
+        ["DNI", "24829418"],
+        ["TELEFONO", "+51 929 082 386"]
+      ]
+    },
+    {
+      "texto": "¿Qué horario tienen las agencias? Por si acaso el CCI es 621 222 38637877 604 054, mi celular es +51 978 542 427, mi DNI es 51.297.447",
+      "datos": [
+        ["CCI", "621 222 38637877 604 054"],
+        ["TELEFONO", "+51 978 542 427"],
+        ["DNI", "51.297.447"]
+      ]
+    },
+    {
+      "texto": "Hola, mi tarjeta es 4571393605504968, mi cuenta es 193-80960564-3-43. ¿Qué requisitos piden para un préstamo personal?",
+      "datos": [
+        ["TARJETA", "4571393605504968"],
+        ["CUENTA", "193-80960564-3-43"]
+      ]
+    },
+    {
+      "texto": "mi cuenta es 193-78771099-6-54, mi cuenta es 193-79403720-5-78, mi correo es ana.maria399@example.com — ¿cuál es la tasa del plazo fijo a 180 días?",
+      "datos": [
+        ["CUENTA", "193-78771099-6-54"],
+        ["CUENTA", "193-79403720-5-78"],
+        ["CORREO", "ana.maria399@example.com"]
+      ]
+    },
+    {
+      "texto": "Tengo una consulta, mi correo es rosa363@example.com, mi DNI es 74807882, mi cuenta es 193-49622098-7-79, ¿me pueden ayudar con algo raro?",
+      "datos": [
+        ["CORREO", "rosa363@example.com"],
+        ["DNI", "74807882"],
+        ["CUENTA", "193-49622098-7-79"]
+      ]
+    },
+    {
+      "texto": "Les escribo porque mi celular es 920.098.976, el CCI es 12822070169298442782 y no sé qué hacer",
+      "datos": [
+        ["TELEFONO", "920.098.976"],
+        ["CCI", "12822070169298442782"]
+      ]
+    },
+    {
+      "texto": "¿Qué horario tienen las agencias? Por si acaso mi DNI es 34.431.774",
+      "datos": [["DNI", "34.431.774"]]
+    },
+    {
+      "texto": "Hola, el CCI es 423-167-77921415-344-796, mi cuenta es 193-35218990-3-42. ¿Qué requisitos piden para un préstamo personal?",
+      "datos": [
+        ["CCI", "423-167-77921415-344-796"],
+        ["CUENTA", "193-35218990-3-42"]
+      ]
+    },
+    {
+      "texto": "mi tarjeta es 4768 6922 7138 3125 — ¿cuál es la tasa del plazo fijo a 180 días?",
+      "datos": [["TARJETA", "4768 6922 7138 3125"]]
+    },
+    {
+      "texto": "Tengo una consulta, mi cuenta es 193-60295292-0-84, mi tarjeta es 4665 7983 7176 3456, mi cuenta es 193-70645011-4-69, ¿me pueden ayudar con algo raro?",
+      "datos": [
+        ["CUENTA", "193-60295292-0-84"],
+        ["TARJETA", "4665 7983 7176 3456"],
+        ["CUENTA", "193-70645011-4-69"]
+      ]
+    },
+    {
+      "texto": "Les escribo porque mi correo es jorge.diaz982@example.com, mi cuenta es 193-94500748-5-24 y no sé qué hacer",
+      "datos": [
+        ["CORREO", "jorge.diaz982@example.com"],
+        ["CUENTA", "193-94500748-5-24"]
+      ]
+    },
+    {
+      "texto": "¿Qué horario tienen las agencias? Por si acaso mi celular es 941560408, mi DNI es 88 195 961, mi celular es 911954446",
+      "datos": [
+        ["TELEFONO", "941560408"],
+        ["DNI", "88 195 961"],
+        ["TELEFONO", "911954446"]
+      ]
+    },
+    {
+      "texto": "Hola, mi DNI es 25753921. ¿Qué requisitos piden para un préstamo personal?",
+      "datos": [["DNI", "25753921"]]
+    },
+    {
+      "texto": "el CCI es 649 092 18890499 531 423 — ¿cuál es la tasa del plazo fijo a 180 días?",
+      "datos": [["CCI", "649 092 18890499 531 423"]]
+    },
+    {
+      "texto": "Tengo una consulta, mi tarjeta es 4469 7951 6854 2471, mi celular es +51 990-594-980, ¿me pueden ayudar con algo raro?",
+      "datos": [
+        ["TARJETA", "4469 7951 6854 2471"],
+        ["TELEFONO", "+51 990-594-980"]
+      ]
+    },
+    {
+      "texto": "Les escribo porque mi cuenta es 193-95625284-5-71, mi cuenta es 193-44056135-7-60, mi tarjeta es 4526.6981.4331.7913 y no sé qué hacer",
+      "datos": [
+        ["CUENTA", "193-95625284-5-71"],
+        ["CUENTA", "193-44056135-7-60"],
+        ["TARJETA", "4526.6981.4331.7913"]
+      ]
+    },
+    {
+      "texto": "¿Qué horario tienen las agencias? Por si acaso mi correo es rosa472@unamad.edu.pe, el CCI es 863.886.91804418.613.406",
+      "datos": [
+        ["CORREO", "rosa472@unamad.edu.pe"],
+        ["CCI", "863.886.91804418.613.406"]
+      ]
+    },
+    {
+      "texto": "Hola, mi celular es 924.395.461, mi celular es 51985678172, mi tarjeta es 4764-1220-2848-5258. ¿Qué requisitos piden para un préstamo personal?",
+      "datos": [
+        ["TELEFONO", "924.395.461"],
+        ["TELEFONO", "51985678172"],
+        ["TARJETA", "4764-1220-2848-5258"]
+      ]
+    },
+    {
+      "texto": "mi DNI es 89781768, mi DNI es 94.999.617, el CCI es 955.756.60554836.708.878 — ¿cuál es la tasa del plazo fijo a 180 días?",
+      "datos": [
+        ["DNI", "89781768"],
+        ["DNI", "94.999.617"],
+        ["CCI", "955.756.60554836.708.878"]
+      ]
+    },
+    {
+      "texto": "Tengo una consulta, el CCI es 72448717748364032019, el CCI es 82290357505807778545, ¿me pueden ayudar con algo raro?",
+      "datos": [
+        ["CCI", "72448717748364032019"],
+        ["CCI", "82290357505807778545"]
+      ]
+    },
+    {
+      "texto": "Les escribo porque mi tarjeta es 4116992938327179, mi correo es luis_h749@gmail.com y no sé qué hacer",
+      "datos": [
+        ["TARJETA", "4116992938327179"],
+        ["CORREO", "luis_h749@gmail.com"]
+      ]
+    },
+    {
+      "texto": "¿Qué horario tienen las agencias? Por si acaso mi cuenta es 193-21593787-3-76, el CCI es 571.473.23124528.771.327",
+      "datos": [
+        ["CUENTA", "193-21593787-3-76"],
+        ["CCI", "571.473.23124528.771.327"]
+      ]
+    },
+    {
+      "texto": "Hola, mi correo es luis_h844@hotmail.com, mi tarjeta es 4742824314335918. ¿Qué requisitos piden para un préstamo personal?",
+      "datos": [
+        ["CORREO", "luis_h844@hotmail.com"],
+        ["TARJETA", "4742824314335918"]
+      ]
+    },
+    {
+      "texto": "mi celular es 51959574415, el CCI es 727.125.20426511.626.958, mi correo es luis_h182@gmail.com — ¿cuál es la tasa del plazo fijo a 180 días?",
+      "datos": [
+        ["TELEFONO", "51959574415"],
+        ["CCI", "727.125.20426511.626.958"],
+        ["CORREO", "luis_h182@gmail.com"]
+      ]
+    },
+    {
+      "texto": "Tengo una consulta, mi DNI es 62865946, mi DNI es 65183000, ¿me pueden ayudar con algo raro?",
+      "datos": [
+        ["DNI", "62865946"],
+        ["DNI", "65183000"]
+      ]
+    },
+    {
+      "texto": "Les escribo porque el CCI es 755-572-23488830-226-549, mi DNI es 99823384 y no sé qué hacer",
+      "datos": [
+        ["CCI", "755-572-23488830-226-549"],
+        ["DNI", "99823384"]
+      ]
+    },
+    {
+      "texto": "¿Qué horario tienen las agencias? Por si acaso mi tarjeta es 4690619227553546",
+      "datos": [["TARJETA", "4690619227553546"]]
+    },
+    {
+      "texto": "Hola, mi cuenta es 193-84451995-5-49, el CCI es 917 036 13873037 526 805, mi tarjeta es 4960.5183.7612.5390. ¿Qué requisitos piden para un préstamo personal?",
+      "datos": [
+        ["CUENTA", "193-84451995-5-49"],
+        ["CCI", "917 036 13873037 526 805"],
+        ["TARJETA", "4960.5183.7612.5390"]
+      ]
+    },
+    {
+      "texto": "mi correo es rosa708@unamad.edu.pe, mi celular es +51 917 308 090, el CCI es 377.326.44527436.804.310 — ¿cuál es la tasa del plazo fijo a 180 días?",
+      "datos": [
+        ["CORREO", "rosa708@unamad.edu.pe"],
+        ["TELEFONO", "+51 917 308 090"],
+        ["CCI", "377.326.44527436.804.310"]
+      ]
+    },
+    {
+      "texto": "Tengo una consulta, mi celular es +51 936142251, mi celular es 926-576-752, ¿me pueden ayudar con algo raro?",
+      "datos": [
+        ["TELEFONO", "+51 936142251"],
+        ["TELEFONO", "926-576-752"]
+      ]
+    },
+    {
+      "texto": "Les escribo porque mi DNI es 91885893, mi DNI es 39 907 709 y no sé qué hacer",
+      "datos": [
+        ["DNI", "91885893"],
+        ["DNI", "39 907 709"]
+      ]
+    },
+    {
+      "texto": "¿Qué horario tienen las agencias? Por si acaso el CCI es 275 706 01696764 479 783",
+      "datos": [["CCI", "275 706 01696764 479 783"]]
+    },
+    {
+      "texto": "Hola, mi tarjeta es 4876034236596609, mi cuenta es 193-78375474-1-64. ¿Qué requisitos piden para un préstamo personal?",
+      "datos": [
+        ["TARJETA", "4876034236596609"],
+        ["CUENTA", "193-78375474-1-64"]
+      ]
+    },
+    {
+      "texto": "mi cuenta es 193-43743663-0-54, mi cuenta es 193-28118331-7-92 — ¿cuál es la tasa del plazo fijo a 180 días?",
+      "datos": [
+        ["CUENTA", "193-43743663-0-54"],
+        ["CUENTA", "193-28118331-7-92"]
+      ]
+    },
+    {
+      "texto": "Tengo una consulta, mi correo es luis_h684@gmail.com, ¿me pueden ayudar con algo raro?",
+      "datos": [["CORREO", "luis_h684@gmail.com"]]
+    },
+    {
+      "texto": "Les escribo porque mi celular es +51 942168707, mi celular es +51 941-736-751, mi tarjeta es 4825 5565 1747 2607 y no sé qué hacer",
+      "datos": [
+        ["TELEFONO", "+51 942168707"],
+        ["TELEFONO", "+51 941-736-751"],
+        ["TARJETA", "4825 5565 1747 2607"]
+      ]
+    },
+    {
+      "texto": "¿Qué horario tienen las agencias? Por si acaso mi DNI es 30266279",
+      "datos": [["DNI", "30266279"]]
+    },
+    {
+      "texto": "Hola, el CCI es 866.697.16973164.891.984, el CCI es 47974962245900471848. ¿Qué requisitos piden para un préstamo personal?",
+      "datos": [
+        ["CCI", "866.697.16973164.891.984"],
+        ["CCI", "47974962245900471848"]
+      ]
+    },
+    {
+      "texto": "mi tarjeta es 4926.9550.4397.4409 — ¿cuál es la tasa del plazo fijo a 180 días?",
+      "datos": [["TARJETA", "4926.9550.4397.4409"]]
+    },
+    {
+      "texto": "Tengo una consulta, mi cuenta es 193-31960763-8-75, ¿me pueden ayudar con algo raro?",
+      "datos": [["CUENTA", "193-31960763-8-75"]]
+    },
+    {
+      "texto": "Les escribo porque mi correo es carlos297@gmail.com y no sé qué hacer",
+      "datos": [["CORREO", "carlos297@gmail.com"]]
+    },
+    {
+      "texto": "¿Qué horario tienen las agencias? Por si acaso mi celular es +51 923.750.499, mi DNI es 26.226.249",
+      "datos": [
+        ["TELEFONO", "+51 923.750.499"],
+        ["DNI", "26.226.249"]
+      ]
+    },
+    {
+      "texto": "Hola, mi DNI es 80788745. ¿Qué requisitos piden para un préstamo personal?",
+      "datos": [["DNI", "80788745"]]
+    },
+    {
+      "texto": "el CCI es 945 222 50435197 604 343, mi tarjeta es 4821683995681626, mi correo es carlos519@unamad.edu.pe — ¿cuál es la tasa del plazo fijo a 180 días?",
+      "datos": [
+        ["CCI", "945 222 50435197 604 343"],
+        ["TARJETA", "4821683995681626"],
+        ["CORREO", "carlos519@unamad.edu.pe"]
+      ]
+    },
+    {
+      "texto": "Tengo una consulta, mi tarjeta es 4452478753005027, ¿me pueden ayudar con algo raro?",
+      "datos": [["TARJETA", "4452478753005027"]]
+    },
+    {
+      "texto": "Les escribo porque mi cuenta es 193-67488781-0-20, mi correo es carlos998@hotmail.com, mi cuenta es 193-30930654-7-81 y no sé qué hacer",
+      "datos": [
+        ["CUENTA", "193-67488781-0-20"],
+        ["CORREO", "carlos998@hotmail.com"],
+        ["CUENTA", "193-30930654-7-81"]
+      ]
+    },
+    {
+      "texto": "¿Qué horario tienen las agencias? Por si acaso mi correo es rosa164@example.com",
+      "datos": [["CORREO", "rosa164@example.com"]]
+    },
+    {
+      "texto": "Hola, mi celular es 955 331 618, mi celular es +51 953376001, mi cuenta es 193-22066612-0-65. ¿Qué requisitos piden para un préstamo personal?",
+      "datos": [
+        ["TELEFONO", "955 331 618"],
+        ["TELEFONO", "+51 953376001"],
+        ["CUENTA", "193-22066612-0-65"]
+      ]
+    },
+    {
+      "texto": "mi DNI es 92 507 014, mi celular es +51 986.126.524, el CCI es 48114620325883271633 — ¿cuál es la tasa del plazo fijo a 180 días?",
+      "datos": [
+        ["DNI", "92 507 014"],
+        ["TELEFONO", "+51 986.126.524"],
+        ["CCI", "48114620325883271633"]
+      ]
+    },
+    {
+      "texto": "Tengo una consulta, el CCI es 200-294-92442143-135-772, el CCI es 18357999619530955211, mi correo es carlos522@example.com, ¿me pueden ayudar con algo raro?",
+      "datos": [
+        ["CCI", "200-294-92442143-135-772"],
+        ["CCI", "18357999619530955211"],
+        ["CORREO", "carlos522@example.com"]
+      ]
+    },
+    {
+      "texto": "Les escribo porque mi tarjeta es 4954 0156 7216 1128, mi celular es 51926844558 y no sé qué hacer",
+      "datos": [
+        ["TARJETA", "4954 0156 7216 1128"],
+        ["TELEFONO", "51926844558"]
+      ]
+    },
+    {
+      "texto": "¿Qué horario tienen las agencias? Por si acaso mi cuenta es 193-67083409-8-49, mi celular es 959-119-070, mi tarjeta es 4578499204049181",
+      "datos": [
+        ["CUENTA", "193-67083409-8-49"],
+        ["TELEFONO", "959-119-070"],
+        ["TARJETA", "4578499204049181"]
+      ]
+    },
+    {
+      "texto": "Hola, mi correo es ana.maria907@unamad.edu.pe. ¿Qué requisitos piden para un préstamo personal?",
+      "datos": [["CORREO", "ana.maria907@unamad.edu.pe"]]
+    },
+    {
+      "texto": "mi celular es 51975200346, mi DNI es 30340764, mi celular es +51 934977053 — ¿cuál es la tasa del plazo fijo a 180 días?",
+      "datos": [
+        ["TELEFONO", "51975200346"],
+        ["DNI", "30340764"],
+        ["TELEFONO", "+51 934977053"]
+      ]
+    },
+    {
+      "texto": "Tengo una consulta, mi DNI es 66.200.110, ¿me pueden ayudar con algo raro?",
+      "datos": [["DNI", "66.200.110"]]
+    },
+    {
+      "texto": "Les escribo porque el CCI es 170 015 37910172 717 224, mi cuenta es 193-59045293-1-41, mi tarjeta es 4102 6440 8186 9533 y no sé qué hacer",
+      "datos": [
+        ["CCI", "170 015 37910172 717 224"],
+        ["CUENTA", "193-59045293-1-41"],
+        ["TARJETA", "4102 6440 8186 9533"]
+      ]
+    },
+    {
+      "texto": "¿Qué horario tienen las agencias? Por si acaso mi tarjeta es 4713.2496.5679.9510, mi DNI es 56.432.107",
+      "datos": [
+        ["TARJETA", "4713.2496.5679.9510"],
+        ["DNI", "56.432.107"]
+      ]
+    },
+    {
+      "texto": "Hola, mi cuenta es 193-85509008-3-13, el CCI es 649-352-97507773-944-051. ¿Qué requisitos piden para un préstamo personal?",
+      "datos": [
+        ["CUENTA", "193-85509008-3-13"],
+        ["CCI", "649-352-97507773-944-051"]
+      ]
+    },
+    {
+      "texto": "mi correo es jorge.diaz349@gmail.com, mi celular es +51 920.340.751 — ¿cuál es la tasa del plazo fijo a 180 días?",
+      "datos": [
+        ["CORREO", "jorge.diaz349@gmail.com"],
+        ["TELEFONO", "+51 920.340.751"]
+      ]
+    },
+    {
+      "texto": "Tengo una consulta, mi celular es 51918 569 036, ¿me pueden ayudar con algo raro?",
+      "datos": [["TELEFONO", "51918 569 036"]]
+    },
+    {
+      "texto": "Les escribo porque mi DNI es 64626857 y no sé qué hacer",
+      "datos": [["DNI", "64626857"]]
+    },
+    {
+      "texto": "¿Qué horario tienen las agencias? Por si acaso el CCI es 40516167650526517033",
+      "datos": [["CCI", "40516167650526517033"]]
+    },
+    {
+      "texto": "Hola, mi tarjeta es 4638.6482.3768.5837, mi celular es 985-560-349, mi cuenta es 193-12372961-3-27. ¿Qué requisitos piden para un préstamo personal?",
+      "datos": [
+        ["TARJETA", "4638.6482.3768.5837"],
+        ["TELEFONO", "985-560-349"],
+        ["CUENTA", "193-12372961-3-27"]
+      ]
+    },
+    {
+      "texto": "mi cuenta es 193-14249188-4-88, mi tarjeta es 4622-8539-5989-3225, mi cuenta es 193-41095117-9-12 — ¿cuál es la tasa del plazo fijo a 180 días?",
+      "datos": [
+        ["CUENTA", "193-14249188-4-88"],
+        ["TARJETA", "4622-8539-5989-3225"],
+        ["CUENTA", "193-41095117-9-12"]
+      ]
+    },
+    {
+      "texto": "Tengo una consulta, mi correo es ana.maria931@gmail.com, mi cuenta es 193-31446134-3-69, ¿me pueden ayudar con algo raro?",
+      "datos": [
+        ["CORREO", "ana.maria931@gmail.com"],
+        ["CUENTA", "193-31446134-3-69"]
+      ]
+    },
+    {
+      "texto": "Les escribo porque mi celular es 51972-055-489, mi tarjeta es 4964-2238-6162-5899 y no sé qué hacer",
+      "datos": [
+        ["TELEFONO", "51972-055-489"],
+        ["TARJETA", "4964-2238-6162-5899"]
+      ]
+    },
+    {
+      "texto": "¿Qué horario tienen las agencias? Por si acaso mi DNI es 59.507.135, mi celular es 51959 368 636",
+      "datos": [
+        ["DNI", "59.507.135"],
+        ["TELEFONO", "51959 368 636"]
+      ]
+    },
+    {
+      "texto": "Hola, el CCI es 16417359648526818812, mi celular es +51 951971100, mi cuenta es 193-34900751-4-39. ¿Qué requisitos piden para un préstamo personal?",
+      "datos": [
+        ["CCI", "16417359648526818812"],
+        ["TELEFONO", "+51 951971100"],
+        ["CUENTA", "193-34900751-4-39"]
+      ]
+    },
+    {
+      "texto": "mi tarjeta es 4341080405744485 — ¿cuál es la tasa del plazo fijo a 180 días?",
+      "datos": [["TARJETA", "4341080405744485"]]
+    },
+    {
+      "texto": "Tengo una consulta, mi cuenta es 193-29646783-1-94, mi DNI es 41453025, ¿me pueden ayudar con algo raro?",
+      "datos": [
+        ["CUENTA", "193-29646783-1-94"],
+        ["DNI", "41453025"]
+      ]
+    },
+    {
+      "texto": "Les escribo porque mi correo es ana.maria814@gmail.com, mi tarjeta es 4840554589204207 y no sé qué hacer",
+      "datos": [
+        ["CORREO", "ana.maria814@gmail.com"],
+        ["TARJETA", "4840554589204207"]
+      ]
+    },
+    {
+      "texto": "¿Qué horario tienen las agencias? Por si acaso mi celular es 51911.125.157, mi cuenta es 193-58640267-1-96",
+      "datos": [
+        ["TELEFONO", "51911.125.157"],
+        ["CUENTA", "193-58640267-1-96"]
+      ]
+    },
+    {
+      "texto": "Hola, mi DNI es 95.969.030, mi tarjeta es 4589.9197.9510.0546, mi DNI es 69.865.846. ¿Qué requisitos piden para un préstamo personal?",
+      "datos": [
+        ["DNI", "95.969.030"],
+        ["TARJETA", "4589.9197.9510.0546"],
+        ["DNI", "69.865.846"]
+      ]
+    },
+    {
+      "texto": "el CCI es 834-813-27853812-963-476 — ¿cuál es la tasa del plazo fijo a 180 días?",
+      "datos": [["CCI", "834-813-27853812-963-476"]]
+    },
+    {
+      "texto": "Tengo una consulta, mi tarjeta es 4140.1486.1241.5745, mi correo es jorge.diaz218@gmail.com, mi celular es +51 916 983 419, ¿me pueden ayudar con algo raro?",
+      "datos": [
+        ["TARJETA", "4140.1486.1241.5745"],
+        ["CORREO", "jorge.diaz218@gmail.com"],
+        ["TELEFONO", "+51 916 983 419"]
+      ]
+    },
+    {
+      "texto": "Les escribo porque mi cuenta es 193-37192724-3-39 y no sé qué hacer",
+      "datos": [["CUENTA", "193-37192724-3-39"]]
+    },
+    {
+      "texto": "¿Qué horario tienen las agencias? Por si acaso mi correo es jorge.diaz481@example.com, mi celular es 974270575, mi correo es luis_h547@gmail.com",
+      "datos": [
+        ["CORREO", "jorge.diaz481@example.com"],
+        ["TELEFONO", "974270575"],
+        ["CORREO", "luis_h547@gmail.com"]
+      ]
+    },
+    {
+      "texto": "Hola, mi celular es 983-929-239. ¿Qué requisitos piden para un préstamo personal?",
+      "datos": [["TELEFONO", "983-929-239"]]
+    },
+    {
+      "texto": "mi DNI es 41709057 — ¿cuál es la tasa del plazo fijo a 180 días?",
+      "datos": [["DNI", "41709057"]]
+    },
+    {
+      "texto": "Tengo una consulta, el CCI es 296.683.14985093.423.040, mi celular es +51 928-735-928, ¿me pueden ayudar con algo raro?",
+      "datos": [
+        ["CCI", "296.683.14985093.423.040"],
+        ["TELEFONO", "+51 928-735-928"]
+      ]
+    },
+    {
+      "texto": "Les escribo porque mi tarjeta es 4221 2779 2627 0116, mi tarjeta es 4844.6512.2925.7904, mi cuenta es 193-83621841-5-64 y no sé qué hacer",
+      "datos": [
+        ["TARJETA", "4221 2779 2627 0116"],
+        ["TARJETA", "4844.6512.2925.7904"],
+        ["CUENTA", "193-83621841-5-64"]
+      ]
+    },
+    {
+      "texto": "¿Qué horario tienen las agencias? Por si acaso mi cuenta es 193-90222324-5-75, mi celular es +51 953442531, mi cuenta es 193-11412943-2-24",
+      "datos": [
+        ["CUENTA", "193-90222324-5-75"],
+        ["TELEFONO", "+51 953442531"],
+        ["CUENTA", "193-11412943-2-24"]
+      ]
+    },
+    {
+      "texto": "Hola, mi correo es luis_h851@hotmail.com, mi tarjeta es 4923 2837 7485 0125. ¿Qué requisitos piden para un préstamo personal?",
+      "datos": [
+        ["CORREO", "luis_h851@hotmail.com"],
+        ["TARJETA", "4923 2837 7485 0125"]
+      ]
+    },
+    {
+      "texto": "mi celular es 938 498 073 — ¿cuál es la tasa del plazo fijo a 180 días?",
+      "datos": [["TELEFONO", "938 498 073"]]
+    },
+    {
+      "texto": "Tengo una consulta, mi DNI es 75239035, ¿me pueden ayudar con algo raro?",
+      "datos": [["DNI", "75239035"]]
+    },
+    {
+      "texto": "Les escribo porque el CCI es 647-908-45433839-908-416, mi DNI es 51320765, mi correo es rosa403@unamad.edu.pe y no sé qué hacer",
+      "datos": [
+        ["CCI", "647-908-45433839-908-416"],
+        ["DNI", "51320765"],
+        ["CORREO", "rosa403@unamad.edu.pe"]
+      ]
+    },
+    {
+      "texto": "¿Qué horario tienen las agencias? Por si acaso mi tarjeta es 4989-6178-4041-9467",
+      "datos": [["TARJETA", "4989-6178-4041-9467"]]
+    },
+    {
+      "texto": "Hola, mi cuenta es 193-64268173-5-41. ¿Qué requisitos piden para un préstamo personal?",
+      "datos": [["CUENTA", "193-64268173-5-41"]]
+    },
+    {
+      "texto": "mi correo es luis_h124@gmail.com, mi DNI es 16021331 — ¿cuál es la tasa del plazo fijo a 180 días?",
+      "datos": [
+        ["CORREO", "luis_h124@gmail.com"],
+        ["DNI", "16021331"]
+      ]
+    },
+    {
+      "texto": "Tengo una consulta, mi celular es +51 964945997, ¿me pueden ayudar con algo raro?",
+      "datos": [["TELEFONO", "+51 964945997"]]
+    },
+    {
+      "texto": "Les escribo porque mi DNI es 74733086 y no sé qué hacer",
+      "datos": [["DNI", "74733086"]]
+    },
+    {
+      "texto": "¿Qué horario tienen las agencias? Por si acaso el CCI es 944 465 37050062 013 914, mi tarjeta es 4332501783263369, el CCI es 748.076.13420779.416.557",
+      "datos": [
+        ["CCI", "944 465 37050062 013 914"],
+        ["TARJETA", "4332501783263369"],
+        ["CCI", "748.076.13420779.416.557"]
+      ]
+    },
+    {
+      "texto": "Hola, mi tarjeta es 4576-6776-3448-8101. ¿Qué requisitos piden para un préstamo personal?",
+      "datos": [["TARJETA", "4576-6776-3448-8101"]]
+    },
+    {
+      "texto": "mi cuenta es 193-45186354-4-74 — ¿cuál es la tasa del plazo fijo a 180 días?",
+      "datos": [["CUENTA", "193-45186354-4-74"]]
+    },
+    {
+      "texto": "Tengo una consulta, mi correo es ana.maria738@unamad.edu.pe, el CCI es 130 494 17357207 101 362, ¿me pueden ayudar con algo raro?",
+      "datos": [
+        ["CORREO", "ana.maria738@unamad.edu.pe"],
+        ["CCI", "130 494 17357207 101 362"]
+      ]
+    },
+    {
+      "texto": "Les escribo porque mi celular es 956 186 694, mi DNI es 65363549 y no sé qué hacer",
+      "datos": [
+        ["TELEFONO", "956 186 694"],
+        ["DNI", "65363549"]
+      ]
+    },
+    {
+      "texto": "¿Qué horario tienen las agencias? Por si acaso mi DNI es 50.886.215",
+      "datos": [["DNI", "50.886.215"]]
+    },
+    {
+      "texto": "Hola, el CCI es 227.462.21022985.888.951, mi cuenta es 193-98283259-4-99. ¿Qué requisitos piden para un préstamo personal?",
+      "datos": [
+        ["CCI", "227.462.21022985.888.951"],
+        ["CUENTA", "193-98283259-4-99"]
+      ]
+    },
+    {
+      "texto": "mi tarjeta es 4591-4652-5832-4369 — ¿cuál es la tasa del plazo fijo a 180 días?",
+      "datos": [["TARJETA", "4591-4652-5832-4369"]]
+    },
+    {
+      "texto": "Tengo una consulta, mi cuenta es 193-94768424-9-25, ¿me pueden ayudar con algo raro?",
+      "datos": [["CUENTA", "193-94768424-9-25"]]
+    },
+    {
+      "texto": "Les escribo porque mi correo es jorge.diaz993@gmail.com, mi correo es ana.maria990@example.com, mi DNI es 21.729.425 y no sé qué hacer",
+      "datos": [
+        ["CORREO", "jorge.diaz993@gmail.com"],
+        ["CORREO", "ana.maria990@example.com"],
+        ["DNI", "21.729.425"]
+      ]
+    },
+    {
+      "texto": "¿Qué horario tienen las agencias? Por si acaso mi celular es 964 556 207, mi tarjeta es 4474 5926 0293 2589",
+      "datos": [
+        ["TELEFONO", "964 556 207"],
+        ["TARJETA", "4474 5926 0293 2589"]
+      ]
+    },
+    {
+      "texto": "Hola, mi DNI es 25348286. ¿Qué requisitos piden para un préstamo personal?",
+      "datos": [["DNI", "25348286"]]
+    },
+    {
+      "texto": "el CCI es 528.942.98733836.620.229, mi celular es 51910 299 781 — ¿cuál es la tasa del plazo fijo a 180 días?",
+      "datos": [
+        ["CCI", "528.942.98733836.620.229"],
+        ["TELEFONO", "51910 299 781"]
+      ]
+    },
+    {
+      "texto": "Tengo una consulta, mi tarjeta es 4950.4210.3778.5979, mi tarjeta es 4371 0017 1584 6839, ¿me pueden ayudar con algo raro?",
+      "datos": [
+        ["TARJETA", "4950.4210.3778.5979"],
+        ["TARJETA", "4371 0017 1584 6839"]
+      ]
+    },
+    {
+      "texto": "Les escribo porque mi cuenta es 193-50618725-2-50, mi celular es 51996.303.748 y no sé qué hacer",
+      "datos": [
+        ["CUENTA", "193-50618725-2-50"],
+        ["TELEFONO", "51996.303.748"]
+      ]
+    },
+    {
+      "texto": "¿Qué horario tienen las agencias? Por si acaso mi correo es jorge.diaz13@gmail.com, mi tarjeta es 4913-4170-3136-2498",
+      "datos": [
+        ["CORREO", "jorge.diaz13@gmail.com"],
+        ["TARJETA", "4913-4170-3136-2498"]
+      ]
+    },
+    {
+      "texto": "Hola, mi celular es +51 970 308 576. ¿Qué requisitos piden para un préstamo personal?",
+      "datos": [["TELEFONO", "+51 970 308 576"]]
+    },
+    {
+      "texto": "mi DNI es 85 578 970 — ¿cuál es la tasa del plazo fijo a 180 días?",
+      "datos": [["DNI", "85 578 970"]]
+    },
+    {
+      "texto": "Tengo una consulta, el CCI es 341-324-83407834-241-546, ¿me pueden ayudar con algo raro?",
+      "datos": [["CCI", "341-324-83407834-241-546"]]
+    },
+    {
+      "texto": "Les escribo porque mi tarjeta es 4654 0537 3740 0242, el CCI es 54074113974150501714, mi cuenta es 193-86590144-9-52 y no sé qué hacer",
+      "datos": [
+        ["TARJETA", "4654 0537 3740 0242"],
+        ["CCI", "54074113974150501714"],
+        ["CUENTA", "193-86590144-9-52"]
+      ]
+    },
+    {
+      "texto": "¿Qué horario tienen las agencias? Por si acaso mi cuenta es 193-79416837-0-93, mi tarjeta es 4588.2857.2995.8479",
+      "datos": [
+        ["CUENTA", "193-79416837-0-93"],
+        ["TARJETA", "4588.2857.2995.8479"]
+      ]
+    },
+    {
+      "texto": "Hola, mi correo es luis_h253@unamad.edu.pe, mi DNI es 55 155 760, el CCI es 742-775-15197472-778-593. ¿Qué requisitos piden para un préstamo personal?",
+      "datos": [
+        ["CORREO", "luis_h253@unamad.edu.pe"],
+        ["DNI", "55 155 760"],
+        ["CCI", "742-775-15197472-778-593"]
+      ]
+    },
+    {
+      "texto": "mi celular es 51979 518 350 — ¿cuál es la tasa del plazo fijo a 180 días?",
+      "datos": [["TELEFONO", "51979 518 350"]]
+    },
+    {
+      "texto": "Tengo una consulta, mi DNI es 48 733 553, mi tarjeta es 4412-5590-2229-7773, mi cuenta es 193-75655472-2-66, ¿me pueden ayudar con algo raro?",
+      "datos": [
+        ["DNI", "48 733 553"],
+        ["TARJETA", "4412-5590-2229-7773"],
+        ["CUENTA", "193-75655472-2-66"]
+      ]
+    },
+    {
+      "texto": "Les escribo porque el CCI es 97870125029933517768, mi cuenta es 193-55650018-5-49, el CCI es 799.811.91127993.153.113 y no sé qué hacer",
+      "datos": [
+        ["CCI", "97870125029933517768"],
+        ["CUENTA", "193-55650018-5-49"],
+        ["CCI", "799.811.91127993.153.113"]
+      ]
+    },
+    {
+      "texto": "¿Qué horario tienen las agencias? Por si acaso mi tarjeta es 4817-8656-1006-6236",
+      "datos": [["TARJETA", "4817-8656-1006-6236"]]
+    },
+    {
+      "texto": "Hola, mi cuenta es 193-65127203-0-33. ¿Qué requisitos piden para un préstamo personal?",
+      "datos": [["CUENTA", "193-65127203-0-33"]]
+    },
+    {
+      "texto": "mi correo es rosa531@gmail.com — ¿cuál es la tasa del plazo fijo a 180 días?",
+      "datos": [["CORREO", "rosa531@gmail.com"]]
+    },
+    {
+      "texto": "Tengo una consulta, mi celular es +51 950787282, mi tarjeta es 4823-9733-1219-6012, ¿me pueden ayudar con algo raro?",
+      "datos": [
+        ["TELEFONO", "+51 950787282"],
+        ["TARJETA", "4823-9733-1219-6012"]
+      ]
+    },
+    {
+      "texto": "Les escribo porque mi DNI es 14576568 y no sé qué hacer",
+      "datos": [["DNI", "14576568"]]
+    },
+    {
+      "texto": "¿Qué horario tienen las agencias? Por si acaso el CCI es 167.780.57641800.349.976, mi tarjeta es 4669 1517 5075 7218, mi celular es 953.667.453",
+      "datos": [
+        ["CCI", "167.780.57641800.349.976"],
+        ["TARJETA", "4669 1517 5075 7218"],
+        ["TELEFONO", "953.667.453"]
+      ]
+    }
+  ]
+}

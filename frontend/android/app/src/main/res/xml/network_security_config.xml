@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- RNF-02: solo HTTPS. La CA local de Caddy se acepta únicamente para localhost (el backend de la
+     demo por `adb reverse tcp:8443 tcp:8443`); el resto de dominios usa las CA del sistema.
+     res/raw/caddy_root.crt lo copia `npm run apk` desde infra/caddy_root.crt (no se sube). -->
+<network-security-config>
+  <base-config cleartextTrafficPermitted="false" />
+  <domain-config cleartextTrafficPermitted="false">
+    <domain includeSubdomains="false">localhost</domain>
+    <trust-anchors>
+      <certificates src="@raw/caddy_root" />
+    </trust-anchors>
+  </domain-config>
+</network-security-config>
