@@ -1,14 +1,16 @@
 # Estado del frontend y cómo retomarlo
 
-Traspaso al 24/10/2026. Para retomar el trabajo en una sesión nueva de Claude o con otra persona.
+Traspaso al 25/10/2026. Para retomar el trabajo en una sesión nueva de Claude o con otra persona.
 
 ## 1. Resumen
 
-- Carpeta `frontend/`, rama **`feature/BAI-100-frontend`** (subida a GitHub). **No integrar en
-  `develop`**: otro compañero hace un frontend en paralelo y al final se elige uno.
+- Carpeta `frontend/`, rama **`feature/BAI-100-frontend`**. El 25/10/2026 el equipo **eligió este
+  frontend** (había otro en paralelo) y se integró en `develop` con un PR.
 - **No cambiar el backend** desde el frontend: si hace falta algo, avisar primero.
-- Avance: **fases 0 a 9: falta solo el recorrido manual del APK en el celular (~95 %)**. 303 pruebas (Vitest + MSW) + 13 e2e (Playwright) + humo real, 99,5 % de líneas,
-  oxlint + Prettier + `tsc` sin errores. Cada fase se probó también contra el backend real.
+- Avance: **fases 0 a 9 terminadas**. 323 pruebas (Vitest + MSW) + 16 e2e (Playwright) + humo
+  real, oxlint + Prettier + `tsc` sin errores. Cada fase se probó también contra el backend real, y
+  el 25/10/2026 se hizo el recorrido completo en un celular real (login con TOTP, huella,
+  consultas, transferencias, chat y asesor): todo funcionó.
 
 | Fase | Contenido | Estado |
 |---|---|---|
@@ -21,7 +23,7 @@ Traspaso al 24/10/2026. Para retomar el trabajo en una sesión nueva de Claude o
 | 6 | F-04: chat con SSE (`fetch` + `ReadableStream`), acciones, derivación, fuentes | ✅ |
 | 7 | F-08: panel del asesor (`/asesor`, sesión + `X-Asesor-Key`) | ✅ |
 | 8 | F-10: Playwright (MSW + humo contra backend real) + axe; evidencias en `docs/evidencias/` | ✅ |
-| 9 | F-09: Capacitor Android, CA de Caddy, APK firmado, prueba en el celular con scrcpy | APK listo e instalado; **falta el recorrido manual** |
+| 9 | F-09: Capacitor Android, CA de Caddy, APK firmado, prueba en el celular con scrcpy | ✅ (también APK sin cable por Cloudflare Tunnel, sección 6.1) |
 
 F-11 (k6) ya está hecho por el backend en `qa/k6/`.
 
@@ -86,7 +88,13 @@ npm run lint; npm run typecheck; npm run build
 
 ## 5. Datos de prueba
 
-Clientes de `docs/guia_backend_local.md` (clave `123456`). Estado de la base de desarrollo:
+Clientes de `docs/guia_backend_local.md` (Carlos, Ana y Luis con clave `123456`). Para la
+exposición la semilla trae además las cuentas del equipo, con sus nombres reales y el resto de los
+datos inventados: **Jorge Antonio Diaz Ancco** (DNI 72418365, clave 482915), **Mark Anthony
+Villasante Aracayo** (DNI 73529476, clave 222210) y **Korven Joshua Pereira Rampas** (DNI 74630587,
+clave 735164); las tarjetas están en la misma tabla. Personas con datos reales que no deben subirse:
+`backend/scripts/clientes_locales.json` (en `.gitignore`, formato en el `.example.json`).
+Estado de la base de desarrollo:
 
 - **Luis (CE 001234567, tarjeta 4557 8977 7798 7650)**: TOTP ya enrolado en las pruebas. Secreto
   para Google Authenticator: `4H25GJRV6CQNMYVO6R72PO2SJS4MWLDX`. Tiene 5 dispositivos registrados y
@@ -118,9 +126,33 @@ npm run apk -- --instalar          # build web → cap sync → APK firmado → 
 - Verificado: APK firmado, `targetSdk 36`, permisos `USE_BIOMETRIC`, CA y `networkSecurityConfig`
   dentro; en el Redmi la app abre y carga el teclado aleatorio del backend por
   `https://localhost:8443` (TLS 1.3 con la CA de Caddy, de punta a punta por USB).
-- Pendiente: recorrido manual en el celular (login con TOTP, inicio, transferencia, chat) y ver qué
-  informa el plugin de huella (el lector del Redmi podría no funcionar: entonces la app ofrece solo
-  TOTP). Bundle de 512 kB: carga bajo demanda de pantallas (opcional).
+- Recorrido manual hecho el 25/10/2026 (login con TOTP, huella, inicio, transferencia, chat): todo
+  funciona, también la huella. Opcional: el bundle pesa 512 kB (carga bajo demanda de pantallas).
+
+### 6.1 Sin cable: Cloudflare Tunnel (plan B de la demo)
+
+```powershell
+.\infra\demo.ps1 -SinBuild         # la pila tiene que estar corriendo
+.\infra\tunel.ps1 -Apk             # abre el túnel y compila app-tunel.apk con su dirección
+.\infra\tunel.ps1 -Cerrar          # al terminar
+```
+
+- `cloudflared` (ejecutable oficial, sin instalar ni cuenta) queda en
+  `~\.banco-amazonico\bin\`; el script lo descarga si falta. Abre una conexión de salida y Cloudflare
+  entrega `https://<palabras>.trycloudflare.com`, que reenvía a Caddy (`https://localhost:8443`,
+  con el Host `localhost` y verificando el certificado con la CA de Caddy). El backend no cambió: el
+  origen de la app sigue siendo `https://localhost`, que el CORS ya permite.
+- `npm run apk -- --api=<url>` compila con `VITE_API_URL=<url>/api/v1` y deja
+  `android/app/build/outputs/apk/release/app-tunel.apk`. Se pasa al celular por WhatsApp o Drive
+  (pide permitir "instalar apps desconocidas"). Como el `appId` es el mismo, en un celular reemplaza
+  al APK del cable (y al revés). Después de compilar el del túnel, `npm run apk` vuelve a generar
+  `app-release.apk` (cable).
+- **La dirección cambia cada vez que se abre el túnel** y va dentro del APK: al reabrirlo hay que
+  recompilar y reinstalar. Una dirección fija necesita cuenta de Cloudflare y un dominio propio.
+- La laptop sigue siendo el servidor (encendida, con Docker y Ollama). Mientras el túnel esté
+  abierto la pantalla de login es pública: cerrarlo al terminar.
+- Probado el 25/10/2026: login + TOTP, cuentas y chat por el túnel; el SSE llega por partes (54
+  fragmentos entre 11,2 s y 12,9 s), Cloudflare no lo retiene.
 
 Fase 8 (hecha): `npm run e2e` (13 pruebas en Chrome modo Pixel 7 con MSW en el navegador; el worker
 se quita del build), `npm run e2e:real` (humo contra el backend real; se omite sin las variables
@@ -133,7 +165,7 @@ rojo, y a cambiar `aria-label` en `<span>` por texto `sr-only`.
 Fase 7 (hecha): `paginas/asesor/` (clave solo en memoria, bandeja con sondeo que no cuenta como
 actividad, historial enmascarado, responder, cerrar). Para que funcione desde un navegador hubo que
 corregir el CORS del backend (rama `feature/BAI-101-cors-cabeceras`, ya integrada en la rama del
-frontend; **falta llevarla a `develop`** con un PR). Probado contra el backend real de punta a punta.
+frontend y en `develop` con el PR #1). Probado contra el backend real de punta a punta.
 
 Fase 6 (hecha): `paginas/asistente/` con `useChat` (reducer puro `estadoChat.ts`), lector SSE propio
 (`lib/sse.ts`, maneja `
@@ -164,7 +196,8 @@ corriendo (`develop` no tiene `frontend/` y Vite pierde el CSS); reiniciar Vite 
 
 ## 7. Para una sesión nueva con Claude
 
-Empezar con: *"Lee CLAUDE.md, docs/estado_frontend.md y docs/guia_frontend.md. Seguimos con la
-prueba del APK (fase 9) en la rama feature/BAI-100-frontend."* Para el detalle visual, las pantallas
+Empezar con: *"Lee CLAUDE.md, docs/estado_frontend.md y docs/guia_frontend.md."* y decir qué
+sigue (pendientes opcionales: CI del frontend, carga bajo demanda de pantallas; cierre: evidencias,
+`develop` → `main`, tag v1.0.0). Para el detalle visual, las pantallas
 de `docs/stitch_asistente_virtual_bancario_ia/`. La conversación original se puede reabrir con
 `claude --resume`.

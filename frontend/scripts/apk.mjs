@@ -1,15 +1,24 @@
 // Compila el APK firmado de la demo (F-09). Uso (desde frontend/):
 //   npm run apk              → android/app/build/outputs/apk/release/app-release.apk
 //   npm run apk -- --instalar → además lo instala en el celular conectado y hace adb reverse
+//   npm run apk -- --api=https://xxxx.trycloudflare.com → APK sin cable por Cloudflare Tunnel
+//     (lo usa infra/tunel.ps1); sale como app-tunel.apk y no reemplaza al APK del cable
 // Requisitos: JDK 21 (Capacitor 8), Android SDK, infra/caddy_root.crt (lo exporta infra/demo.ps1)
 // y ~/.banco-amazonico/firma.properties para firmar.
 import { spawnSync } from 'node:child_process'
-import { copyFileSync, existsSync, readdirSync } from 'node:fs'
+import { copyFileSync, existsSync, readdirSync, renameSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { join, resolve } from 'node:path'
 
 const raiz = resolve('..')
 const instalar = process.argv.includes('--instalar')
+const apiTunel = process.argv.find((a) => a.startsWith('--api='))?.slice('--api='.length)
+if (apiTunel !== undefined && !/^https:\/\/[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(apiTunel)) {
+  console.error(
+    '✘ --api debe ser https://<dominio> sin ruta, por ejemplo https://xxxx.trycloudflare.com',
+  )
+  process.exit(1)
+}
 
 function paso(titulo, comando, opciones = {}) {
   console.log(`\n▶ ${titulo}\n  ${comando}`)
@@ -50,20 +59,28 @@ const entorno = {
     process.env.ANDROID_HOME ?? join(process.env.LOCALAPPDATA ?? homedir(), 'Android', 'Sdk'),
 }
 
-paso('Build de la web (producción: API en https://localhost:8443)', 'npm run build')
+// Vite da prioridad a las variables del proceso sobre los archivos .env.
+const entornoWeb = apiTunel ? { ...process.env, VITE_API_URL: `${apiTunel}/api/v1` } : process.env
+paso(`Build de la web (API en ${apiTunel ?? 'https://localhost:8443'})`, 'npm run build', {
+  env: entornoWeb,
+})
 paso('Capacitor: copiar la web y los plugins a Android', 'npx cap sync android')
 // Ruta completa al wrapper: cmd puede tener NoDefaultCurrentDirectoryInExePath y no buscar en la
 // carpeta actual.
 const gradlew = resolve('android', process.platform === 'win32' ? 'gradlew.bat' : 'gradlew')
 paso('Gradle: APK de release', `"${gradlew}" assembleRelease`, { cwd: 'android', env: entorno })
 
-const apk = join(
-  'android/app/build/outputs/apk/release',
-  firmado ? 'app-release.apk' : 'app-release-unsigned.apk',
-)
+const salida = 'android/app/build/outputs/apk/release'
+let apk = join(salida, firmado ? 'app-release.apk' : 'app-release-unsigned.apk')
+if (apiTunel) {
+  const tunel = join(salida, 'app-tunel.apk')
+  renameSync(apk, tunel)
+  apk = tunel
+}
 console.log(`\n✓ APK: frontend/${apk}`)
 
 if (instalar) {
   paso('Instalar en el celular', `adb install -r "${apk}"`)
-  paso('Túnel USB al backend (TLS 1.3 de punta a punta)', 'adb reverse tcp:8443 tcp:8443')
+  if (!apiTunel)
+    paso('Túnel USB al backend (TLS 1.3 de punta a punta)', 'adb reverse tcp:8443 tcp:8443')
 }

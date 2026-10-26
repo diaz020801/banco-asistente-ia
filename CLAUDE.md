@@ -11,7 +11,7 @@ que debe cumplir los 5 requisitos no funcionales (RNF) de nuestra exposición. C
 
 | Archivo | Para qué sirve |
 |---|---|
-| `docs/estado_frontend.md` | **Traspaso del frontend (24/10/2026):** fases hechas, decisiones, mapa del código y qué sigue. Leerlo para retomar el frontend |
+| `docs/estado_frontend.md` | **Traspaso del frontend (25/10/2026):** fases hechas, decisiones, mapa del código y qué sigue. Leerlo para retomar el frontend |
 | `docs/estado_backend.md` | **Traspaso (24/10/2026):** qué está hecho, resultados de los 5 RNF, cómo levantar todo y cómo retomar RNF-05. Leerlo al empezar una sesión nueva |
 | `docs/especificacion_rnf.md` | **La especificación.** Los 5 RNF, el trade-off y la propuesta técnica. Si algo choca con otro documento, manda este |
 | `docs/CONTENIDO_BACKEND_BANCO.md` | Plan completo: flujo del chat, cómo se mide cada RNF, tecnologías, modelo de datos (sección 8), endpoints (sección 9), tareas y cronograma |
@@ -47,8 +47,8 @@ la demo: `llama3.1:8b`.
   **Playwright** + `@axe-core/playwright`. Fuentes empaquetadas con `@fontsource` (el APK no depende
   de Google Fonts).
 - **Backend terminado** (24/10/2026). Desde el 24/10/2026 trabajamos el **frontend** en `frontend/`,
-  rama `feature/BAI-100-frontend`. Otro compañero hace su propio frontend en paralelo y al final se
-  elige uno: **no integrar en `develop`** hasta que se decida.
+  rama `feature/BAI-100-frontend`. Había otro frontend en paralelo; el 25/10/2026 el equipo
+  **eligió este** y se integró en `develop`.
 - **No cambiar el backend** desde el trabajo del frontend: si la app necesita algo distinto (un campo,
   una ruta, un error), avisar primero. El contrato está en `docs/guia_frontend.md` y en la sección 9
   de CONTENIDO_BACKEND_BANCO.md.
@@ -147,6 +147,7 @@ npm run e2e          # Playwright con MSW (sin backend)
 npm run e2e:real     # humo contra el backend real (variables E2E_*, ver e2e/real.spec.ts)
 npm run evidencias   # lint + tipos + Vitest + Playwright + axe → docs/evidencias/
 npm run apk -- --instalar   # APK firmado (JDK 21 en ~/.jdks) + adb install + adb reverse
+..\infra\tunel.ps1 -Apk     # sin cable: Cloudflare Tunnel + app-tunel.apk (cerrar con -Cerrar)
 ```
 
 ## Decisiones pendientes (no las resuelvas tú: pregúntame)
