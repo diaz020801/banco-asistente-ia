@@ -133,7 +133,7 @@ npm run apk -- --instalar          # build web → cap sync → APK firmado → 
 
 ```powershell
 .\infra\demo.ps1 -SinBuild         # la pila tiene que estar corriendo
-.\infra\tunel.ps1 -Apk             # abre el túnel y compila app-tunel.apk con su dirección
+.\infra\tunel.ps1 -Apk             # abre el túnel y compila el APK con su dirección
 .\infra\tunel.ps1 -Cerrar          # al terminar
 ```
 
@@ -143,10 +143,11 @@ npm run apk -- --instalar          # build web → cap sync → APK firmado → 
   con el Host `localhost` y verificando el certificado con la CA de Caddy). El backend no cambió: el
   origen de la app sigue siendo `https://localhost`, que el CORS ya permite.
 - `npm run apk -- --api=<url>` compila con `VITE_API_URL=<url>/api/v1` y deja
-  `android/app/build/outputs/apk/release/app-tunel.apk`. Se pasa al celular por WhatsApp o Drive
+  `C:\Users\USUARIO\.banco-amazonico\banco-amazonico-tunel.apk` (fuera de `build/`, que Gradle
+  limpia en cada compilación). Se pasa al celular por WhatsApp o Drive
   (pide permitir "instalar apps desconocidas"). Como el `appId` es el mismo, en un celular reemplaza
-  al APK del cable (y al revés). Después de compilar el del túnel, `npm run apk` vuelve a generar
-  `app-release.apk` (cable).
+  al APK del cable (y al revés). Los dos se compilan en `build/`: después del túnel, `npm run apk`
+  vuelve a generar `app-release.apk` (cable) sin borrar el del túnel.
 - **La dirección cambia cada vez que se abre el túnel** y va dentro del APK: al reabrirlo hay que
   recompilar y reinstalar. Una dirección fija necesita cuenta de Cloudflare y un dominio propio.
 - La laptop sigue siendo el servidor (encendida, con Docker y Ollama). Mientras el túnel esté
