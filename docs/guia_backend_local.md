@@ -116,6 +116,9 @@ Para apagar: `Ctrl + C` en la terminal de uvicorn. Docker puede quedar prendido.
 | Carlos Quispe Mamani | DNI 45678912 | 4557 8912 3456 7890 | 123456 |
 | Ana María Rojas Torres | DNI 70123456 | 4557 8955 5512 3456 | 123456 |
 | Luis Huamán Ccori | CE 001234567 | 4557 8977 7798 7650 | 123456 |
+| Jorge Antonio Diaz Ancco | DNI 72418365 | 4557 8931 4159 2656 | 482915 |
+| Mark Anthony Villasante Aracayo | DNI 73529476 | 4557 8916 1803 3980 | 222210 |
+| Korven Joshua Pereira Rampas | DNI 74630587 | 4557 8923 5711 1318 | 735164 |
 
 El primer login de cada cliente pide **enrolar el TOTP**: la API devuelve un QR que se escanea con
 Google Authenticator (o similar) en tu celular; desde ahí el código de 6 dígitos sale de esa app.

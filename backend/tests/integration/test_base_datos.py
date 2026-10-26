@@ -9,9 +9,26 @@ from alembic.migration import MigrationContext
 from sqlalchemy import func, inspect, select, text
 from sqlalchemy.exc import IntegrityError
 
-from app.models import Base, Cliente, Cuenta, ModeloIA, Movimiento, Tarjeta, Transferencia
+from app.models import (
+    Base,
+    Cliente,
+    Credencial,
+    Cuenta,
+    ModeloIA,
+    Movimiento,
+    Tarjeta,
+    Transferencia,
+)
 from app.seguridad.cifrado import descifrar
-from scripts.semilla import CLIENTES, MOVIMIENTOS_POR_CLIENTE, numero_tarjeta, sembrar
+from app.seguridad.claves import verificar_clave
+from scripts.semilla import (
+    ARCHIVO_LOCAL,
+    CLIENTES,
+    MOVIMIENTOS_POR_CLIENTE,
+    cargar_clientes_locales,
+    numero_tarjeta,
+    sembrar,
+)
 
 CAMPOS_AUDITORIA = {"created_at", "updated_at", "created_by", "is_active"}
 
@@ -123,3 +140,15 @@ async def test_campos_de_auditoria_se_llenan_solos(sesion):
     assert cuenta.created_by == "semilla"
     assert cuenta.is_active is True
     assert isinstance(cuenta.id_cuenta, uuid.UUID)
+
+
+async def test_cliente_local_entra_con_su_propia_clave(sesion):
+    ejemplo = cargar_clientes_locales(ARCHIVO_LOCAL.with_name("clientes_locales.example.json"))
+    assert await sembrar(sesion, CLIENTES + ejemplo) == len(CLIENTES) + 1
+
+    cliente = await sesion.scalar(select(Cliente).where(Cliente.nombres == ejemplo[0].nombres))
+    credencial = await sesion.scalar(
+        select(Credencial).where(Credencial.id_cliente == cliente.id_cliente)
+    )
+    assert verificar_clave("654321", credencial.clave_hash)
+    assert not verificar_clave(CLIENTES[0].clave, credencial.clave_hash)

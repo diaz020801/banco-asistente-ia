@@ -41,3 +41,6 @@ Thumbs.db
 
 # CA local de Caddy (la exporta infra/demo.ps1; cambia en cada laptop)
 infra/caddy_root.crt
+
+# Clientes con datos reales del equipo para probar la app (los carga la semilla; no se suben)
+backend/scripts/clientes_locales.json
