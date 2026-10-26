@@ -2,11 +2,11 @@
 //   npm run apk              → android/app/build/outputs/apk/release/app-release.apk
 //   npm run apk -- --instalar → además lo instala en el celular conectado y hace adb reverse
 //   npm run apk -- --api=https://xxxx.trycloudflare.com → APK sin cable por Cloudflare Tunnel
-//     (lo usa infra/tunel.ps1); sale como app-tunel.apk y no reemplaza al APK del cable
+//     (lo usa infra/tunel.ps1); sale en ~/.banco-amazonico/banco-amazonico-tunel.apk
 // Requisitos: JDK 21 (Capacitor 8), Android SDK, infra/caddy_root.crt (lo exporta infra/demo.ps1)
 // y ~/.banco-amazonico/firma.properties para firmar.
 import { spawnSync } from 'node:child_process'
-import { copyFileSync, existsSync, readdirSync, renameSync } from 'node:fs'
+import { copyFileSync, existsSync, readdirSync, rmSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { join, resolve } from 'node:path'
 
@@ -72,12 +72,14 @@ paso('Gradle: APK de release', `"${gradlew}" assembleRelease`, { cwd: 'android',
 
 const salida = 'android/app/build/outputs/apk/release'
 let apk = join(salida, firmado ? 'app-release.apk' : 'app-release-unsigned.apk')
+// Fuera de build/: Gradle limpia esa carpeta en cada compilación (la del cable lo borraría).
 if (apiTunel) {
-  const tunel = join(salida, 'app-tunel.apk')
-  renameSync(apk, tunel)
+  const tunel = join(homedir(), '.banco-amazonico', 'banco-amazonico-tunel.apk')
+  copyFileSync(apk, tunel)
+  rmSync(apk)
   apk = tunel
 }
-console.log(`\n✓ APK: frontend/${apk}`)
+console.log(`\n✓ APK: ${resolve(apk)}`)
 
 if (instalar) {
   paso('Instalar en el celular', `adb install -r "${apk}"`)

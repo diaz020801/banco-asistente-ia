@@ -147,7 +147,7 @@ npm run e2e          # Playwright con MSW (sin backend)
 npm run e2e:real     # humo contra el backend real (variables E2E_*, ver e2e/real.spec.ts)
 npm run evidencias   # lint + tipos + Vitest + Playwright + axe → docs/evidencias/
 npm run apk -- --instalar   # APK firmado (JDK 21 en ~/.jdks) + adb install + adb reverse
-..\infra\tunel.ps1 -Apk     # sin cable: Cloudflare Tunnel + app-tunel.apk (cerrar con -Cerrar)
+..\infra\tunel.ps1 -Apk     # sin cable: Cloudflare Tunnel + ~/.banco-amazonico/banco-amazonico-tunel.apk (cerrar con -Cerrar)
 ```
 
 ## Decisiones pendientes (no las resuelvas tú: pregúntame)

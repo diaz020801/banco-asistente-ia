@@ -7,7 +7,7 @@
 #
 # Uso (PowerShell, desde la raíz del repositorio, con la demo ya levantada):
 #   .\infra\tunel.ps1          # abre el túnel y muestra la dirección
-#   .\infra\tunel.ps1 -Apk     # además compila frontend\...\app-tunel.apk con esa dirección
+#   .\infra\tunel.ps1 -Apk     # además compila ~\.banco-amazonico\banco-amazonico-tunel.apk con ella
 #   .\infra\tunel.ps1 -Cerrar  # cierra el túnel (hacerlo al terminar: la dirección es pública)
 # La dirección cambia cada vez que se abre el túnel, y el APK lleva la dirección adentro: después de
 # abrirlo de nuevo hay que volver a compilar con -Apk.
@@ -77,6 +77,6 @@ if ($Apk) {
         Write-Host "[FALTA] No se pudo compilar el APK (ver arriba)" -ForegroundColor Yellow
         exit 1
     }
-    Write-Host "`nPasar frontend\android\app\build\outputs\apk\release\app-tunel.apk al celular (WhatsApp, Drive o USB)."
+    Write-Host "`nPasar $carpeta\banco-amazonico-tunel.apk al celular (WhatsApp, Drive o USB)."
 }
 Write-Host "Al terminar: .\infra\tunel.ps1 -Cerrar"
