@@ -2,14 +2,20 @@
 
 Uso (desde backend/):  python -m scripts.semilla
 
-Todos los datos son ficticios. Las credenciales de prueba están en backend/README.md.
+Los clientes de CLIENTES son ficticios (credenciales en backend/README.md). Para personas reales del
+equipo (por ejemplo, un compañero que prueba la app) se usa scripts/clientes_locales.json: está en
+.gitignore, así que sus datos nunca se suben al repositorio. Formato en
+clientes_locales.example.json.
 """
 
 import asyncio
+import json
 import random
+import re
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from decimal import Decimal
+from pathlib import Path
 
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -22,6 +28,7 @@ MOVIMIENTOS_POR_CLIENTE = 50
 CLAVE_PRUEBA = "123456"
 CREADO_POR = "semilla"
 CENTAVOS = Decimal("0.01")
+ARCHIVO_LOCAL = Path(__file__).with_name("clientes_locales.json")
 # Blue-Green (RNF-04): el verde es banco-verde (infra/ollama/banco-verde.Modelfile).
 MODELOS_IA = [
     ("azul", "llama3.1:8b", "1.0", True),
@@ -57,6 +64,7 @@ class ClientePrueba:
     cuenta_usd: str
     saldo_pen: Decimal
     saldo_usd: Decimal
+    clave: str = CLAVE_PRUEBA
 
 
 CLIENTES = [
@@ -74,6 +82,22 @@ CLIENTES = [
         "CE", "001234567", "Luis", "Huamán Ccori", "luis.huaman@example.com",
         "956789123", "455789777798765", "193-22446688-0-41", "193-13579246-1-58",
         Decimal("980.40"), Decimal("0.00"),
+    ),
+    # Integrantes del equipo para la exposición: nombres reales, el resto de los datos es inventado.
+    ClientePrueba(
+        "DNI", "72418365", "Jorge Antonio", "Diaz Ancco", "jorge.diaz@example.com",
+        "951482736", "455789314159265", "193-31415926-0-53", "193-27182818-1-28",
+        Decimal("3500.00"), Decimal("150.00"), "482915",
+    ),
+    ClientePrueba(
+        "DNI", "73529476", "Mark Anthony", "Villasante Aracayo", "mark.villasante@example.com",
+        "962593847", "455789161803398", "193-16180339-0-87", "193-14142135-1-62",
+        Decimal("200.00"), Decimal("50.00"), "222210",
+    ),
+    ClientePrueba(
+        "DNI", "74630587", "Korven Joshua", "Pereira Rampas", "korven.pereira@example.com",
+        "973604958", "455789235711131", "193-23571113-0-17", "193-19232931-1-37",
+        Decimal("1800.00"), Decimal("75.00"), "735164",
     ),
 ]  # fmt: skip
 
@@ -159,7 +183,7 @@ async def sembrar_cliente(sesion: AsyncSession, datos: ClientePrueba, indice: in
             Credencial(
                 id_cliente=cliente.id_cliente,
                 tarjeta_hash=hmac_busqueda(pan),
-                clave_hash=hashear_clave(CLAVE_PRUEBA),
+                clave_hash=hashear_clave(datos.clave),
                 created_by=CREADO_POR,
             ),
             Tarjeta(
@@ -210,11 +234,39 @@ async def sembrar_catalogos(sesion: AsyncSession) -> None:
             )  # fmt: skip
 
 
-async def sembrar(sesion: AsyncSession) -> int:
+# ---------------------------------------------------------------- clientes locales (no se suben)
+
+FORMATOS_LOCALES = {
+    "tipo_documento": re.compile(r"^(DNI|CE|RUC)$"),
+    "documento": re.compile(r"^\d{8,12}$"),
+    "prefijo_tarjeta": re.compile(r"^\d{15}$"),
+    "cuenta_pen": re.compile(r"^\d{3}-\d{8}-\d-\d{2}$"),
+    "cuenta_usd": re.compile(r"^\d{3}-\d{8}-\d-\d{2}$"),
+    "clave": re.compile(r"^\d{6}$"),
+}
+
+
+def cliente_local(datos: dict) -> ClientePrueba:
+    """Valida una entrada de clientes_locales.json: un error ahí no debe crear un cliente roto."""
+    for campo, formato in FORMATOS_LOCALES.items():
+        valor = str(datos.get(campo, CLAVE_PRUEBA if campo == "clave" else ""))
+        if not formato.match(valor):
+            raise ValueError(f"clientes_locales.json: '{campo}' inválido ({datos.get('nombres')})")
+    saldos = {"saldo_pen": Decimal(datos["saldo_pen"]), "saldo_usd": Decimal(datos["saldo_usd"])}
+    return ClientePrueba(**{**datos, **saldos})
+
+
+def cargar_clientes_locales(ruta: Path = ARCHIVO_LOCAL) -> list[ClientePrueba]:
+    if not ruta.exists():
+        return []
+    return [cliente_local(d) for d in json.loads(ruta.read_text(encoding="utf-8"))]
+
+
+async def sembrar(sesion: AsyncSession, clientes: list[ClientePrueba] = CLIENTES) -> int:
     """Carga todo en una transacción. Devuelve cuántos clientes nuevos se crearon."""
     await sembrar_catalogos(sesion)
     creados = 0
-    for indice, datos in enumerate(CLIENTES):
+    for indice, datos in enumerate(clientes):
         creados += await sembrar_cliente(sesion, datos, indice)
     await sesion.commit()
     return creados
@@ -223,10 +275,11 @@ async def sembrar(sesion: AsyncSession) -> int:
 async def main() -> None:
     from app.database import SesionLocal, motor
 
+    clientes = CLIENTES + cargar_clientes_locales()
     async with SesionLocal() as sesion:
-        creados = await sembrar(sesion)
+        creados = await sembrar(sesion, clientes)
     await motor.dispose()
-    print(f"Semilla lista: {creados} clientes nuevos ({len(CLIENTES)} en total).")  # noqa: T201
+    print(f"Semilla lista: {creados} clientes nuevos ({len(clientes)} en total).")  # noqa: T201
 
 
 if __name__ == "__main__":
