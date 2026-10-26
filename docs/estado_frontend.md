@@ -48,6 +48,13 @@ F-11 (k6) ya está hecho por el backend en `qa/k6/`.
   tras pasar el segundo factor. La regla "nunca guardar el número completo de una tarjeta" es de la
   base del backend y sigue intacta. Botones de solo ícono con nombre en texto `sr-only` (axe).
 
+- **Nueva conversación (25/10/2026):** botón en la cabecera del chat y, mientras la conversación
+  está derivada, en la tarjeta del asesor. La derivada queda en la bandeja del asesor y el cliente
+  sigue con la IA en otra (`POST /chat/conversaciones`); el backend no cambió. El sondeo solo aplica
+  respuestas de la conversación actual.
+- **Celulares probados:** Redmi Note 12S (`2303ERA42L`) y Redmi Note 11 Pro+ 5G (`21091116UG`),
+  ambos con el APK por USB (`adb -s <serie> install -r …` y `adb -s <serie> reverse tcp:8443 tcp:8443`).
+
 ## 3. Mapa del código (`frontend/src/`)
 
 | Carpeta | Qué hay |

@@ -68,6 +68,9 @@ export function Asistente() {
               mensaje={m}
               alReintentar={(pedido) => chat.reintentar(m.id, pedido)}
               alConfirmar={setAccionAbierta}
+              alNuevaConversacion={
+                chat.estado.estadoConversacion === 'derivada' ? chat.nuevaConversacion : undefined
+              }
             />
           ))}
         </ol>
@@ -115,10 +118,12 @@ function Mensaje({
   mensaje: m,
   alReintentar,
   alConfirmar,
+  alNuevaConversacion,
 }: {
   mensaje: MensajeChat
   alReintentar: (pedido: NonNullable<Extract<MensajeChat, { rol: 'asistente' }>['pedido']>) => void
   alConfirmar: (accion: AccionChat) => void
+  alNuevaConversacion?: () => void
 }) {
   switch (m.rol) {
     case 'cliente':
@@ -133,7 +138,9 @@ function Mensaje({
           {m.accion && (
             <TarjetaAccion accion={m.accion} alConfirmar={() => alConfirmar(m.accion!)} />
           )}
-          {m.asesor !== undefined && <TarjetaDerivacion asesor={m.asesor} />}
+          {m.asesor !== undefined && (
+            <TarjetaDerivacion asesor={m.asesor} alNuevaConversacion={alNuevaConversacion} />
+          )}
         </BurbujaAsistente>
       )
   }
@@ -176,6 +183,22 @@ function CabeceraChat({ chat }: { chat: ReturnType<typeof useChat> }) {
         <Chip tono="naranja" icono="support_agent" mayusculas={false}>
           Con asesor
         </Chip>
+      )}
+      {chat.estado.mensajes.length > 0 && (
+        <button
+          type="button"
+          onClick={chat.nuevaConversacion}
+          disabled={chat.enviando || chat.creandoConversacion}
+          className="ml-auto flex items-center gap-1 rounded-full px-2 py-1 text-label-md text-primary-container disabled:opacity-50"
+        >
+          <Icono nombre="add_comment" className="text-[18px]" />
+          Nueva conversación
+        </button>
+      )}
+      {chat.errorNuevaConversacion && (
+        <p role="alert" className="w-full text-body-sm text-critico">
+          No se pudo abrir otra conversación. Inténtalo otra vez.
+        </p>
       )}
     </div>
   )

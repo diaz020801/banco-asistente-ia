@@ -147,7 +147,14 @@ function Telemetria({ mensaje: m }: { mensaje: MensajeAsistente }) {
   )
 }
 
-export function TarjetaDerivacion({ asesor }: { asesor: string | null | undefined }) {
+export function TarjetaDerivacion({
+  asesor,
+  alNuevaConversacion,
+}: {
+  asesor: string | null | undefined
+  // Solo mientras la conversación sigue derivada.
+  alNuevaConversacion?: () => void
+}) {
   return (
     <div className="flex items-center gap-3 rounded-lg border border-naranja/30 bg-naranja/8 p-3">
       <Avatar icono="support_agent" tono="bg-accion text-white" />
@@ -158,6 +165,15 @@ export function TarjetaDerivacion({ asesor }: { asesor: string | null | undefine
         <span className="text-body-sm text-on-surface-variant">
           Sus respuestas aparecerán en esta conversación.
         </span>
+        {alNuevaConversacion && (
+          <button
+            type="button"
+            onClick={alNuevaConversacion}
+            className="mt-1 self-start text-label-md text-primary-container underline"
+          >
+            Mientras tanto, seguir con el asistente en una conversación nueva
+          </button>
+        )}
       </div>
     </div>
   )

@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest'
 import { dispositivos, huellaSimulada } from '../../lib/huella'
 import {
   ACCION_CONFIRMADA,
+  CONVERSACION,
   api,
   DESAFIO,
   DISPOSITIVO,
@@ -386,5 +387,82 @@ describe('derivación a un asesor', () => {
     await abrirChat()
     await escribir('asesor')
     expect(await screen.findByText('Te atiende un asesor')).toBeInTheDocument()
+  })
+})
+
+describe('nueva conversación', () => {
+  function conversacionesNuevas() {
+    const creadas: string[] = []
+    const rutas: string[] = []
+    servidor.use(
+      http.post(api('/chat/conversaciones'), () => {
+        const id = `conv-${creadas.length + 1}`
+        creadas.push(id)
+        return HttpResponse.json({ ...CONVERSACION, id_conversacion: id }, { status: 201 })
+      }),
+      http.post(api('/chat/conversaciones/:id/mensajes'), ({ params }) => {
+        rutas.push(params.id as string)
+        return respuestaSse(EVENTOS_SALDO)
+      }),
+    )
+    return { creadas, rutas }
+  }
+
+  it('aparece cuando hay mensajes y empieza de cero con otra conversación', async () => {
+    const { creadas, rutas } = conversacionesNuevas()
+    await abrirChat()
+    expect(screen.queryByRole('button', { name: 'Nueva conversación' })).not.toBeInTheDocument()
+    await escribir('¿saldo?')
+    await within(conversacion()).findByText(/tiene S\/ 4,850\.75/)
+    await userEvent.click(screen.getByRole('button', { name: 'Nueva conversación' }))
+    expect(await screen.findByText('Asistente IA Amazónico')).toBeInTheDocument()
+    expect(within(conversacion()).queryByText('¿saldo?')).not.toBeInTheDocument()
+    await waitFor(() => expect(screen.getByLabelText('Escribe tu consulta')).toBeEnabled())
+    await escribir('otra pregunta')
+    await within(conversacion()).findByText(/tiene S\/ 4,850\.75/)
+    expect(creadas).toEqual(['conv-1', 'conv-2'])
+    expect(rutas).toEqual(['conv-1', 'conv-2'])
+  })
+
+  it('con la conversación derivada ofrece seguir con el asistente en otra', async () => {
+    const { creadas } = conversacionesNuevas()
+    servidor.use(
+      http.post(api('/chat/conversaciones/:id/mensajes'), () =>
+        respuestaSse([
+          ['token', { texto: 'Te comunico con Martín Alvarado.' }],
+          ['derivar', { asesor: 'Martín Alvarado' }],
+          ['done', DONE],
+        ]),
+      ),
+      // En el servidor la conversación sigue derivada (nadie la cerró).
+      http.get(api('/chat/conversaciones/:id'), ({ params }) =>
+        HttpResponse.json({
+          ...HISTORIAL_VACIO,
+          id_conversacion: params.id,
+          estado: params.id === 'conv-1' ? 'derivada' : 'activa',
+        }),
+      ),
+    )
+    await abrirChat()
+    await escribir('quiero un asesor')
+    await userEvent.click(
+      await screen.findByRole('button', {
+        name: 'Mientras tanto, seguir con el asistente en una conversación nueva',
+      }),
+    )
+    expect(await screen.findByText('Asistente IA Amazónico')).toBeInTheDocument()
+    expect(screen.queryByText('Con asesor')).not.toBeInTheDocument()
+    expect(creadas).toHaveLength(2)
+  })
+
+  it('si no se puede abrir otra conversación lo dice y se queda en la actual', async () => {
+    capturarMensajes()
+    await abrirChat()
+    await escribir('¿saldo?')
+    await within(conversacion()).findByText(/tiene S\/ 4,850\.75/)
+    servidor.use(http.post(api('/chat/conversaciones'), () => HttpResponse.error()))
+    await userEvent.click(screen.getByRole('button', { name: 'Nueva conversación' }))
+    expect(await screen.findByText(/No se pudo abrir otra conversación/)).toBeInTheDocument()
+    expect(within(conversacion()).getByText('¿saldo?')).toBeInTheDocument()
   })
 })

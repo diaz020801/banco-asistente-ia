@@ -65,6 +65,8 @@ export type AccionReducer =
   | { tipo: 'cortado'; idRespuesta: string; error: string }
   | { tipo: 'accion'; idAccion: string; cambios: Partial<AccionChat> }
   | { tipo: 'sondeo'; mensajes: MensajeSalida[]; estado: EstadoConversacion }
+  // Conversación nueva: la anterior (por ejemplo, derivada a un asesor) queda en el servidor.
+  | { tipo: 'reiniciar' }
 
 export const estadoInicial: EstadoChat = { mensajes: [], estadoConversacion: 'activa', vistos: [] }
 
@@ -188,5 +190,7 @@ export function reducirChat(estado: EstadoChat, accion: AccionReducer): EstadoCh
       }
     case 'sondeo':
       return aplicarSondeo(estado, accion.mensajes, accion.estado)
+    case 'reiniciar':
+      return estadoInicial
   }
 }

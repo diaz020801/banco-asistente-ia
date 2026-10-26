@@ -1,4 +1,4 @@
-import { useQuery } from '@tanstack/react-query'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useCallback, useEffect, useReducer, useRef, useState } from 'react'
 import { crearConversacion, enviarMensaje, obtenerConversacion } from '../../api/chat'
 import { mensajeParaCliente } from '../../api/errores'
@@ -29,6 +29,18 @@ export function useChat() {
   useSondeoAsesor(id, estado.estadoConversacion === 'derivada' && !enviando, despachar)
 
   useEffect(() => () => control.current?.abort(), [])
+
+  // Abre otra conversación con el asistente. Sirve sobre todo cuando la actual quedó derivada a
+  // un asesor: esa sigue en su bandeja y el cliente puede seguir con la IA.
+  const consultas = useQueryClient()
+  const nueva = useMutation({
+    mutationFn: crearConversacion,
+    onSuccess: (creada) => {
+      control.current?.abort()
+      consultas.setQueryData(claveConversacion, creada)
+      despachar({ tipo: 'reiniciar' })
+    },
+  })
 
   const transmitir = useCallback(
     async (idRespuesta: string, pedido: MensajeCrear) => {
@@ -91,6 +103,9 @@ export function useChat() {
     enviar,
     reintentar,
     actualizarAccion,
+    nuevaConversacion: () => nueva.mutate(),
+    creandoConversacion: nueva.isPending,
+    errorNuevaConversacion: nueva.error,
   }
 }
 
@@ -135,8 +150,9 @@ function useSondeoAsesor(
     staleTime: 0,
   })
   useEffect(() => {
-    if (sondeo.data) {
+    // Solo la conversación actual: una respuesta tardía de la anterior no se aplica a la nueva.
+    if (sondeo.data && sondeo.data.id_conversacion === id) {
       despachar({ tipo: 'sondeo', mensajes: sondeo.data.mensajes, estado: sondeo.data.estado })
     }
-  }, [sondeo.data, despachar])
+  }, [sondeo.data, id, despachar])
 }
