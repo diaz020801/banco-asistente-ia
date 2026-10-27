@@ -116,7 +116,7 @@ NUMERO_VALIDO = re.compile(
 MONEDAS = {"s/": "PEN", "sol": "PEN", "luc": "PEN", "man": "PEN", "$": "USD", "us$": "USD"}
 
 
-def _a_decimal(texto: str) -> Decimal | None:
+def a_decimal(texto: str) -> Decimal | None:
     """'1,500.50', '1.500,50', '1,500', '1.500' y '12,5' → montos. El último separador seguido de
     3 dígitos es de miles (en dinero no hay 3 decimales)."""
     texto = texto.rstrip(".,")
@@ -142,11 +142,11 @@ def extraer_entidades(texto: str) -> dict[str, Any]:
     original = sin_tildes(texto.lower())
     entidades: dict[str, Any] = {}
     if m := MONTO_ANTES.search(original):
-        entidades["monto"], entidades["moneda"] = _a_decimal(m.group(2)), _moneda(m.group(1))
+        entidades["monto"], entidades["moneda"] = a_decimal(m.group(2)), _moneda(m.group(1))
     elif m := MONTO_DESPUES.search(original):
-        entidades["monto"], entidades["moneda"] = _a_decimal(m.group(1)), _moneda(m.group(2))
+        entidades["monto"], entidades["moneda"] = a_decimal(m.group(1)), _moneda(m.group(2))
     elif m := MONTO_SOLO.search(original):
-        entidades["monto"] = _a_decimal(m.group(1))
+        entidades["monto"] = a_decimal(m.group(1))
     if entidades.get("monto") is None:
         entidades.pop("monto", None)
         entidades.pop("moneda", None)
@@ -236,10 +236,14 @@ REGLAS: dict[str, list[re.Pattern[str]]] = {
         r"\b(hacer|haz|hazme|realiza\w*|efectua\w*|nueva|nuevo) (una |un |el )?"
         r"(transferencia|deposito|pago|yapeo)\b",
         r"\b(yapear|yapea|depositar|deposita) (a|al|para)\b",
+        # Pruebas en el celular (25/10/2026): "quiero que deposites", "una operación a otra cuenta".
+        r"\bque (le |les )?(deposites|transfieras|envies|mandes|pases|yapees|abones)\b",
+        r"\b(operacion|envio|transaccion) (a|para|hacia) (otra|una|la|mi|su) cuenta\b",
     ),
     "consultar_movimientos": _r(
         r"\bmovimiento\w*|\bmovidas\b",
         r"\bhistorial\b",
+        r"\bcuanto (tenia|tuve|habia)\b",  # el saldo de antes está en los movimientos
         r"\b(ultim\w*|recientes)\s+(\d+\s+)?(operaciones|compras|transacciones|transferencias|"
         r"consumos|pagos|cargos|abonos|depositos|gastos|retiros)",
         r"\b(en que|que) (he )?gast\w*",
@@ -334,6 +338,13 @@ RECIBIDO_O_HISTORIAL = _r(
     r"\b(gaste|he gastado|compre|he comprado|pague|he pagado|saque|he sacado|retire|"
     r"he retirado|transferi|he transferido|mande|he mandado|envie|he enviado|deposite|"
     r"he depositado|he hecho)\b",
+)
+CUANDO_FUE = re.compile(r"^(y )?(a que hora|cuando|que dia|en que fecha)\b")
+# "¿Qué sabes hacer?": el saludo ya lista lo que hace el asistente.
+CAPACIDADES = re.compile(
+    r"^(y )?(que|cuales|en que) (\w+ ){0,2}?(sabes|puedes|podes|haces|ofreces)"
+    r"( hacer| ayudar\w*)?$|^(ayuda|menu|opciones)$|\bpara que (sirves|eres)\b|"
+    r"\bque (funciones|opciones|servicios) (tienes|ofreces)\b|\bcomo (me )?(puedes ayudar|ayudas)\b"
 )
 NO_ES_DINERO = _r(
     r"\b(whatsapp|facebook|instagram|tiktok|fotos|archivos|videos|contactos|chip|megas|recarga\w*|"
@@ -501,10 +512,20 @@ def _tema_ajeno(texto: str, criticas: set[str]) -> bool:
     return not criticas and _coincide(REGLAS["fuera_de_dominio"], texto)
 
 
+def _cuando_fue(texto: str, criticas: set[str]) -> bool:
+    """'¿A qué hora me depositó Korven?' pregunta por algo que YA pasó en su cuenta: se ve en los
+    movimientos, no en los documentos del banco (pruebas en el celular, 25/10/2026)."""
+    if "bloquear_tarjeta" in criticas or not CUANDO_FUE.search(texto):
+        return False
+    return _coincide(RECIBIDO_O_HISTORIAL, texto)
+
+
 def _antes_de_las_criticas(texto: str, criticas: set[str]) -> Clasificacion | None:
     """Lo que manda sobre las palabras de una operación: temas ajenos, preguntas, historial."""
     if _tema_ajeno(texto, criticas):
         return Clasificacion("fuera_de_dominio", CONFIANZA_REGLA)
+    if _cuando_fue(texto, criticas):
+        return Clasificacion("consultar_movimientos", CONFIANZA_REGLA)
     if _es_informativa(texto, criticas):
         return Clasificacion("consulta_producto", CONFIANZA_REGLA)
     if _coincide(RECIBIDO_O_HISTORIAL, texto) and "bloquear_tarjeta" not in criticas:
@@ -571,12 +592,28 @@ def _mensaje_entero(cuerpo: str) -> Clasificacion | None:
 def por_reglas(texto: str) -> Clasificacion | None:
     entidades = extraer_entidades(texto)
     cuerpo = _sin_saludo_inicial(texto)
-    if _es_saludo(normalizar(texto)) or not normalizar(cuerpo):
+    normalizado = normalizar(cuerpo)
+    if _es_saludo(normalizar(texto)) or not normalizado or CAPACIDADES.search(normalizado):
         return Clasificacion("saludo", CONFIANZA_REGLA, entidades)
     decision = _decidir(_clausulas(cuerpo)) or _mensaje_entero(cuerpo)
     if decision is None:
         return None
     return Clasificacion(decision.intencion, decision.confianza, entidades)
+
+
+ASESOR = re.compile(r"\b(asesor\w*|humano|persona real|operador\w*|ejecutiv[oa])\b")
+SOBRE_EL_ASESOR = re.compile(r"\bque (es|hace|son|hacen)\b|\bcuanto\b|\beres\b")
+
+
+def pide_asesor(texto: str) -> bool:
+    """'asesor', 'quiero hablar con un humano': el cliente pide una persona (la respuesta sin
+    información se lo ofrece). Una pregunta sobre asesores ("¿qué hace un asesor?") no."""
+    normalizado = normalizar(texto)
+    if len(normalizado.split()) > 8 or SOBRE_EL_ASESOR.search(normalizado):
+        return False
+    if MARCADOR.search(texto) or "monto" in extraer_entidades(texto):
+        return False  # "transfiere 100 a mi asesor": es una operación
+    return bool(ASESOR.search(normalizado))
 
 
 def senales_criticas(texto: str) -> bool:

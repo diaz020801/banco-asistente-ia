@@ -74,8 +74,14 @@ def transferencia_preparada(
     )
 
 
-def transferencia_faltan_datos(faltan: list[str]) -> str:
-    return f"Para preparar la transferencia necesito {' y '.join(faltan)}."
+def transferencia_faltan_datos(
+    faltan: list[str], monto: Decimal | None = None, moneda: str = "PEN", con_destino: bool = False
+) -> str:
+    """Dice lo que ya anotó: el cliente puede mandar lo que falta en el mensaje siguiente."""
+    anotado = [dinero(monto, moneda)] if monto else []
+    anotado += ["la cuenta de destino"] if con_destino else []
+    previo = f"Anoté {' y '.join(anotado)}. " if anotado else ""
+    return f"{previo}Para preparar la transferencia necesito {' y '.join(faltan)}."
 
 
 def transferencia_no_posible(motivo: str) -> str:
@@ -85,6 +91,11 @@ def transferencia_no_posible(motivo: str) -> str:
 def derivacion(asesor: str | None) -> str:
     quien = f"con {asesor}, " if asesor else "con un asesor, "
     return f"No estoy seguro de haber entendido. Te comunico {quien}que te ayudará enseguida."
+
+
+def asesor_pedido(asesor: str | None) -> str:
+    quien = f"con {asesor}" if asesor else "con un asesor"
+    return f"Claro, te comunico {quien}. Sus respuestas aparecerán en esta conversación."
 
 
 def conversacion_derivada() -> str:

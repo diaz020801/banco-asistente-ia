@@ -176,6 +176,29 @@ def test_version_3_por_tipo_de_error(texto, intencion):
     assert resultado is not None and resultado.intencion == intencion and resultado.es_confiable
 
 
+@pytest.mark.parametrize(
+    ("texto", "intencion"),
+    [
+        # Frases de las pruebas en el celular (25/10/2026) que antes se derivaban o se confundían.
+        ("Quiero que deposites", "transferir"),
+        ("Quiero hacer una operación a otra cuenta", "transferir"),
+        ("A qué hora korven me depositó 500 soles", "consultar_movimientos"),
+        ("cuándo me depositaron mi sueldo", "consultar_movimientos"),
+        ("Y antes de la transferencia cuanto tenía", "consultar_movimientos"),
+        ("¿Qué sabes hacer?", "saludo"),
+        ("¿En qué me puedes ayudar?", "saludo"),
+        ("ayuda", "saludo"),
+        # Lo que no debía cambiar.
+        ("Puedes hacer movimientos ?", "consultar_movimientos"),
+        ("a qué hora abren las agencias", "consulta_producto"),
+        ("cuando me depositan la CTS", "consulta_producto"),
+    ],
+)
+def test_pruebas_en_el_celular(texto, intencion):
+    resultado = por_reglas(texto)
+    assert resultado is not None and resultado.intencion == intencion and resultado.es_confiable
+
+
 def test_prudencia_dos_operaciones_sin_pedido_explicito_se_derivan():
     """Una frase apunta a saldo y otra a transferir, y ninguna se pidió con 'quiero' o un
     imperativo: se deriva en vez de adivinar."""
