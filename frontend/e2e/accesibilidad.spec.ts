@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 import { mkdirSync, writeFileSync } from 'node:fs'
+import QRCode from 'qrcode'
 
 const CARPETA = 'e2e-resultados/axe'
 import { escribirCodigo, ingresar, ir } from './ayudas'
@@ -111,6 +112,30 @@ test('transferencia', async ({ page }) => {
   await page.getByRole('dialog').getByRole('button', { name: 'Confirmar transferencia' }).click()
   await expect(page.getByRole('heading', { name: 'Transferencia realizada' })).toBeVisible()
   await revisar(page, 'Transferencia realizada')
+})
+
+test('QR: mi QR para cobrar, pagar con QR y transferencia desde un QR', async ({ page }) => {
+  await ingresar(page)
+  await page.getByRole('button', { name: 'Mostrar mi QR para cobrar' }).first().click()
+  await expect(page.getByRole('img', { name: /Código QR de tu/ })).toBeVisible()
+  await revisar(page, 'Mi QR para cobrar')
+  await page.getByRole('button', { name: 'Listo' }).click()
+  await ir(page, 'Operaciones')
+  await page.getByRole('link', { name: /Pagar con QR/ }).click()
+  await expect(page.getByText(/No pudimos usar la cámara/)).toBeVisible()
+  await revisar(page, 'Pagar con QR (sin cámara)')
+  const subir = async (texto: string) =>
+    page.getByLabel(/Elegir imagen del QR/).setInputFiles({
+      name: 'qr.png',
+      mimeType: 'image/png',
+      buffer: await QRCode.toBuffer(texto),
+    })
+  await subir('https://ejemplo.com')
+  await expect(page.getByRole('alert')).toBeVisible()
+  await revisar(page, 'Pagar con QR (QR ajeno)')
+  await subir('bancoamazonico://pagar?v=1&cci=00219311223344012012&moneda=PEN')
+  await expect(page.getByText('Titular: Ana M*** R***')).toBeVisible()
+  await revisar(page, 'Transferir desde un QR')
 })
 
 test('chat con el asistente', async ({ page }) => {

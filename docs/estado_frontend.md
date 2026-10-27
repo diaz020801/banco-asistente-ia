@@ -7,7 +7,7 @@ Traspaso al 25/10/2026. Para retomar el trabajo en una sesión nueva de Claude o
 - Carpeta `frontend/`, rama **`feature/BAI-100-frontend`**. El 25/10/2026 el equipo **eligió este
   frontend** (había otro en paralelo) y se integró en `develop` con un PR.
 - **No cambiar el backend** desde el frontend: si hace falta algo, avisar primero.
-- Avance: **fases 0 a 9 terminadas**. 323 pruebas (Vitest + MSW) + 16 e2e (Playwright) + humo
+- Avance: **fases 0 a 9 terminadas**. 345 pruebas (Vitest + MSW) + 18 e2e (Playwright) + humo
   real, oxlint + Prettier + `tsc` sin errores. Cada fase se probó también contra el backend real, y
   el 25/10/2026 se hizo el recorrido completo en un celular real (login con TOTP, huella,
   consultas, transferencias, chat y asesor): todo funcionó.
@@ -54,6 +54,14 @@ F-11 (k6) ya está hecho por el backend en `qa/k6/`.
   está derivada, en la tarjeta del asesor. La derivada queda en la bandeja del asesor y el cliente
   sigue con la IA en otra (`POST /chat/conversaciones`); el backend no cambió. El sondeo solo aplica
   respuestas de la conversación actual.
+- **QR para transferir, al estilo Yape (26/10/2026):** cada cuenta tiene "Mi QR" (botón junto a
+  copiar CCI, en Inicio y en el detalle) y Operaciones tiene "Pagar con QR" (`/escanear`). El QR
+  solo lleva `bancoamazonico://pagar?v=1&cci=<20 dígitos>&moneda=PEN|USD` (`lib/qr.ts`, formato
+  estricto: cualquier otro QR se rechaza). Al leerlo se abre `/transferir?cci=…&moneda=…` con el
+  destino lleno, la cuenta de la misma moneda, el titular visible y el foco en el monto; sigue la
+  misma hoja de step-up e idempotencia. Lectura con la cámara del WebView (`getUserMedia`) y
+  `jsqr`, o desde una imagen de la galería; el QR se dibuja con `qrcode` como SVG. Sin plugin
+  nativo: el APK solo agrega el permiso `CAMERA` (opcional). El backend no cambió.
 - **Celulares probados:** Redmi Note 12S (`2303ERA42L`) y Redmi Note 11 Pro+ 5G (`21091116UG`),
   ambos con el APK por USB (`adb -s <serie> install -r …` y `adb -s <serie> reverse tcp:8443 tcp:8443`).
 
@@ -62,10 +70,10 @@ F-11 (k6) ya está hecho por el backend en `qa/k6/`.
 | Carpeta | Qué hay |
 |---|---|
 | `api/` | `cliente.ts` (Bearer, `ErrorApi`, 401 → login), `sesion.ts`, `tipos.ts` (copiados de `backend/app/schemas/`), `auth.ts`, `banco.ts` |
-| `lib/` | `dinero.ts` (montos como texto), `huella.ts`, `firma.ts` (HMAC), `fechas.ts` (hora de Lima), `formato.ts`, `preferencias.ts` |
+| `lib/` | `dinero.ts` (montos como texto), `huella.ts`, `firma.ts` (HMAC), `fechas.ts` (hora de Lima), `formato.ts`, `preferencias.ts`, `qr.ts` (contenido del QR), `camara.ts` (cámara + jsQR) |
 | `sesion/` | `RutaProtegida`, `AvisoInactividad`, `ChipSesion`, `ganchos.ts` |
 | `componentes/` | `Plantilla`, `NavegacionInferior`, `FilaMovimiento`, `EstadoCarga`; `ui/` con `Boton`, `Tarjeta`, `Chip`, `Monto`, `HojaInferior` (`<dialog>`), `EntradaCodigo` |
-| `paginas/` | `ingreso/` (login + segundo factor), `inicio/`, `CuentaDetalle`, `Operaciones`, `Seguridad`, `Asistente` (provisional), `Catalogo` (solo desarrollo, `/diseno`) |
+| `paginas/` | `ingreso/` (login + segundo factor), `inicio/`, `CuentaDetalle`, `Operaciones`, `transferir/` (formulario, `EscanearQr`), `Seguridad`, `Asistente` (provisional), `Catalogo` (solo desarrollo, `/diseno`) |
 | `pruebas/` | `preparar.ts`, `utilidades.tsx` (`renderizarRuta`), `mocks/` (MSW con los esquemas reales) |
 
 ## 4. Cómo levantar todo (PowerShell)

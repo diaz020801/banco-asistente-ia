@@ -39,7 +39,7 @@ interface Pedido {
   tipo: EstadoBloqueo
 }
 
-// Transferir y tarjetas con bloqueo confirmado por huella o TOTP (F-03, F-05).
+// Transferir, pagar con QR y tarjetas con bloqueo confirmado por huella o TOTP (F-03, F-05).
 export function Operaciones() {
   const consultas = useQueryClient()
   const tarjetas = useQuery({ queryKey: claves.tarjetas, queryFn: obtenerTarjetas })
@@ -73,6 +73,21 @@ export function Operaciones() {
           <span className="font-titulo text-headline-sm text-primary">Transferir</span>
           <span className="text-body-sm text-on-surface-variant">
             A otra cuenta del banco, por CCI o número de cuenta
+          </span>
+        </span>
+        <Icono nombre="chevron_right" className="text-on-surface-variant" />
+      </Link>
+      <Link
+        to="/escanear"
+        className="flex items-center gap-3 rounded-lg border border-tinta/6 bg-surface-container-lowest p-4 shadow-nivel1 transition active:scale-[0.985]"
+      >
+        <span className="flex size-11 items-center justify-center rounded-md bg-primary-container text-white">
+          <Icono nombre="qr_code_scanner" />
+        </span>
+        <span className="flex flex-1 flex-col">
+          <span className="font-titulo text-headline-sm text-primary">Pagar con QR</span>
+          <span className="text-body-sm text-on-surface-variant">
+            Escanea el QR de otra cuenta y digita el monto
           </span>
         </span>
         <Icono nombre="chevron_right" className="text-on-surface-variant" />

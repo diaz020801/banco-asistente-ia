@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import QRCode from 'qrcode'
 import { escribirCodigo, ingresar, ir } from './ayudas'
 
 // Flujos principales de la app (F-10) en un navegador real con la API simulada por MSW.
@@ -38,6 +39,47 @@ test('transferencia por CCI con titular, resumen y confirmación TOTP', async ({
   await escribirCodigo(page)
   await hoja.getByRole('button', { name: 'Confirmar transferencia' }).click()
   await expect(page.getByRole('heading', { name: 'Transferencia realizada' })).toBeVisible()
+})
+
+test('pagar con QR: imagen del QR → titular → monto → confirmación', async ({ page }) => {
+  // El QR se genera como lo hace "Mi QR" y se lee de verdad (createImageBitmap + canvas + jsQR).
+  // Sin cámara en Playwright, getUserMedia falla y la pantalla ofrece elegir una imagen.
+  const png = await QRCode.toBuffer(
+    'bancoamazonico://pagar?v=1&cci=00219311223344012012&moneda=PEN',
+  )
+  await ingresar(page)
+  await ir(page, 'Operaciones')
+  await page.getByRole('link', { name: /Pagar con QR/ }).click()
+  await expect(page.getByText(/No pudimos usar la cámara/)).toBeVisible()
+  await page.getByLabel(/Elegir imagen del QR/).setInputFiles({
+    name: 'qr.png',
+    mimeType: 'image/png',
+    buffer: png,
+  })
+  await expect(page.getByText('Pago con QR: revisa el titular y digita el monto.')).toBeVisible()
+  await expect(page.getByText('Titular: Ana M*** R***')).toBeVisible()
+  await expect(page.getByLabel('Monto')).toBeFocused()
+  await page.keyboard.type('25')
+  await page.getByRole('button', { name: 'Continuar' }).click()
+  await escribirCodigo(page)
+  const hoja = page.getByRole('dialog', { name: 'Confirmar transferencia' })
+  await hoja.getByRole('button', { name: 'Confirmar transferencia' }).click()
+  await expect(page.getByRole('heading', { name: 'Transferencia realizada' })).toBeVisible()
+})
+
+test('pagar con QR: un QR ajeno al banco no abre nada', async ({ page }) => {
+  await ingresar(page)
+  await ir(page, 'Operaciones')
+  await page.getByRole('link', { name: /Pagar con QR/ }).click()
+  await page.getByLabel(/Elegir imagen del QR/).setInputFiles({
+    name: 'otro.png',
+    mimeType: 'image/png',
+    buffer: await QRCode.toBuffer('https://ejemplo.com/pagar?monto=999'),
+  })
+  await expect(page.getByRole('alert')).toHaveText(
+    'Este QR no es de una cuenta del Banco Amazónico.',
+  )
+  await expect(page).toHaveURL(/\/escanear$/)
 })
 
 test('bloqueo temporal de tarjeta con segundo factor', async ({ page }) => {

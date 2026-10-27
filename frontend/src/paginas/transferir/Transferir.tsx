@@ -4,10 +4,18 @@ import { useSearchParams } from 'react-router'
 import { claves, obtenerPosicion } from '../../api/banco'
 import { ErrorApi } from '../../api/errores'
 import { transferir } from '../../api/operaciones'
-import type { Cuenta, DatosTransferencia, PruebaMfa, TransferenciaSalida } from '../../api/tipos'
+import type {
+  Cuenta,
+  DatosTransferencia,
+  Moneda,
+  PruebaMfa,
+  TransferenciaSalida,
+} from '../../api/tipos'
 import { ErrorCarga, Esqueleto } from '../../componentes/EstadoCarga'
 import { HojaConfirmacion } from '../../componentes/HojaConfirmacion'
 import { Plantilla } from '../../componentes/Plantilla'
+import { Icono } from '../../componentes/ui/Icono'
+import { contenidoQr, leerQr, type DestinoQr } from '../../lib/qr'
 import { FormularioTransferencia } from './FormularioTransferencia'
 import { ResultadoTransferencia, ResumenTransferencia } from './Resumen'
 import type { Formulario } from './validacion'
@@ -27,17 +35,43 @@ interface Intento {
 const mismosDatos = (a: DatosTransferencia, b: DatosTransferencia) =>
   JSON.stringify(a) === JSON.stringify(b)
 
+function destinoDeParametros(parametros: URLSearchParams): DestinoQr | null {
+  const cci = parametros.get('cci')
+  const moneda = parametros.get('moneda')
+  if (!cci || !moneda) return null
+  return leerQr(contenidoQr({ cci, moneda: moneda as Moneda }))
+}
+
+// Desde "Pagar con QR" el CCI y la moneda vienen en la URL (y se validan otra vez aquí). La cuenta
+// de origen por defecto es la de la misma moneda, hasta que el cliente elija otra.
+function useFormulario(parametros: URLSearchParams, cuentas: Cuenta[] | undefined) {
+  const [qr] = useState(() => destinoDeParametros(parametros))
+  const [formulario, setFormulario] = useState<Formulario>(() => ({
+    idOrigen: parametros.get('origen') ?? '',
+    tipoDestino: 'cci',
+    destino: qr?.cci ?? '',
+    monto: '',
+  }))
+  const origenQr = qr ? cuentas?.find((c) => c.moneda === qr.moneda)?.id_cuenta : undefined
+  const idOrigen = formulario.idOrigen || (origenQr ?? '')
+  return { qr, formulario: { ...formulario, idOrigen }, setFormulario }
+}
+
+function AvisoQr() {
+  return (
+    <output className="flex items-center gap-2 rounded bg-primary-fixed/50 px-4 py-3 text-body-md text-primary">
+      <Icono nombre="qr_code_scanner" className="text-[20px]" />
+      Pago con QR: revisa el titular y digita el monto.
+    </output>
+  )
+}
+
 // Transferencia con step-up e idempotencia (sección 4 de docs/guia_frontend.md, F-05).
 export function Transferir() {
   const [parametros] = useSearchParams()
   const consultas = useQueryClient()
   const posicion = useQuery({ queryKey: claves.posicion, queryFn: obtenerPosicion })
-  const [formulario, setFormulario] = useState<Formulario>({
-    idOrigen: parametros.get('origen') ?? '',
-    tipoDestino: 'cci',
-    destino: '',
-    monto: '',
-  })
+  const { qr, formulario, setFormulario } = useFormulario(parametros, posicion.data?.cuentas)
   const [intento, setIntento] = useState<Intento | null>(null)
   const [confirmando, setConfirmando] = useState(false)
   const [resultado, setResultado] = useState<Resultado | null>(null)
@@ -78,12 +112,16 @@ export function Transferir() {
       ) : posicion.isError ? (
         <ErrorCarga error={posicion.error} reintentar={() => posicion.refetch()} />
       ) : (
-        <FormularioTransferencia
-          cuentas={posicion.data.cuentas}
-          formulario={formulario}
-          alCambiar={setFormulario}
-          alContinuar={continuar}
-        />
+        <>
+          {qr && <AvisoQr />}
+          <FormularioTransferencia
+            cuentas={posicion.data.cuentas}
+            formulario={formulario}
+            alCambiar={setFormulario}
+            alContinuar={continuar}
+            enfocarMonto={qr !== null}
+          />
+        </>
       )}
       {intento && (
         <HojaConfirmacion

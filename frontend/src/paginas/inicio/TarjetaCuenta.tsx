@@ -1,6 +1,7 @@
 import { Link } from 'react-router'
 import type { Cuenta } from '../../api/tipos'
 import { BotonCopiar } from '../../componentes/BotonCopiar'
+import { BotonMiQr } from '../../componentes/BotonMiQr'
 import { Chip } from '../../componentes/ui/Chip'
 import { Icono } from '../../componentes/ui/Icono'
 import { Monto } from '../../componentes/ui/Monto'
@@ -9,7 +10,7 @@ import { formatearCci } from '../../lib/formato'
 
 const ICONO_MONEDA = { PEN: 'account_balance_wallet', USD: 'attach_money' }
 
-// Cuenta principal: número, CCI con copiar, saldo disponible y acciones.
+// Cuenta principal: número, CCI con copiar y su QR para cobrar, saldo disponible y acciones.
 export function TarjetaCuentaPrincipal({ cuenta, oculto }: { cuenta: Cuenta; oculto: boolean }) {
   return (
     <Tarjeta className="flex flex-col gap-3">
@@ -34,7 +35,10 @@ export function TarjetaCuentaPrincipal({ cuenta, oculto }: { cuenta: Cuenta; ocu
           </span>
           <span className="font-mono text-body-sm text-primary">{formatearCci(cuenta.cci)}</span>
         </div>
-        <BotonCopiar texto={cuenta.cci} etiqueta="Copiar CCI" />
+        <div className="flex items-center">
+          <BotonMiQr cuenta={cuenta} />
+          <BotonCopiar texto={cuenta.cci} etiqueta="Copiar CCI" />
+        </div>
       </div>
       <div className="flex flex-col">
         <span className="text-body-sm text-on-surface-variant">Saldo disponible</span>

@@ -33,4 +33,8 @@
     <!-- Permissions -->
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Pagar con QR: la página lee la cámara con getUserMedia y Capacitor pide este permiso la
+         primera vez. No es obligatoria: sin cámara se puede elegir una imagen del QR. -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
 </manifest>
