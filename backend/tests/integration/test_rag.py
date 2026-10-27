@@ -53,7 +53,7 @@ async def test_carga_idempotente_y_actualizacion(sesion, tmp_path):
         shutil.copy(archivo, tmp_path)
     emb = EmbeddingsFalso()
     primera = await rag.cargar_documentos(sesion, emb, tmp_path)
-    assert set(primera.values()) == {"nuevo"} and len(primera) == 3
+    assert set(primera.values()) == {"nuevo"} and len(primera) == 4
     fragmentos = await sesion.scalar(select(func.count()).select_from(FragmentoRAG))
     assert fragmentos >= 20
 
@@ -65,7 +65,7 @@ async def test_carga_idempotente_y_actualizacion(sesion, tmp_path):
     tercera = await rag.cargar_documentos(sesion, emb, tmp_path)
     assert tercera["preguntas_frecuentes.md"] == "actualizado"
     assert await rag.version_documentos(sesion) != version_antes
-    assert await sesion.scalar(select(func.count()).select_from(DocumentoRAG)) == 3
+    assert await sesion.scalar(select(func.count()).select_from(DocumentoRAG)) == 4
     assert await sesion.scalar(select(func.count()).select_from(FragmentoRAG)) == fragmentos + 1
 
 
@@ -81,6 +81,14 @@ async def test_la_respuesta_usa_los_fragmentos_y_cita_la_fuente(cliente_con_sesi
     assert generar.sistema == rag.SISTEMA_RAG
     assert "Fragmentos oficiales" in generar.contenido and "4,50 %" in generar.contenido
     assert texto == llm.respuesta
+
+
+async def test_la_guia_de_la_app_responde_como_cerrar_una_cuenta(cliente_con_sesion, llm):
+    """Pruebas en el celular (25/10/2026): faltaba un documento sobre la app y cerrar cuentas."""
+    done, _ = await preguntar(cliente_con_sesion, "¿Cómo cierro o elimino mi cuenta?")
+    assert "Guía de la app y del asistente" in done["fuentes"]
+    generar = [ll for ll in llm.llamadas if ll.operacion == "generar"][-1]
+    assert "presentando tu DNI" in generar.contenido
 
 
 async def test_si_nada_es_relevante_no_inventa(cliente_con_sesion, llm, monkeypatch):

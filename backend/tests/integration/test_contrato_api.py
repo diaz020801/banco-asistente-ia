@@ -20,7 +20,7 @@ async def test_health(cliente_con_sesion):
     [
         ("¿cuánto tengo?", None, "consultar_saldo"),
         ("bloquea mi tarjeta [TARJETA_1]", "accion", "bloquear_tarjeta"),
-        ("quiero hablar con un asesor", "derivar", "fuera_de_dominio"),
+        ("quiero hablar con un asesor", "derivar", None),  # deriva sin pasar por el modelo
     ],
 )
 async def test_chat_streaming(cliente_con_sesion, texto, evento_extra, intencion):

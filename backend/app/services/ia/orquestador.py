@@ -34,12 +34,14 @@ from app.schemas.cuentas import CuentaSalida
 from app.schemas.tarjetas import TarjetaSalida
 from app.services import acciones, cuentas, tarjetas, transferencias
 from app.services.errores import NoEncontradoError
-from app.services.ia import cache, plantillas, rag
+from app.services.ia import borrador, cache, plantillas, rag
 from app.services.ia.clasificador import (
     CONFIANZA_REGLA,
     Clasificacion,
     clasificar,
+    extraer_entidades,
     normalizar,
+    pide_asesor,
     por_reglas,
 )
 from app.services.ia.embeddings import EmbeddingsNoDisponiblesError, ModeloEmbeddings
@@ -102,6 +104,7 @@ class Contexto:
     servicios: Servicios
     modelo: str  # "azul:1.0": clave de la caché
     consulta: cache.Consulta | None = None  # ya calculada si la pregunta es cacheable
+    pendiente: borrador.Borrador | None = None  # transferencia a medias del mensaje anterior
 
     def plan(self, texto: str, extras: list[Evento] | None = None) -> Plan:
         c = self.clasificacion
@@ -205,12 +208,29 @@ def _faltantes(monto: Decimal | None, cci: str | None, numero: str | None) -> li
     return faltan
 
 
-async def _transferir(ctx: Contexto) -> Plan:
-    monto = ctx.clasificacion.entidades.get("monto")
-    moneda = ctx.clasificacion.entidades.get("moneda") or "PEN"
+def _datos_transferencia(ctx: Contexto) -> borrador.Borrador:
+    """Lo que trae este mensaje, completado con lo que quedó del anterior."""
+    previo = ctx.pendiente or borrador.Borrador()
+    entidades = ctx.clasificacion.entidades
+    monto = entidades.get("monto")
+    if monto is None and ctx.pendiente is not None:
+        monto = borrador.monto_suelto(ctx.texto) or previo.monto
     cci, numero = _destino(ctx)
+    if not (cci or numero):
+        cci, numero = previo.cci, previo.numero
+    return borrador.Borrador(monto, entidades.get("moneda") or previo.moneda, cci, numero)
+
+
+async def _transferir(ctx: Contexto) -> Plan:
+    datos = _datos_transferencia(ctx)
+    monto, cci, numero = datos.monto, datos.cci, datos.numero
+    moneda = datos.moneda or "PEN"
+    redis, id_conversacion = ctx.servicios.redis, ctx.entrada.id_conversacion
     if faltan := _faltantes(monto, cci, numero):
-        return ctx.plan(plantillas.transferencia_faltan_datos(faltan))
+        await borrador.guardar(redis, id_conversacion, datos)
+        texto = plantillas.transferencia_faltan_datos(faltan, monto, moneda, bool(cci or numero))
+        return ctx.plan(texto)
+    await borrador.borrar(redis, id_conversacion)
 
     lista = await cuentas.obtener_cuentas(ctx.db, ctx.entrada.id_cliente)
     origen = next((c for c in lista if c.moneda == moneda), None)
@@ -322,21 +342,37 @@ async def _fuera_de_dominio(ctx: Contexto) -> Plan:
     return ctx.plan(plantillas.fuera_de_dominio())
 
 
-async def _derivar(ctx: Contexto) -> Plan:
-    asesor = await ctx.db.scalar(select(Asesor).where(Asesor.is_active.is_(True)).limit(1))
-    c = ctx.clasificacion
-    ctx.db.add(
+async def _registrar_derivacion(
+    db: AsyncSession, id_conversacion: uuid.UUID, motivo: str
+) -> str | None:
+    """Deja la conversación en manos de un asesor. Devuelve su nombre."""
+    asesor = await db.scalar(select(Asesor).where(Asesor.is_active.is_(True)).limit(1))
+    db.add(
         Derivacion(
-            id_conversacion=ctx.entrada.id_conversacion,
+            id_conversacion=id_conversacion,
             id_asesor=asesor.id_asesor if asesor else None,
-            motivo=f"confianza {c.confianza:.2f} < 0.80 ({c.intencion}, {c.fuente})",
+            motivo=motivo,
         )
     )
-    conversacion = await ctx.db.get(Conversacion, ctx.entrada.id_conversacion)
+    conversacion = await db.get(Conversacion, id_conversacion)
     conversacion.estado = "derivada"
-    await ctx.db.commit()
-    nombre = asesor.nombres if asesor else None
+    await db.commit()
+    return asesor.nombres if asesor else None
+
+
+async def _derivar(ctx: Contexto) -> Plan:
+    c = ctx.clasificacion
+    motivo = f"confianza {c.confianza:.2f} < 0.80 ({c.intencion}, {c.fuente})"
+    nombre = await _registrar_derivacion(ctx.db, ctx.entrada.id_conversacion, motivo)
     return ctx.plan(plantillas.derivacion(nombre), [evento("derivar", {"asesor": nombre})])
+
+
+async def _asesor_pedido(db: AsyncSession, id_conversacion: uuid.UUID) -> Plan:
+    """El cliente escribió "asesor" (se lo ofrece la respuesta sin información): sin modelo."""
+    motivo = "el cliente pidió hablar con un asesor"
+    nombre = await _registrar_derivacion(db, id_conversacion, motivo)
+    extras = [evento("derivar", {"asesor": nombre})]
+    return Plan(None, None, "plantilla", plantillas.asesor_pedido(nombre), extras=extras)
 
 
 MANEJADORES: dict[str, Callable[[Contexto], Awaitable[Plan]]] = {
@@ -374,7 +410,14 @@ async def _planificar(
     conversacion = await db.get(Conversacion, entrada.id_conversacion)
     if conversacion.estado == "derivada":
         return Plan(None, None, "asesor", plantillas.conversacion_derivada())
+    if pide_asesor(texto):
+        return await _asesor_pedido(db, entrada.id_conversacion)
     reglas = por_reglas(texto)
+    pendiente = await _transferencia_pendiente(
+        servicios.redis, entrada.id_conversacion, reglas, texto
+    )
+    if pendiente is not None:
+        reglas = Clasificacion("transferir", CONFIANZA_REGLA, extraer_entidades(texto))
     clave = await clave_de_cache(db, modelo)
     consulta = None
     if reglas is None or reglas.intencion == "consulta_producto":
@@ -386,8 +429,24 @@ async def _planificar(
             )  # fmt: skip
     llm = servicios.fabrica(modelo.nombre)
     clasificacion = reglas or await clasificar(texto, llm)
-    contexto = Contexto(db, entrada, clasificacion, texto, valores, llm, servicios, clave, consulta)
+    contexto = Contexto(
+        db, entrada, clasificacion, texto, valores, llm, servicios, clave, consulta, pendiente
+    )
     return await decidir(contexto)
+
+
+async def _transferencia_pendiente(
+    redis: Redis, id_conversacion: uuid.UUID, reglas: Clasificacion | None, texto: str
+) -> borrador.Borrador | None:
+    """Si el mensaje anterior dejó una transferencia a medias y este trae el monto o la cuenta, la
+    continúa. Si el cliente pidió otra cosa, se descarta: solo vale para el mensaje siguiente."""
+    previo = await borrador.leer(redis, id_conversacion)
+    if previo is None:
+        return None
+    if borrador.completa(reglas, texto):
+        return previo
+    await borrador.borrar(redis, id_conversacion)
+    return None
 
 
 async def modelo_de_la_conversacion(db: AsyncSession, id_conversacion: uuid.UUID) -> ModeloIA:

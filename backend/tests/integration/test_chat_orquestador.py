@@ -101,6 +101,8 @@ async def test_movimientos_en_soles_y_en_dolares(cliente_con_sesion, conversacio
 async def test_saludo_y_fuera_de_dominio(cliente_con_sesion, conversacion, llm):
     _, texto, _ = await chatear(cliente_con_sesion, conversacion, "hola")
     assert "Banco Amazónico" in texto
+    _, texto, _ = await chatear(cliente_con_sesion, conversacion, "¿qué sabes hacer?")
+    assert "preparar transferencias" in texto
     _, texto, _ = await chatear(cliente_con_sesion, conversacion, "cuéntame un chiste")
     assert "Solo puedo ayudarte" in texto
     assert llm.llamadas == []
@@ -143,6 +145,17 @@ async def test_confianza_baja_deriva_a_un_asesor(cliente_con_sesion, conversacio
     eventos, texto, _ = await chatear(cliente_con_sesion, conversacion, "cuanto tengo")
     assert eventos["meta"]["intencion"] is None and "asesor" in texto
     assert len(llm.llamadas) == llamadas_antes
+
+
+@pytest.mark.parametrize("contenido", ["asesor", "quiero hablar con una persona real"])
+async def test_el_cliente_pide_un_asesor(cliente_con_sesion, conversacion, sesion, llm, contenido):
+    """La respuesta sin información ofrece escribir "asesor": eso deriva sin pasar por el modelo."""
+    eventos, texto, _ = await chatear(cliente_con_sesion, conversacion, contenido)
+    assert eventos["derivar"] == {"asesor": "Martín Alvarado"}
+    assert texto.startswith("Claro, te comunico con Martín Alvarado")
+    assert eventos["meta"]["intencion"] is None and llm.llamadas == []
+    derivacion = await sesion.scalar(select(Derivacion))
+    assert derivacion.motivo == "el cliente pidió hablar con un asesor"
 
 
 # ---------------------------------------------------------------- bloqueo
@@ -226,6 +239,63 @@ async def test_cci_escrito_sin_enmascarar_tambien_funciona(
     assert eventos["accion"]["resumen"]["monto"] == "50.00"
     guardado = " ".join((await sesion.scalars(select(Mensaje.contenido_enmascarado))).all())
     assert ana.cci not in guardado and "[CCI_1]" in guardado
+
+
+# ---------------------------------------------------------------- transferencia en varios mensajes
+
+
+async def test_transferencia_en_tres_mensajes(
+    cliente_con_sesion, conversacion, sesion, redis_pruebas, llm
+):
+    """Pruebas en el celular (25/10/2026): 'quiero transferir' → '[CCI_1]' → '100' se derivaba al
+    asesor porque cada mensaje se leía solo. Ahora se recuerda lo ya dado (cifrado, 5 min)."""
+    ana = await cuenta(sesion, "Ana María")
+    _, texto, _ = await chatear(cliente_con_sesion, conversacion, "quiero transferir a una cuenta")
+    assert "necesito el monto" in texto
+
+    eventos, texto, _ = await chatear(
+        cliente_con_sesion, conversacion, "[CCI_1]", entidades={"[CCI_1]": ana.cci}
+    )
+    assert "accion" not in eventos and "derivar" not in eventos
+    assert texto.startswith("Anoté la cuenta de destino.") and "necesito el monto" in texto
+    # En Redis va cifrado: el CCI real no aparece en claro.
+    guardados = [
+        await redis_pruebas.get(k) async for k in redis_pruebas.scan_iter("chat:borrador:*")
+    ]
+    assert len(guardados) == 1 and ana.cci not in guardados[0]
+
+    eventos, _, _ = await chatear(cliente_con_sesion, conversacion, "100")
+    assert eventos["meta"]["intencion"] == "transferir"
+    accion = await sesion.get(AccionPendiente, uuid.UUID(eventos["accion"]["id_accion"]))
+    assert accion.datos_json["cci_destino"] == ana.cci and accion.datos_json["monto"] == "100.00"
+    assert [k async for k in redis_pruebas.scan_iter("chat:borrador:*")] == []
+    guardado = " ".join((await sesion.scalars(select(Mensaje.contenido_enmascarado))).all())
+    assert ana.cci not in guardado and all(ana.cci not in t for t in llm.textos_recibidos())
+
+
+async def test_monto_primero_y_cuenta_despues(cliente_con_sesion, conversacion, sesion, llm):
+    ana = await cuenta(sesion, "Ana María")
+    _, texto, _ = await chatear(cliente_con_sesion, conversacion, "quiero transferir")
+    _, texto, _ = await chatear(cliente_con_sesion, conversacion, "500 y su cci es :")
+    assert texto.startswith("Anoté S/ 500.00.") and "CCI o el número de cuenta" in texto
+    eventos, _, _ = await chatear(
+        cliente_con_sesion, conversacion, "[CCI_1]", entidades={"[CCI_1]": ana.cci}
+    )
+    assert eventos["accion"]["resumen"]["monto"] == "500.00"
+
+
+async def test_otro_pedido_descarta_la_transferencia_a_medias(
+    cliente_con_sesion, conversacion, sesion, llm
+):
+    ana = await cuenta(sesion, "Ana María")
+    await chatear(cliente_con_sesion, conversacion, "transfiere 100 soles")
+    eventos, _, _ = await chatear(cliente_con_sesion, conversacion, "¿cuánto tengo?")
+    assert eventos["meta"]["intencion"] == "consultar_saldo"
+    eventos, _, _ = await chatear(
+        cliente_con_sesion, conversacion, "[CCI_1]", entidades={"[CCI_1]": ana.cci}
+    )
+    assert "accion" not in eventos
+    assert await sesion.scalar(select(func.count()).select_from(AccionPendiente)) == 0
 
 
 async def test_transferencia_por_numero_de_cuenta(cliente_con_sesion, conversacion, sesion, llm):
