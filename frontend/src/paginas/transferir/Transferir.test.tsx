@@ -265,3 +265,31 @@ describe('confirmación e idempotencia', () => {
     expect(router.state.location.pathname).toBe('/inicio')
   })
 })
+
+describe('transferencia desde un QR', () => {
+  it('llega con el CCI, la cuenta de la misma moneda y el foco en el monto', async () => {
+    iniciarSesionDePrueba(REF)
+    renderizarRuta(`/transferir?cci=${CCI_ANA}&moneda=USD`)
+    expect(await screen.findByText(/Pago con QR/)).toBeInTheDocument()
+    expect(screen.getByLabelText(/Cuenta Simple Dólares/)).toBeChecked()
+    expect(screen.getByLabelText('CCI de destino')).toHaveValue(CCI_ANA)
+    expect(await screen.findByText('Ana M*** R***')).toBeInTheDocument()
+    await waitFor(() => expect(screen.getByLabelText('Monto')).toHaveFocus())
+  })
+
+  it('el cliente puede cambiar la cuenta de origen', async () => {
+    iniciarSesionDePrueba(REF)
+    renderizarRuta(`/transferir?cci=${CCI_ANA}&moneda=USD`)
+    await userEvent.click(await screen.findByLabelText(/Cuenta Simple Soles/))
+    expect(screen.getByLabelText(/Cuenta Simple Soles/)).toBeChecked()
+  })
+
+  it.each([
+    ['CCI incompleto', '?cci=00219&moneda=PEN'],
+    ['moneda inventada', `?cci=${CCI_ANA}&moneda=EUR`],
+  ])('con datos inválidos en la URL (%s) es el formulario normal', async (_, consulta) => {
+    await abrir(`/transferir${consulta}`)
+    expect(screen.queryByText(/Pago con QR/)).not.toBeInTheDocument()
+    expect(screen.getByLabelText('CCI de destino')).toHaveValue('')
+  })
+})

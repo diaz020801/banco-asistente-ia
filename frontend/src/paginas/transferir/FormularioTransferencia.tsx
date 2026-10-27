@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { useId, useState, type FormEvent, type ReactNode } from 'react'
+import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { ErrorApi } from '../../api/errores'
 import { consultarTitular } from '../../api/operaciones'
 import type { Cuenta, DatosTransferencia } from '../../api/tipos'
@@ -23,14 +23,23 @@ interface Props {
   formulario: Formulario
   alCambiar: (f: Formulario) => void
   alContinuar: (datos: DatosTransferencia, origen: Cuenta, titular: string | null) => void
+  // Con un QR el destino ya está lleno: solo falta el monto.
+  enfocarMonto?: boolean
 }
 
 const CAMPO =
   'h-13 w-full rounded border-2 border-transparent bg-surface-container-low px-4 font-mono text-body-lg text-primary outline-none focus:border-primary-container aria-invalid:border-critico'
 
-export function FormularioTransferencia({ cuentas, formulario: f, alCambiar, alContinuar }: Props) {
+export function FormularioTransferencia({
+  cuentas,
+  formulario: f,
+  alCambiar,
+  alContinuar,
+  enfocarMonto,
+}: Props) {
   const [errores, setErrores] = useState<ErroresTransferencia>({})
   const idMonto = useId()
+  const campoMonto = useEnfoque<HTMLInputElement>(Boolean(enfocarMonto))
   const origen = cuentas.find((c) => c.id_cuenta === f.idOrigen)
   const cambiar = (parcial: Partial<Formulario>) => alCambiar({ ...f, ...parcial })
   const titular = useTitular(f)
@@ -115,6 +124,7 @@ export function FormularioTransferencia({ cuentas, formulario: f, alCambiar, alC
               {origen ? SIMBOLO[origen.moneda] : 'S/'}
             </span>
             <input
+              ref={campoMonto}
               id={idMonto}
               aria-describedby={errores.monto ? `${idMonto}-error` : undefined}
               className="h-14 w-full bg-transparent font-titulo text-headline-md text-primary tabular outline-none"
@@ -136,6 +146,14 @@ export function FormularioTransferencia({ cuentas, formulario: f, alCambiar, alC
       </Boton>
     </form>
   )
+}
+
+function useEnfoque<T extends HTMLElement>(enfocar: boolean) {
+  const ref = useRef<T>(null)
+  useEffect(() => {
+    if (enfocar) ref.current?.focus()
+  }, [enfocar])
+  return ref
 }
 
 function Error({ children, id }: { children: ReactNode; id?: string }) {

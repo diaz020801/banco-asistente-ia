@@ -151,3 +151,18 @@ describe('posición consolidada (F-03)', () => {
     await waitFor(() => expect(router.state.location.pathname).toBe('/cuentas/c-usd'))
   })
 })
+
+describe('mi QR para cobrar', () => {
+  it('muestra el QR de la cuenta con su CCI y se cierra', async () => {
+    abrirInicio()
+    await userEvent.click(await screen.findByRole('button', { name: 'Mostrar mi QR para cobrar' }))
+    const hoja = await screen.findByRole('dialog', { name: 'Mi QR para cobrar' })
+    const imagen = await within(hoja).findByRole('img', { name: /Código QR de tu Cuenta Simple/ })
+    const svg = decodeURIComponent(imagen.getAttribute('src')!.split(',')[1]!)
+    expect(svg).toContain('<svg')
+    expect(within(hoja).getByText(/CCI 002-193-456789120000-35/)).toBeInTheDocument()
+    expect(within(hoja).getByText(/ni tu saldo ni tus datos personales/)).toBeInTheDocument()
+    await userEvent.click(within(hoja).getByRole('button', { name: 'Listo' }))
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
+  })
+})
