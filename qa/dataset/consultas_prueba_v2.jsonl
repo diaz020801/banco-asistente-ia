@@ -1,0 +1,700 @@
+{"id": "V001", "texto": "disponible en mi cuenta", "intencion": "consultar_saldo"}
+{"id": "V002", "texto": "plata disponible?", "intencion": "consultar_saldo"}
+{"id": "V003", "texto": "cuánto dinero hay", "intencion": "consultar_saldo"}
+{"id": "V004", "texto": "monto disponible", "intencion": "consultar_saldo"}
+{"id": "V005", "texto": "tengo fondos?", "intencion": "consultar_saldo"}
+{"id": "V006", "texto": "balance de mi cuenta", "intencion": "consultar_saldo"}
+{"id": "V007", "texto": "ver mi dinero", "intencion": "consultar_saldo"}
+{"id": "V008", "texto": "cuánto me sobra", "intencion": "consultar_saldo"}
+{"id": "V009", "texto": "lo que tengo en el banco", "intencion": "consultar_saldo"}
+{"id": "V010", "texto": "mis ahorros?", "intencion": "consultar_saldo"}
+{"id": "V011", "texto": "cuánto suma mi cuenta", "intencion": "consultar_saldo"}
+{"id": "V012", "texto": "consulta de fondos", "intencion": "consultar_saldo"}
+{"id": "V013", "texto": "cuanto e logrado guardar en mi cta de ahorros", "intencion": "consultar_saldo"}
+{"id": "V014", "texto": "plata en mi cuenta?", "intencion": "consultar_saldo"}
+{"id": "V015", "texto": "Hola, mañana es el cumpleaños de mi esposa y quiero llevarla a cenar a un restaurante del centro. Antes de reservar, ¿me dice cuánto tengo en la cuenta?", "intencion": "consultar_saldo"}
+{"id": "V016", "texto": "Señorita, soy profesora en un colegio de Laberinto y nos pagaron recién el bono. Quisiera saber cuánto hay ahora en mi cuenta sueldo.", "intencion": "consultar_saldo"}
+{"id": "V017", "texto": "estoy en la feria del domingo y quiero comprar unas gallinas para criar, el señor me pide 280 y no sé si tengo, cuánta plata hay en mi cuenta?", "intencion": "consultar_saldo"}
+{"id": "V018", "texto": "Buenas noches, trabajo como enfermera y con los turnos no he tenido tiempo de revisar nada. ¿Me puede decir cuál es mi saldo en soles?", "intencion": "consultar_saldo"}
+{"id": "V019", "texto": "Mi hijo quiere que le compre una bicicleta para ir al colegio y vi una de 520 soles. ¿Tengo eso en mi cuenta de ahorros o todavía no?", "intencion": "consultar_saldo"}
+{"id": "V020", "texto": "Vendo plátano y papaya en el mercado y todo lo que me pagan con QR va a la cuenta. Quiero saber cuánto he juntado hasta hoy.", "intencion": "consultar_saldo"}
+{"id": "V021", "texto": "hace un mes me depositaron mi CTS y desde ahí no he revisado. quisiera saber cuanto tengo en esa cuenta ahorita", "intencion": "consultar_saldo"}
+{"id": "V022", "texto": "Estoy por viajar a Lima para un control médico y necesito saber con cuánto dinero cuento para el pasaje y la estadía.", "intencion": "consultar_saldo"}
+{"id": "V023", "texto": "Buen día, tengo 72 años y no veo bien la pantalla del celular. ¿Me puede decir usted cuánto dinero tengo en mi cuenta, hijita?", "intencion": "consultar_saldo"}
+{"id": "V024", "texto": "El banco me mandó un mensaje de que se cobró el seguro y ahora tengo miedo de haberme quedado sin nada. ¿Cuánto me queda disponible?", "intencion": "consultar_saldo"}
+{"id": "V025", "texto": "estoy armando una pollada para juntar fondos para la operación de mi tío y quiero saber cuanto tengo yo para poner de mi parte", "intencion": "consultar_saldo"}
+{"id": "V026", "texto": "Mis papás me depositan para la pensión de la universidad y siempre me olvido de revisar. Antes de pagar la cuota, quiero saber mi saldo.", "intencion": "consultar_saldo"}
+{"id": "V027", "texto": "Tengo una cuenta en dólares que abrí cuando trabajé en un lodge de turismo. ¿Cuántos dólares tengo todavía ahí?", "intencion": "consultar_saldo"}
+{"id": "V028", "texto": "Este mes me pagaron dos veces porque me debían un mes atrasado. Quiero saber cuánto tengo en total para separar para mis deudas.", "intencion": "consultar_saldo"}
+{"id": "V029", "texto": "Mi negocio de motocarguero está flojo y quiero ver si me alcanza para cambiar las llantas, ¿cuánto dinero tengo ahora en la cuenta?", "intencion": "consultar_saldo"}
+{"id": "V030", "texto": "Señor, estoy en la cola de la municipalidad para pagar un trámite y quiero saber si en mi cuenta tengo lo suficiente para retirar 150.", "intencion": "consultar_saldo"}
+{"id": "V031", "texto": "Ayer saqué para comprar materiales de construcción y no me fijé cuánto quedó. ¿Me dice mi saldo, por favor?", "intencion": "consultar_saldo"}
+{"id": "V032", "texto": "Quiero comprarme un celular en cuotas pero el vendedor me pide una inicial de 300. Antes de firmar, ¿cuánto tengo en mi cuenta?", "intencion": "consultar_saldo"}
+{"id": "V033", "texto": "saldo de mi cuenta d ahorros xfa", "intencion": "consultar_saldo"}
+{"id": "V034", "texto": "nesecito ver cuanto tengo de plata", "intencion": "consultar_saldo"}
+{"id": "V035", "texto": "CUANTO DINERO ME QUEDA EN LA CUENTA", "intencion": "consultar_saldo"}
+{"id": "V036", "texto": "mi saldo en dolares cuanto es", "intencion": "consultar_saldo"}
+{"id": "V037", "texto": "cuanto tengo en la cta corriente", "intencion": "consultar_saldo"}
+{"id": "V038", "texto": "dame el saldo d todas mis cuentas", "intencion": "consultar_saldo"}
+{"id": "V039", "texto": "SALDO DISPONIBLE EN DOLARES", "intencion": "consultar_saldo"}
+{"id": "V040", "texto": "plata disponible en mi cuenta sueldo cuanto es", "intencion": "consultar_saldo"}
+{"id": "V041", "texto": "cuanto tengo pa gastar este mes", "intencion": "consultar_saldo"}
+{"id": "V042", "texto": "me alcansa para pagar la luz?", "intencion": "consultar_saldo"}
+{"id": "V043", "texto": "ver mi saldo de ahorro programado", "intencion": "consultar_saldo"}
+{"id": "V044", "texto": "cuanto ai en mi cuenta de la cts", "intencion": "consultar_saldo"}
+{"id": "V045", "texto": "consulta d saldo porfabor", "intencion": "consultar_saldo"}
+{"id": "V046", "texto": "cuanto me quedo despues del retiro", "intencion": "consultar_saldo"}
+{"id": "V047", "texto": "tengo plata o no", "intencion": "consultar_saldo"}
+{"id": "V048", "texto": "CUANTO TENGO EN DOLARES Y EN SOLES", "intencion": "consultar_saldo"}
+{"id": "V049", "texto": "saldo d la cuenta mancomunada con mi esposa", "intencion": "consultar_saldo"}
+{"id": "V050", "texto": "cuanto dinero tengo guardado en el banco", "intencion": "consultar_saldo"}
+{"id": "V051", "texto": "kiero ver cuanto e juntado", "intencion": "consultar_saldo"}
+{"id": "V052", "texto": "cuanto tengo d saldo disponible y contable", "intencion": "consultar_saldo"}
+{"id": "V053", "texto": "a ver causa, con cuántas lucas cuento", "intencion": "consultar_saldo"}
+{"id": "V054", "texto": "habla, tengo pa la cuota o no?", "intencion": "consultar_saldo"}
+{"id": "V055", "texto": "bro cuánto billete hay", "intencion": "consultar_saldo"}
+{"id": "V056", "texto": "oe dime si estoy en cero", "intencion": "consultar_saldo"}
+{"id": "V057", "texto": "cuántas lucas tengo para el finde", "intencion": "consultar_saldo"}
+{"id": "V058", "texto": "a ver mi saldo pe, no seas malito", "intencion": "consultar_saldo"}
+{"id": "V059", "texto": "estoy pato, cuánto me queda?", "intencion": "consultar_saldo"}
+{"id": "V060", "texto": "oe mi chanchito cuánto tiene ya", "intencion": "consultar_saldo"}
+{"id": "V061", "texto": "habla, cuánto tengo pa la chela del viernes", "intencion": "consultar_saldo"}
+{"id": "V062", "texto": "ya fue, dime cuánto me queda de una vez", "intencion": "consultar_saldo"}
+{"id": "V063", "texto": "oe tengo pa pagar el cuarto?", "intencion": "consultar_saldo"}
+{"id": "V064", "texto": "oe causa, cuánto sencillo tengo en el banco", "intencion": "consultar_saldo"}
+{"id": "V065", "texto": "a la firme, cuánta plata tengo?", "intencion": "consultar_saldo"}
+{"id": "V066", "texto": "oe cuánto me dejó la quincena", "intencion": "consultar_saldo"}
+{"id": "V067", "texto": "tengo pa una pizza o ni eso? jaja dime mi saldo", "intencion": "consultar_saldo"}
+{"id": "V068", "texto": "cuánto me queda, hermanito?", "intencion": "consultar_saldo"}
+{"id": "V069", "texto": "Buenas tardes, solicito información sobre el saldo de mi cuenta de ahorros en moneda nacional.", "intencion": "consultar_saldo"}
+{"id": "V070", "texto": "¿Me podría indicar, por favor, el saldo disponible a la fecha?", "intencion": "consultar_saldo"}
+{"id": "V071", "texto": "Estimada, ¿sería posible conocer el saldo de mi cuenta en dólares?", "intencion": "consultar_saldo"}
+{"id": "V072", "texto": "Le agradezco de antemano si me informa con cuánto dinero cuento en mi cuenta sueldo.", "intencion": "consultar_saldo"}
+{"id": "V073", "texto": "Deseo conocer el saldo total de mis cuentas, por favor.", "intencion": "consultar_saldo"}
+{"id": "V074", "texto": "Disculpe la molestia, ¿cuál es el monto disponible en mi cuenta?", "intencion": "consultar_saldo"}
+{"id": "V075", "texto": "Señorita, ¿podría decirme cuánto dinero hay en mi cuenta corriente?", "intencion": "consultar_saldo"}
+{"id": "V076", "texto": "Buenos días, quisiera verificar el saldo de mi cuenta CTS.", "intencion": "consultar_saldo"}
+{"id": "V077", "texto": "¿Tendría la amabilidad de indicarme mi saldo actual en soles?", "intencion": "consultar_saldo"}
+{"id": "V078", "texto": "Con el debido respeto, necesito saber el saldo de mi cuenta de ahorros.", "intencion": "consultar_saldo"}
+{"id": "V079", "texto": "Buenas noches. Deseo consultar cuánto dinero tengo disponible para retiro.", "intencion": "consultar_saldo"}
+{"id": "V080", "texto": "¿Podría confirmarme si mi cuenta tiene saldo suficiente para una compra de S/ 1 800?", "intencion": "consultar_saldo"}
+{"id": "V081", "texto": "😡 llevo rato esperando, ¿cuánto tengo?", "intencion": "consultar_saldo"}
+{"id": "V082", "texto": "rápido mi saldo que me está esperando el señor", "intencion": "consultar_saldo"}
+{"id": "V083", "texto": "URGENTE NECESITO SABER CUANTO DINERO TENGO", "intencion": "consultar_saldo"}
+{"id": "V084", "texto": "ya pues, ¿me dicen mi saldo o no? 😤", "intencion": "consultar_saldo"}
+{"id": "V085", "texto": "🙏🙏 cuánta plata tengo en la cuenta", "intencion": "consultar_saldo"}
+{"id": "V086", "texto": "estoy en el cajero y hay cola atrás, dime cuánto tengo ya", "intencion": "consultar_saldo"}
+{"id": "V087", "texto": "otra vez la app no abre!! cuánto tengo??", "intencion": "consultar_saldo"}
+{"id": "V088", "texto": "😰 creo que me quedé sin plata, ¿cuánto hay?", "intencion": "consultar_saldo"}
+{"id": "V089", "texto": "apúrate porfa, saldo de ahorros", "intencion": "consultar_saldo"}
+{"id": "V090", "texto": "no tengo tiempo, solo dime cuánto tengo 🏃", "intencion": "consultar_saldo"}
+{"id": "V091", "texto": "¿llego a fin de mes con lo que tengo?", "intencion": "consultar_saldo"}
+{"id": "V092", "texto": "¿puedo pagar 90 soles de internet con lo que hay en mi cuenta?", "intencion": "consultar_saldo"}
+{"id": "V093", "texto": "¿me sobra algo después de la quincena?", "intencion": "consultar_saldo"}
+{"id": "V094", "texto": "¿estoy en números rojos?", "intencion": "consultar_saldo"}
+{"id": "V095", "texto": "¿tengo para comprarme la refri de 1 400?", "intencion": "consultar_saldo"}
+{"id": "V096", "texto": "¿hay algo en mi cuenta?", "intencion": "consultar_saldo"}
+{"id": "V097", "texto": "¿mi cuenta tiene lo suficiente para la matrícula?", "intencion": "consultar_saldo"}
+{"id": "V098", "texto": "¿con cuánto cierro el mes?", "intencion": "consultar_saldo"}
+{"id": "V099", "texto": "¿mi plata sigue ahí?", "intencion": "consultar_saldo"}
+{"id": "V100", "texto": "¿ya junté los 2 mil que necesito?", "intencion": "consultar_saldo"}
+{"id": "V101", "texto": "¿qué tanto dinero me quedó?", "intencion": "consultar_saldo"}
+{"id": "V102", "texto": "¿tengo lo suficiente para comprar algo de 200 soles con mi débito?", "intencion": "consultar_saldo"}
+{"id": "V103", "texto": "¿cuánto llevo ahorrado para el viaje?", "intencion": "consultar_saldo"}
+{"id": "V104", "texto": "¿tengo mil quinientos soles en la cuenta?", "intencion": "consultar_saldo"}
+{"id": "V105", "texto": "¿me alcanza para retirar cuatrocientos?", "intencion": "consultar_saldo"}
+{"id": "V106", "texto": "¿tengo más de 300 dólares ahorrados?", "intencion": "consultar_saldo"}
+{"id": "V107", "texto": "si gasto 75.50 en el súper, ¿con cuánto me quedo?", "intencion": "consultar_saldo"}
+{"id": "V108", "texto": "¿cuánto me queda si le resto los S/ 250 del alquiler?", "intencion": "consultar_saldo"}
+{"id": "V109", "texto": "¿hay al menos 50 lucas en mi cuenta?", "intencion": "consultar_saldo"}
+{"id": "V110", "texto": "no voy a pagar nada todavía, solo quiero saber mi saldo", "intencion": "consultar_saldo"}
+{"id": "V111", "texto": "olvídate de los movimientos, dame el total", "intencion": "consultar_saldo"}
+{"id": "V112", "texto": "buenas tardes, ¿mi saldo por favor?", "intencion": "consultar_saldo"}
+{"id": "V113", "texto": "saldo primero y después pago la luz", "intencion": "consultar_saldo"}
+{"id": "V114", "texto": "dime cuánto tengo y transfiere 100 a mi hermana", "intencion": "consultar_saldo"}
+{"id": "V115", "texto": "¿cuánto tengo? luego bloqueas la tarjeta vieja", "intencion": "consultar_saldo"}
+{"id": "V116", "texto": "no me bloquees nada, solo dime cuánto hay", "intencion": "consultar_saldo"}
+{"id": "V117", "texto": "plata?", "intencion": "consultar_saldo"}
+{"id": "V118", "texto": "quiero ver mi saldo, no mis movimientos", "intencion": "consultar_saldo"}
+{"id": "V119", "texto": "no quiero transferir aún, primero dime qué tengo", "intencion": "consultar_saldo"}
+{"id": "V120", "texto": "hola, buenos días. Saldo de mi cuenta, por favor.", "intencion": "consultar_saldo"}
+{"id": "V121", "texto": "últimos cargos", "intencion": "consultar_movimientos"}
+{"id": "V122", "texto": "depósitos de hoy", "intencion": "consultar_movimientos"}
+{"id": "V123", "texto": "mis retiros", "intencion": "consultar_movimientos"}
+{"id": "V124", "texto": "operaciones de ayer", "intencion": "consultar_movimientos"}
+{"id": "V125", "texto": "abonos del mes", "intencion": "consultar_movimientos"}
+{"id": "V126", "texto": "compras de octubre", "intencion": "consultar_movimientos"}
+{"id": "V127", "texto": "cargos de la tarjeta", "intencion": "consultar_movimientos"}
+{"id": "V128", "texto": "extracto", "intencion": "consultar_movimientos"}
+{"id": "V129", "texto": "ingresos de la semana", "intencion": "consultar_movimientos"}
+{"id": "V130", "texto": "Hola, mi cliente de Iñapari me dijo que me pagó por los muebles el martes, pero no tengo constancia. ¿Me puede mostrar los depósitos de esta semana?", "intencion": "consultar_movimientos"}
+{"id": "V131", "texto": "buenas, trabajo de carpintero y cobro por adelantado. quiero ver todo lo que me entró este mes para saber cuánto he facturado", "intencion": "consultar_movimientos"}
+{"id": "V132", "texto": "El colegio dice que no le llegó mi pago de la pensión de setiembre, pero yo sí lo hice. Quisiera ver el detalle de mis pagos de ese mes.", "intencion": "consultar_movimientos"}
+{"id": "V133", "texto": "Mi esposo dice que no ha gastado nada con la tarjeta pero la cuenta bajó bastante. Quiero ver las compras de los últimos 15 días.", "intencion": "consultar_movimientos"}
+{"id": "V134", "texto": "Estoy postulando a un crédito en otro lado y me piden mis movimientos de los últimos tres meses. ¿Me los puede mostrar?", "intencion": "consultar_movimientos"}
+{"id": "V135", "texto": "Hace días pagué una multa por internet y la página se colgó. No sé si salió el dinero, ¿puede revisar mis últimos pagos?", "intencion": "consultar_movimientos"}
+{"id": "V136", "texto": "Soy pescador y vendo paiche a unos restaurantes que me depositan. Uno dice que ya me pagó, quiero ver si entró algo ayer.", "intencion": "consultar_movimientos"}
+{"id": "V137", "texto": "Compré una licuadora en una tienda y el POS dio error dos veces. Tengo miedo de que me hayan cobrado doble, quiero ver los cargos de hoy.", "intencion": "consultar_movimientos"}
+{"id": "V138", "texto": "La empresa donde trabajo paga los viernes y hoy es lunes. ¿Me puede mostrar si ya entró mi sueldo?", "intencion": "consultar_movimientos"}
+{"id": "V139", "texto": "Cada mes le mando a mi mamá para sus gastos y ella dice que este mes no le llegó. ¿Puedo ver mis envíos del mes?", "intencion": "consultar_movimientos"}
+{"id": "V140", "texto": "Estoy haciendo un presupuesto familiar y quiero saber en qué se fue la plata en septiembre: comida, luz, todo lo que salió de la cuenta.", "intencion": "consultar_movimientos"}
+{"id": "V141", "texto": "buenas noches, el banco me descontó algo que dice COM MANT y no entiendo, me puede mostrar los últimos descuentos de mi cuenta?", "intencion": "consultar_movimientos"}
+{"id": "V142", "texto": "Vendí mi celular por internet y el comprador mandó captura de la transferencia, pero dudo que sea real. Quiero ver si de verdad entró la plata.", "intencion": "consultar_movimientos"}
+{"id": "V143", "texto": "Ayer en la fiesta pagué varias rondas con la tarjeta y no me acuerdo cuántas. ¿Me muestra las compras de anoche?", "intencion": "consultar_movimientos"}
+{"id": "V144", "texto": "kiero ver lo q gaste ayer", "intencion": "consultar_movimientos"}
+{"id": "V145", "texto": "ke pagos hice esta semana", "intencion": "consultar_movimientos"}
+{"id": "V146", "texto": "historial d movimientos de mi cta en dolares", "intencion": "consultar_movimientos"}
+{"id": "V147", "texto": "me llego la plata de la venta?", "intencion": "consultar_movimientos"}
+{"id": "V148", "texto": "lista de retiros del mes pasado", "intencion": "consultar_movimientos"}
+{"id": "V149", "texto": "en q se fue mi plata", "intencion": "consultar_movimientos"}
+{"id": "V150", "texto": "movimientos de los ultimos 30 dias", "intencion": "consultar_movimientos"}
+{"id": "V151", "texto": "ver mis compras por internet", "intencion": "consultar_movimientos"}
+{"id": "V152", "texto": "cuales son mis ultimos depositos", "intencion": "consultar_movimientos"}
+{"id": "V153", "texto": "se cobro la cuota de mi prestamo?", "intencion": "consultar_movimientos"}
+{"id": "V154", "texto": "MOVIMIENTOS DE LA CUENTA SUELDO", "intencion": "consultar_movimientos"}
+{"id": "V155", "texto": "ver transferencias q me hicieron", "intencion": "consultar_movimientos"}
+{"id": "V156", "texto": "q cargos tengo pendientes", "intencion": "consultar_movimientos"}
+{"id": "V157", "texto": "cuanto me depositaron en total este mes", "intencion": "consultar_movimientos"}
+{"id": "V158", "texto": "ver lo q salio de mi cuenta hoy dia", "intencion": "consultar_movimientos"}
+{"id": "V159", "texto": "ya cayo lo de la gratificacion?", "intencion": "consultar_movimientos"}
+{"id": "V160", "texto": "oe qué compré el sábado que no me acuerdo jaja", "intencion": "consultar_movimientos"}
+{"id": "V161", "texto": "causa, ya cayó mi sueldo o qué", "intencion": "consultar_movimientos"}
+{"id": "V162", "texto": "bro, chequea si me llegaron las lucas del pata", "intencion": "consultar_movimientos"}
+{"id": "V163", "texto": "a ver qué tanto he gastado en chelas este mes", "intencion": "consultar_movimientos"}
+{"id": "V164", "texto": "oe, ¿ya me pagaron la chamba del lunes?", "intencion": "consultar_movimientos"}
+{"id": "V165", "texto": "manya mis gastos de la semana", "intencion": "consultar_movimientos"}
+{"id": "V166", "texto": "dime qué salió de mi cuenta, que no me cuadra la plata", "intencion": "consultar_movimientos"}
+{"id": "V167", "texto": "ya me cayó la propina de mi tía?", "intencion": "consultar_movimientos"}
+{"id": "V168", "texto": "a ver qué me cobraron en el grifo", "intencion": "consultar_movimientos"}
+{"id": "V169", "texto": "bro ¿llegó la plata del alquiler del inquilino?", "intencion": "consultar_movimientos"}
+{"id": "V170", "texto": "ya me pasaron lo de la junta?", "intencion": "consultar_movimientos"}
+{"id": "V171", "texto": "ya entró lo que me debía el Jhony?", "intencion": "consultar_movimientos"}
+{"id": "V172", "texto": "Buenos días, ¿podría facilitarme el detalle de movimientos de mi cuenta corriente?", "intencion": "consultar_movimientos"}
+{"id": "V173", "texto": "Solicito conocer los depósitos recibidos en mi cuenta durante la presente semana.", "intencion": "consultar_movimientos"}
+{"id": "V174", "texto": "¿Me podría indicar si se registró un abono de mi empleador el día de hoy?", "intencion": "consultar_movimientos"}
+{"id": "V175", "texto": "Agradeceré se me muestren los cargos efectuados a mi tarjeta de débito en octubre.", "intencion": "consultar_movimientos"}
+{"id": "V176", "texto": "Estimados, requiero el listado de retiros realizados en el último mes.", "intencion": "consultar_movimientos"}
+{"id": "V177", "texto": "Quisiera revisar las operaciones de mi cuenta de ahorros de los últimos quince días.", "intencion": "consultar_movimientos"}
+{"id": "V178", "texto": "Por favor, ¿podría indicarme cuáles fueron mis tres últimas compras?", "intencion": "consultar_movimientos"}
+{"id": "V179", "texto": "¿Sería tan amable de mostrarme el historial de pagos de servicios?", "intencion": "consultar_movimientos"}
+{"id": "V180", "texto": "Disculpe, ¿podría verificar si ya se acreditó el depósito de mi pensión?", "intencion": "consultar_movimientos"}
+{"id": "V181", "texto": "😡😡 qué es este cobro, muéstrame mis cargos", "intencion": "consultar_movimientos"}
+{"id": "V182", "texto": "RAPIDO QUIERO VER SI ME DEPOSITARON", "intencion": "consultar_movimientos"}
+{"id": "V183", "texto": "🧐 qué entró hoy a mi cuenta", "intencion": "consultar_movimientos"}
+{"id": "V184", "texto": "ya pues, muéstrenme mis movimientos de una vez", "intencion": "consultar_movimientos"}
+{"id": "V185", "texto": "me están descontando sin avisar!! quiero ver todo", "intencion": "consultar_movimientos"}
+{"id": "V186", "texto": "⏰ urgente, ¿ya entró el pago del cliente?", "intencion": "consultar_movimientos"}
+{"id": "V187", "texto": "no entiendo nada 😩 en qué se me fue la plata", "intencion": "consultar_movimientos"}
+{"id": "V188", "texto": "😤 otro cobro raro, quiero ver mis cargos", "intencion": "consultar_movimientos"}
+{"id": "V189", "texto": "¿mi jefe ya cumplió con pagarme?", "intencion": "consultar_movimientos"}
+{"id": "V190", "texto": "¿cuándo fue mi última compra?", "intencion": "consultar_movimientos"}
+{"id": "V191", "texto": "¿se pagó el recibo del cable este mes?", "intencion": "consultar_movimientos"}
+{"id": "V192", "texto": "¿me devolvieron lo de la compra cancelada?", "intencion": "consultar_movimientos"}
+{"id": "V193", "texto": "¿cuánto gasté en el súper la semana pasada?", "intencion": "consultar_movimientos"}
+{"id": "V194", "texto": "¿quién me depositó ayer?", "intencion": "consultar_movimientos"}
+{"id": "V195", "texto": "¿salió el pago de mi tarjeta de crédito?", "intencion": "consultar_movimientos"}
+{"id": "V196", "texto": "¿entró un depósito de 2 300 soles?", "intencion": "consultar_movimientos"}
+{"id": "V197", "texto": "¿qué fue ese cargo de 18.90?", "intencion": "consultar_movimientos"}
+{"id": "V198", "texto": "¿llegaron los 150 dólares que me mandó mi tía?", "intencion": "consultar_movimientos"}
+{"id": "V199", "texto": "¿me cobraron dos veces los 89 soles?", "intencion": "consultar_movimientos"}
+{"id": "V200", "texto": "¿ya me depositaron los mil doscientos de mi sueldo?", "intencion": "consultar_movimientos"}
+{"id": "V201", "texto": "busca un abono de 75 lucas de ayer", "intencion": "consultar_movimientos"}
+{"id": "V202", "texto": "no quiero mi saldo, quiero ver el detalle de lo que gasté", "intencion": "consultar_movimientos"}
+{"id": "V203", "texto": "todavía no voy a transferir, primero muéstrame si me pagaron", "intencion": "consultar_movimientos"}
+{"id": "V204", "texto": "muéstrame qué compraron con mi tarjeta y después la bloqueas", "intencion": "consultar_movimientos"}
+{"id": "V205", "texto": "quiero ver mis movimientos y luego pasarle 50 a mi hermano", "intencion": "consultar_movimientos"}
+{"id": "V206", "texto": "¿cuánto le he mandado a mi hijo este mes?", "intencion": "consultar_movimientos"}
+{"id": "V207", "texto": "buenas noches, ¿me muestra mis últimas compras?", "intencion": "consultar_movimientos"}
+{"id": "V208", "texto": "cargos?", "intencion": "consultar_movimientos"}
+{"id": "V209", "texto": "lo que me transfirieron hoy", "intencion": "consultar_movimientos"}
+{"id": "V210", "texto": "no la bloquees aún, quiero ver si esos cargos son míos", "intencion": "consultar_movimientos"}
+{"id": "V211", "texto": "transferir a mi mamá", "intencion": "transferir"}
+{"id": "V212", "texto": "mandar dinero ya", "intencion": "transferir"}
+{"id": "V213", "texto": "envío de 40 soles", "intencion": "transferir"}
+{"id": "V214", "texto": "pasar 60 a [CCI_1]", "intencion": "transferir"}
+{"id": "V215", "texto": "pago a [CCI_1]", "intencion": "transferir"}
+{"id": "V216", "texto": "transferir dólares", "intencion": "transferir"}
+{"id": "V217", "texto": "mandar a mi hijo", "intencion": "transferir"}
+{"id": "V218", "texto": "enviar a otro banco", "intencion": "transferir"}
+{"id": "V219", "texto": "plata para mi papá", "intencion": "transferir"}
+{"id": "V220", "texto": "giro de 500", "intencion": "transferir"}
+{"id": "V221", "texto": "pagar al casero", "intencion": "transferir"}
+{"id": "V222", "texto": "enviar 1 200", "intencion": "transferir"}
+{"id": "V223", "texto": "transferir ahorita", "intencion": "transferir"}
+{"id": "V224", "texto": "abono a mi hermana", "intencion": "transferir"}
+{"id": "V225", "texto": "enviar $80", "intencion": "transferir"}
+{"id": "V226", "texto": "devolver 30 a [CUENTA_1]", "intencion": "transferir"}
+{"id": "V227", "texto": "pago de la junta a [CUENTA_1]", "intencion": "transferir"}
+{"id": "V228", "texto": "Hola, mi hija se va de promoción a Cusco y la profesora pide que depositemos la cuota del viaje. Son 350 soles a la cuenta [CUENTA_1], por favor.", "intencion": "transferir"}
+{"id": "V229", "texto": "buenas tardes, le compré un motor fuera de borda a un señor de Boca Manu y quedamos en que le pago la mitad ahora. mándale 1 500 soles a [CCI_1]", "intencion": "transferir"}
+{"id": "V230", "texto": "Mi sobrino está en el hospital en Lima y la familia está juntando para los medicamentos. Quiero mandar 200 soles a la cuenta de mi cuñada [CUENTA_1].", "intencion": "transferir"}
+{"id": "V231", "texto": "Tengo un restaurante de comida regional y el proveedor de cecina me fía, pero hoy le toca cobrar. Transfiérele 760 soles a [CCI_1].", "intencion": "transferir"}
+{"id": "V232", "texto": "el dueño del local donde tengo mi bodega me subió el alquiler y ahora son 1 100 soles. ya hablé con él, ¿puedes mandárselos a [CUENTA_1]?", "intencion": "transferir"}
+{"id": "V233", "texto": "Somos de la junta vecinal y estamos juntando para arreglar la pista. Me toca poner 50 soles, la tesorera me pasó su cuenta [CUENTA_1].", "intencion": "transferir"}
+{"id": "V234", "texto": "Mi primo me ayudó con la mudanza y no quiso cobrarme, pero igual le quiero mandar 80 soles para su gasolina. Su cuenta es [CUENTA_1].", "intencion": "transferir"}
+{"id": "V235", "texto": "Contraté a un fotógrafo para la fiesta de quince años de mi hija y me pide el 50 % de adelanto. Por favor transfiere 600 soles a [CCI_1].", "intencion": "transferir"}
+{"id": "V236", "texto": "Hace un mes mi vecina me prestó para pagar la luz cuando me cortaron. Ya cobré, así que devuélvele 130 soles a su cuenta [CUENTA_1].", "intencion": "transferir"}
+{"id": "V237", "texto": "Estoy en la universidad y con mis compañeros dividimos el pago de la impresión de la tesis. Me toca 45 soles, mándalos a [CUENTA_1] de Rocío.", "intencion": "transferir"}
+{"id": "V238", "texto": "Quiero apoyar a la parroquia para la fiesta patronal. Voy a donar 100 soles a la cuenta [CCI_1] que pusieron en el aviso.", "intencion": "transferir"}
+{"id": "V239", "texto": "Vendo artesanías y una tienda de Lima me devolvió unas piezas dañadas. Le tengo que regresar 270 soles a [CCI_1].", "intencion": "transferir"}
+{"id": "V240", "texto": "Mi papá cumple 70 años y entre hermanos vamos a comprarle un televisor. Mi parte son 400 soles, mándalos a la cuenta de mi hermano mayor [CUENTA_1].", "intencion": "transferir"}
+{"id": "V241", "texto": "Tengo una deuda con la cooperativa y me dijeron que puedo pagar por transferencia a su CCI [CCI_1]. Quiero mandar 520 soles.", "intencion": "transferir"}
+{"id": "V242", "texto": "El chofer que trae mi mercadería desde Cusco cobra por adelantado. Esta semana son 380 soles, su cuenta es [CUENTA_1].", "intencion": "transferir"}
+{"id": "V243", "texto": "Se malogró la refrigeradora y el técnico ya la arregló, me cobra 210 soles y no tiene POS. Transfiérele a [CUENTA_1], por favor.", "intencion": "transferir"}
+{"id": "V244", "texto": "Mi enamorada está de cumpleaños y está en Arequipa estudiando. Quiero mandarle 150 soles para que se compre algo bonito, su cuenta es [CUENTA_1].", "intencion": "transferir"}
+{"id": "V245", "texto": "Hola, alquilé una casa en Cusco con mis amigos para las vacaciones y me toca pagar mi parte: 320 soles al CCI [CCI_1] del dueño.", "intencion": "transferir"}
+{"id": "V246", "texto": "Buenas, tengo que pagar la pensión de mi mamá en el asilo y este mes cambiaron de cuenta. La nueva es [CCI_1], son 900 soles.", "intencion": "transferir"}
+{"id": "V247", "texto": "estoy en la chacra y el ingeniero agrónomo vino a ver las plantas de cacao, le debo su visita, mándale 250 soles a [CUENTA_1]", "intencion": "transferir"}
+{"id": "V248", "texto": "Mi hijo juega en un equipo de fútbol y tienen campeonato en Cusco. El entrenador pide 120 soles para el pasaje, cuenta [CUENTA_1].", "intencion": "transferir"}
+{"id": "V249", "texto": "El profe particular de matemáticas de mi hijo cobra por mes y ya terminó octubre. Transfiérele 280 soles a [CUENTA_1].", "intencion": "transferir"}
+{"id": "V250", "texto": "Me casé hace poco y aún le debo al del catering. Me dijo que le pase el saldo pendiente de 1 750 soles a [CCI_1].", "intencion": "transferir"}
+{"id": "V251", "texto": "Mi abuelo vive solo en Planchón y le mando plata cada quincena para su comida. Envíale 180 soles a su cuenta [CUENTA_1].", "intencion": "transferir"}
+{"id": "V252", "texto": "Un compañero de trabajo organizó el regalo para el jefe y cada uno pone 25 soles. Mándale mi parte a [CUENTA_1].", "intencion": "transferir"}
+{"id": "V253", "texto": "Mi tienda vendió bien esta semana y quiero adelantarle el pago al proveedor de gaseosas para que no me corte el crédito. Son 1 340 soles a [CCI_1].", "intencion": "transferir"}
+{"id": "V254", "texto": "kiero mandar 200 a [CUENTA_1]", "intencion": "transferir"}
+{"id": "V255", "texto": "trasfiere 75 soles a mi hermano", "intencion": "transferir"}
+{"id": "V256", "texto": "enviale 300 a mi mama a [CUENTA_1]", "intencion": "transferir"}
+{"id": "V257", "texto": "nesesito mandar plata a otro banco [CCI_1]", "intencion": "transferir"}
+{"id": "V258", "texto": "pasar 500 de mi cuenta en soles a la de dolares", "intencion": "transferir"}
+{"id": "V259", "texto": "envia 1500 al cci [CCI_1]", "intencion": "transferir"}
+{"id": "V260", "texto": "mandale 25 a [CUENTA_1] x el almuerzo", "intencion": "transferir"}
+{"id": "V261", "texto": "qiero pagarle a mi profesor 120 soles [CUENTA_1]", "intencion": "transferir"}
+{"id": "V262", "texto": "pasale 70 soles a mi cuñado", "intencion": "transferir"}
+{"id": "V263", "texto": "transferir 3000 a [CCI_1] pago de terreno", "intencion": "transferir"}
+{"id": "V264", "texto": "MANDA 1000 A MI CUENTA DE AHORROS", "intencion": "transferir"}
+{"id": "V265", "texto": "pagale al gasfitero 90 soles a [CUENTA_1]", "intencion": "transferir"}
+{"id": "V266", "texto": "depositar 350 en [CCI_1] hoy", "intencion": "transferir"}
+{"id": "V267", "texto": "manda plata a mi hijo q esta en lima", "intencion": "transferir"}
+{"id": "V268", "texto": "envio 2500 a [CCI_1] urgente", "intencion": "transferir"}
+{"id": "V269", "texto": "pasa 30 soles a [CUENTA_1] q le debo del pollo", "intencion": "transferir"}
+{"id": "V270", "texto": "quiero mandar dinero al extrangero", "intencion": "transferir"}
+{"id": "V271", "texto": "envia la mensualidad del gym 89 soles a [CUENTA_1]", "intencion": "transferir"}
+{"id": "V272", "texto": "pasar 150 a la cta de mi esposo", "intencion": "transferir"}
+{"id": "V273", "texto": "TRANSFIERE 600 AL CCI [CCI_1]", "intencion": "transferir"}
+{"id": "V274", "texto": "kiero enviarle 1000 a mi socio [CCI_1]", "intencion": "transferir"}
+{"id": "V275", "texto": "enviar 2 mil soles a mi papa a [CUENTA_1]", "intencion": "transferir"}
+{"id": "V276", "texto": "depositale 100 a mi sobrino x su cumple", "intencion": "transferir"}
+{"id": "V277", "texto": "pasa 800 a [CCI_1] pago de la moto", "intencion": "transferir"}
+{"id": "V278", "texto": "manda 55 soles a [CUENTA_1] del menu de la semana", "intencion": "transferir"}
+{"id": "V279", "texto": "trasfiere a [CCI_1] los 1300 del adelanto", "intencion": "transferir"}
+{"id": "V280", "texto": "kiero transferirle a mi abuela 200", "intencion": "transferir"}
+{"id": "V281", "texto": "envia 95 soles a [CUENTA_1] d la cuota del club", "intencion": "transferir"}
+{"id": "V282", "texto": "mandale 400 a mi primo Kevin [CUENTA_1]", "intencion": "transferir"}
+{"id": "V283", "texto": "oe pásale 40 lucas a [CUENTA_1] que es pa la chela", "intencion": "transferir"}
+{"id": "V284", "texto": "causa, mándale 100 a mi jerma", "intencion": "transferir"}
+{"id": "V285", "texto": "bro envíale 70 lucas a mi pata del fulbito [CUENTA_1]", "intencion": "transferir"}
+{"id": "V286", "texto": "habla, pásale lo del chifa a [CUENTA_1], son 48", "intencion": "transferir"}
+{"id": "V287", "texto": "manda 30 mangos a mi primo al toque", "intencion": "transferir"}
+{"id": "V288", "texto": "dale nomás, envía los 200 a [CCI_1]", "intencion": "transferir"}
+{"id": "V289", "texto": "ya pe, transfiérele a mi vieja sus 300", "intencion": "transferir"}
+{"id": "V290", "texto": "pásale 150 cocos a mi hermano a [CCI_1]", "intencion": "transferir"}
+{"id": "V291", "texto": "mándale su propina al chibolo, 30 lucas a [CUENTA_1]", "intencion": "transferir"}
+{"id": "V292", "texto": "causa, págale al tío de la mototaxi 25 a [CUENTA_1]", "intencion": "transferir"}
+{"id": "V293", "texto": "habla, quiero mandarle unas lucas a mi tía Maribel", "intencion": "transferir"}
+{"id": "V294", "texto": "oe, pasa los 500 al toque a [CCI_1]", "intencion": "transferir"}
+{"id": "V295", "texto": "a ver, envíale 90 al causa que me prestó", "intencion": "transferir"}
+{"id": "V296", "texto": "manda lo de la vaca para la parrilla, 35 a [CUENTA_1]", "intencion": "transferir"}
+{"id": "V297", "texto": "oe págale al profe de la academia, 200 lucas a [CCI_1]", "intencion": "transferir"}
+{"id": "V298", "texto": "ya cobré, ahora sí mándale sus 400 al casero", "intencion": "transferir"}
+{"id": "V299", "texto": "bro tírale 150 a mi enamorada a [CUENTA_1]", "intencion": "transferir"}
+{"id": "V300", "texto": "habla causa, envía 60 a [CUENTA_1] por la camiseta", "intencion": "transferir"}
+{"id": "V301", "texto": "oe págale a la tía del desayuno sus 20 lucas", "intencion": "transferir"}
+{"id": "V302", "texto": "ya fue, manda los 1000 a [CCI_1]", "intencion": "transferir"}
+{"id": "V303", "texto": "pásale al maestro gasfitero sus 120 a [CUENTA_1]", "intencion": "transferir"}
+{"id": "V304", "texto": "a ver si le mandas 50 a mi vieja, porfa", "intencion": "transferir"}
+{"id": "V305", "texto": "oe ponle 80 lucas a la cuenta de mi hermano", "intencion": "transferir"}
+{"id": "V306", "texto": "mándale 25 cocos a [CCI_1]", "intencion": "transferir"}
+{"id": "V307", "texto": "pasa la plata del alquiler pe, 650 a [CUENTA_1]", "intencion": "transferir"}
+{"id": "V308", "texto": "habla, devuélvele los 40 a la flaca [CUENTA_1]", "intencion": "transferir"}
+{"id": "V309", "texto": "oe, transfiere al toque 250 a [CCI_1], ya me están llamando", "intencion": "transferir"}
+{"id": "V310", "texto": "oe, págale a mi barbero 25 lucas a [CUENTA_1]", "intencion": "transferir"}
+{"id": "V311", "texto": "Deseo enviar 300 dólares a la cuenta interbancaria [CCI_1], por favor.", "intencion": "transferir"}
+{"id": "V312", "texto": "¿Sería posible transferir 85 soles a la cuenta [CUENTA_1] de mi hija?", "intencion": "transferir"}
+{"id": "V313", "texto": "Por favor, proceda a depositar 2,200 soles en la cuenta [CCI_1].", "intencion": "transferir"}
+{"id": "V314", "texto": "Le solicito transferir 640 soles a la cuenta [CUENTA_1] por concepto de alquiler.", "intencion": "transferir"}
+{"id": "V315", "texto": "Requiero efectuar un pago de 1,980 soles a un proveedor con CCI [CCI_1].", "intencion": "transferir"}
+{"id": "V316", "texto": "Estimados, necesito transferir 110 soles a la cuenta de mi madre, [CUENTA_1].", "intencion": "transferir"}
+{"id": "V317", "texto": "Buen día, quisiera enviar la suma de 5,000 soles a la cuenta [CCI_1].", "intencion": "transferir"}
+{"id": "V318", "texto": "¿Podría ayudarme a trasladar 700 soles de mi cuenta sueldo a mi cuenta de ahorros?", "intencion": "transferir"}
+{"id": "V319", "texto": "Mucho agradeceré se transfiera 230 soles a la cuenta [CUENTA_1].", "intencion": "transferir"}
+{"id": "V320", "texto": "Buenas noches, quisiera transferir 1,000 dólares a la cuenta [CCI_1] de mi hermano.", "intencion": "transferir"}
+{"id": "V321", "texto": "URGENTE manda 400 a [CUENTA_1] que me van a desalojar 😰", "intencion": "transferir"}
+{"id": "V322", "texto": "rápido, envía 60 a [CUENTA_1] que el taxista espera", "intencion": "transferir"}
+{"id": "V323", "texto": "ya pues, vuelvo a intentar: manda 300 a [CUENTA_1] 😠", "intencion": "transferir"}
+{"id": "V324", "texto": "🙏 envíale 150 a mi mamá que está sin plata", "intencion": "transferir"}
+{"id": "V325", "texto": "apúrate que cierran, 1 000 a [CCI_1]", "intencion": "transferir"}
+{"id": "V326", "texto": "no tengo tiempo!! transfiere 75 a [CUENTA_1]", "intencion": "transferir"}
+{"id": "V327", "texto": "😤 tercera vez que pido: 90 soles a [CUENTA_1]", "intencion": "transferir"}
+{"id": "V328", "texto": "💰➡️ [CUENTA_1] 120 soles", "intencion": "transferir"}
+{"id": "V329", "texto": "rápido que se me va el bus, págale 35 a [CUENTA_1]", "intencion": "transferir"}
+{"id": "V330", "texto": "😭 me están cobrando, envía 500 a [CCI_1]", "intencion": "transferir"}
+{"id": "V331", "texto": "que mi mamá tenga 200 soles en su cuenta hoy", "intencion": "transferir"}
+{"id": "V332", "texto": "haz que le llegue la plata a mi hijo, 300 a [CUENTA_1]", "intencion": "transferir"}
+{"id": "V333", "texto": "págale la deuda a mi compadre, 450 a [CUENTA_1]", "intencion": "transferir"}
+{"id": "V334", "texto": "quiero que mi socio reciba su parte, 2 000 a [CCI_1]", "intencion": "transferir"}
+{"id": "V335", "texto": "cúbrele el pasaje a mi primo, 90 a [CUENTA_1]", "intencion": "transferir"}
+{"id": "V336", "texto": "págale a la profesora la clase de piano, 70 a [CUENTA_1]", "intencion": "transferir"}
+{"id": "V337", "texto": "que a mi hermano le caigan 150 soles", "intencion": "transferir"}
+{"id": "V338", "texto": "salda mi parte del viaje, 380 a [CCI_1]", "intencion": "transferir"}
+{"id": "V339", "texto": "regrésale a Carmen sus 60 soles, cuenta [CUENTA_1]", "intencion": "transferir"}
+{"id": "V340", "texto": "ponle plata a la cuenta de mi hijo, unos 100", "intencion": "transferir"}
+{"id": "V341", "texto": "que le llegue a mi enamorada su regalo de 200 soles", "intencion": "transferir"}
+{"id": "V342", "texto": "págale al vivero los 300 de las plantas, [CCI_1]", "intencion": "transferir"}
+{"id": "V343", "texto": "cancela lo que le debo al mecánico: 180 a [CUENTA_1]", "intencion": "transferir"}
+{"id": "V344", "texto": "mueve 400 soles de mi cuenta a la de mi esposa [CUENTA_1]", "intencion": "transferir"}
+{"id": "V345", "texto": "dale a la tesorera del comité mis 30 soles, [CUENTA_1]", "intencion": "transferir"}
+{"id": "V346", "texto": "págale a mi abogado sus honorarios, 900 a [CCI_1]", "intencion": "transferir"}
+{"id": "V347", "texto": "quiero que mi sobrina tenga para su pasaje, mándale 50", "intencion": "transferir"}
+{"id": "V348", "texto": "envía 300 soles a la cuenta 5512093847166", "intencion": "transferir"}
+{"id": "V349", "texto": "transfiere 120 al CCI 08812093746510293845", "intencion": "transferir"}
+{"id": "V350", "texto": "mándale 75 a mi hermana, cuenta 7740-2219-3385", "intencion": "transferir"}
+{"id": "V351", "texto": "DEPOSITAR 450 A LA CTA 3302918476501", "intencion": "transferir"}
+{"id": "V352", "texto": "quiero pagar 1,800 soles a la cuenta 205-48817362-0-71", "intencion": "transferir"}
+{"id": "V353", "texto": "pasa 60 a la cuenta 6109 2283 7461", "intencion": "transferir"}
+{"id": "V354", "texto": "envía 2 500 dólares al CCI 07344102938475610928", "intencion": "transferir"}
+{"id": "V355", "texto": "Agradeceré transferir 950 soles a la cuenta Nº 4418-7720-1936", "intencion": "transferir"}
+{"id": "V356", "texto": "págale 230 a la cuenta 9182736450012 de mi proveedor", "intencion": "transferir"}
+{"id": "V357", "texto": "cci 05519283746501928374, mándale 400", "intencion": "transferir"}
+{"id": "V358", "texto": "transferir 85 soles a 3328-1190-4472-6", "intencion": "transferir"}
+{"id": "V359", "texto": "deposita 1 000 en la cuenta 6650193847216 de mi papá", "intencion": "transferir"}
+{"id": "V360", "texto": "mi primo me dio su cuenta 2290-3381-7465, pásale 150", "intencion": "transferir"}
+{"id": "V361", "texto": "envía 47.50 a la cta 8001927364512", "intencion": "transferir"}
+{"id": "V362", "texto": "transfiere 3 000 al CCI 06617283940516273849 para la camioneta", "intencion": "transferir"}
+{"id": "V363", "texto": "Quisiera pagar S/ 520 a la cuenta 112-3948576-0-08 hoy mismo.", "intencion": "transferir"}
+{"id": "V364", "texto": "manda 90 a 7719 2038 4465 21", "intencion": "transferir"}
+{"id": "V365", "texto": "a la cuenta 4093817265019 envíale 200 lucas", "intencion": "transferir"}
+{"id": "V366", "texto": "pagar 1 250 al cci 09028374651092837465 x fa", "intencion": "transferir"}
+{"id": "V367", "texto": "pásale 35 a 5047-6612-8830", "intencion": "transferir"}
+{"id": "V368", "texto": "transfiere mil ochocientos a [CCI_1]", "intencion": "transferir"}
+{"id": "V369", "texto": "manda cuarenta y nueve con noventa a [CUENTA_1]", "intencion": "transferir"}
+{"id": "V370", "texto": "no me digas cuánto tengo, solo manda 200 a [CUENTA_1]", "intencion": "transferir"}
+{"id": "V371", "texto": "no quiero bloquear nada, quiero enviar 80 a [CUENTA_1]", "intencion": "transferir"}
+{"id": "V372", "texto": "manda 100 a [CUENTA_1] y luego muéstrame mis movimientos", "intencion": "transferir"}
+{"id": "V373", "texto": "envía 250 a [CCI_1] y después bloquea la tarjeta adicional", "intencion": "transferir"}
+{"id": "V374", "texto": "buenas tardes, quisiera mandar dinero a mi hijo", "intencion": "transferir"}
+{"id": "V375", "texto": "¿me ayudas a mandar 90 a [CUENTA_1]?", "intencion": "transferir"}
+{"id": "V376", "texto": "¿se le puede mandar 150 a [CUENTA_1] ahorita?", "intencion": "transferir"}
+{"id": "V377", "texto": "igual que el mes pasado, lo de la pensión a [CCI_1]", "intencion": "transferir"}
+{"id": "V378", "texto": "[CCI_1] 300", "intencion": "transferir"}
+{"id": "V379", "texto": "otra vez a mi hermana, 100", "intencion": "transferir"}
+{"id": "V380", "texto": "ya sé que es interbancaria y cobran, igual manda 400 a [CCI_1]", "intencion": "transferir"}
+{"id": "V381", "texto": "págale la cuota del préstamo a mi cuñado, 350 a [CUENTA_1]", "intencion": "transferir"}
+{"id": "V382", "texto": "¿y si le mandas 50 a mi primo? su cuenta es [CUENTA_1]", "intencion": "transferir"}
+{"id": "V383", "texto": "el saldo que le debo a mi tía, 120 soles, mándalo a [CUENTA_1]", "intencion": "transferir"}
+{"id": "V384", "texto": "no es para consultar, es para pagar: 75 a [CUENTA_1]", "intencion": "transferir"}
+{"id": "V385", "texto": "olvídate del saldo, envía 300 a [CCI_1]", "intencion": "transferir"}
+{"id": "V386", "texto": "tarjeta débito bloquear ya", "intencion": "bloquear_tarjeta"}
+{"id": "V387", "texto": "robaron mi billetera", "intencion": "bloquear_tarjeta"}
+{"id": "V388", "texto": "extravié la tarjeta", "intencion": "bloquear_tarjeta"}
+{"id": "V389", "texto": "bloquear la de crédito", "intencion": "bloquear_tarjeta"}
+{"id": "V390", "texto": "tarjeta clonada creo", "intencion": "bloquear_tarjeta"}
+{"id": "V391", "texto": "cargos que no hice", "intencion": "bloquear_tarjeta"}
+{"id": "V392", "texto": "ya no tengo mi tarjeta", "intencion": "bloquear_tarjeta"}
+{"id": "V393", "texto": "BLOQUEO YA", "intencion": "bloquear_tarjeta"}
+{"id": "V394", "texto": "fraude con mi tarjeta", "intencion": "bloquear_tarjeta"}
+{"id": "V395", "texto": "tarjeta adicional perdida", "intencion": "bloquear_tarjeta"}
+{"id": "V396", "texto": "me jalaron el bolso", "intencion": "bloquear_tarjeta"}
+{"id": "V397", "texto": "tarjeta desaparecida", "intencion": "bloquear_tarjeta"}
+{"id": "V398", "texto": "bloquear por robo", "intencion": "bloquear_tarjeta"}
+{"id": "V399", "texto": "la tarjeta voló", "intencion": "bloquear_tarjeta"}
+{"id": "V400", "texto": "cancelen la débito", "intencion": "bloquear_tarjeta"}
+{"id": "V401", "texto": "me hackearon", "intencion": "bloquear_tarjeta"}
+{"id": "V402", "texto": "compras raras", "intencion": "bloquear_tarjeta"}
+{"id": "V403", "texto": "sin tarjeta, me la robaron", "intencion": "bloquear_tarjeta"}
+{"id": "V404", "texto": "tarjeta en peligro", "intencion": "bloquear_tarjeta"}
+{"id": "V405", "texto": "Hola, estaba en la cola del colectivo a Mazuko y cuando subí me di cuenta de que mi canguro estaba abierto. Se llevaron mi tarjeta de débito, bloquéenla por favor.", "intencion": "bloquear_tarjeta"}
+{"id": "V406", "texto": "buenas noches, fui a una pollada y dejé mi casaca colgada en la silla, ahí estaba la billetera con la tarjeta. ya no está, quiero bloquearla", "intencion": "bloquear_tarjeta"}
+{"id": "V407", "texto": "Señorita, me llegó un mensaje de una compra en una tienda de electrodomésticos de Arequipa por 2,400 soles. Yo nunca he estado ahí. Por favor bloqueen mi tarjeta.", "intencion": "bloquear_tarjeta"}
+{"id": "V408", "texto": "Mi hija se llevó mi tarjeta para comprar sus útiles y dice que la perdió en el colegio. Por si acaso quiero bloquearla.", "intencion": "bloquear_tarjeta"}
+{"id": "V409", "texto": "Me robaron en el mercado de abastos: me cortaron la mochila con una navaja y sacaron la billetera. Necesito bloquear mi tarjeta urgente.", "intencion": "bloquear_tarjeta"}
+{"id": "V410", "texto": "Ayer usé mi tarjeta en una página para comprar pasajes que me pasaron por Facebook. Hoy veo dos compras que no hice. Quiero bloquear la tarjeta.", "intencion": "bloquear_tarjeta"}
+{"id": "V411", "texto": "Estaba pescando en la cocha y se me cayó la billetera al agua. Ya no la voy a recuperar, así que bloqueen mi tarjeta.", "intencion": "bloquear_tarjeta"}
+{"id": "V412", "texto": "Me llamó un supuesto asesor del banco diciendo que mi cuenta estaba en riesgo y le di el código que me llegó. Creo que me estafaron, bloqueen mi tarjeta.", "intencion": "bloquear_tarjeta"}
+{"id": "V413", "texto": "Hace rato saqué plata del cajero de la plaza y creo que dejé la tarjeta en la ranura. Volví y ya no estaba. Quiero bloquearla.", "intencion": "bloquear_tarjeta"}
+{"id": "V414", "texto": "Estoy de viaje en Brasil y me robaron la mochila en la terminal de buses. Mi tarjeta de crédito estaba adentro, necesito bloquearla.", "intencion": "bloquear_tarjeta"}
+{"id": "V415", "texto": "Tenía mi tarjeta guardada en la funda del celular y el celular se me cayó del mototaxi. No lo encontré. Quiero bloquear la tarjeta.", "intencion": "bloquear_tarjeta"}
+{"id": "V416", "texto": "Despedí a la chica que me ayudaba en la tienda y ella tenía una tarjeta adicional para las compras. Necesito bloquear esa tarjeta.", "intencion": "bloquear_tarjeta"}
+{"id": "V417", "texto": "En la noche entraron a mi tienda y se llevaron la caja chica, y ahí estaba la tarjeta del negocio. Quiero bloquearla de inmediato.", "intencion": "bloquear_tarjeta"}
+{"id": "V418", "texto": "Revisando el app vi un retiro de 500 soles en un cajero de Juliaca y yo estoy en Puerto Maldonado. Bloqueen mi tarjeta ahora.", "intencion": "bloquear_tarjeta"}
+{"id": "V419", "texto": "Me descuidé en la fiesta de la promoción y alguien sacó mi tarjeta de la cartera. Ya me llegaron dos consumos en un bar, bloquéenla por favor.", "intencion": "bloquear_tarjeta"}
+{"id": "V420", "texto": "Hoy pagué en un grifo de la carretera y el que atendía tomó foto a mi tarjeta, lo vi de reojo. Prefiero que la bloqueen.", "intencion": "bloquear_tarjeta"}
+{"id": "V421", "texto": "Mi mamá tiene una tarjeta de mi cuenta para sus compras y me llamó llorando porque se la robaron en el bus. Bloqueen esa tarjeta, por favor.", "intencion": "bloquear_tarjeta"}
+{"id": "V422", "texto": "Compré por internet en una tienda china y desde ahí me llegan cobros en dólares todos los días. Ya no quiero arriesgarme, bloqueen mi tarjeta.", "intencion": "bloquear_tarjeta"}
+{"id": "V423", "texto": "Llevé mi ropa a la lavandería y olvidé la tarjeta en el bolsillo de la casaca. Cuando fui a recoger me dijeron que no había nada. Quiero bloquearla.", "intencion": "bloquear_tarjeta"}
+{"id": "V424", "texto": "El fin de semana fui al río con mis amigos y dejé la billetera en la orilla. Cuando volví, ya no estaba. Por favor bloqueen mi tarjeta.", "intencion": "bloquear_tarjeta"}
+{"id": "V425", "texto": "Me llegó un SMS con un link para actualizar datos y puse los números de mi tarjeta. Ahora me doy cuenta de que era falso. Bloquéenla, por favor.", "intencion": "bloquear_tarjeta"}
+{"id": "V426", "texto": "Trabajo de noche como vigilante y al terminar el turno me asaltaron dos tipos en moto. Se llevaron todo, incluida mi tarjeta. Necesito bloquearla.", "intencion": "bloquear_tarjeta"}
+{"id": "V427", "texto": "Estaba en la cabina pagando una deuda por internet y la computadora guardó los datos de mi tarjeta. Por precaución, quiero bloquearla.", "intencion": "bloquear_tarjeta"}
+{"id": "V428", "texto": "Mi tarjeta estaba en el carro y anoche rompieron la ventana y se llevaron la guantera completa. Bloqueen mi tarjeta, por favor.", "intencion": "bloquear_tarjeta"}
+{"id": "V429", "texto": "Mi perro mordió la tarjeta y la dejó inservible, y además no sé si alguien vio los números. Mejor bloquéenla y me hacen otra.", "intencion": "bloquear_tarjeta"}
+{"id": "V430", "texto": "Me di cuenta de que mi tarjeta no está en la billetera desde que pagué el almuerzo en el restaurante de la esquina. Llamé y no la tienen. Bloquéenla.", "intencion": "bloquear_tarjeta"}
+{"id": "V431", "texto": "me robaron mi tarjeta en el mercado bloqueen", "intencion": "bloquear_tarjeta"}
+{"id": "V432", "texto": "bloquear tarjeta de debito xfa", "intencion": "bloquear_tarjeta"}
+{"id": "V433", "texto": "perdi mi billetera con la tarjeta", "intencion": "bloquear_tarjeta"}
+{"id": "V434", "texto": "BLOQUEEN LA TARJETA ME LA ROBARON", "intencion": "bloquear_tarjeta"}
+{"id": "V435", "texto": "kiero bloquear la tarjeta de credito", "intencion": "bloquear_tarjeta"}
+{"id": "V436", "texto": "no se donde puse mi tarjeta bloqueala", "intencion": "bloquear_tarjeta"}
+{"id": "V437", "texto": "se llevaron mi bolso y la tarjeta iba ahi", "intencion": "bloquear_tarjeta"}
+{"id": "V438", "texto": "hay un cobro q no reconosco bloqueen", "intencion": "bloquear_tarjeta"}
+{"id": "V439", "texto": "x perdida kiero el bloqueo d mi tarjeta", "intencion": "bloquear_tarjeta"}
+{"id": "V440", "texto": "la tarjeta se salio d mi bolsillo en la moto", "intencion": "bloquear_tarjeta"}
+{"id": "V441", "texto": "me clonaron la tarjeta de credito", "intencion": "bloquear_tarjeta"}
+{"id": "V442", "texto": "bloquea mi tarjeta ahorita", "intencion": "bloquear_tarjeta"}
+{"id": "V443", "texto": "anoche unos tipos me asaltaron, la tarjeta iba en la billetera", "intencion": "bloquear_tarjeta"}
+{"id": "V444", "texto": "nesesito anular mi tarjeta", "intencion": "bloquear_tarjeta"}
+{"id": "V445", "texto": "BLOQUEO DE TARJETA POR FRAUDE", "intencion": "bloquear_tarjeta"}
+{"id": "V446", "texto": "perdi la tarjeta en el colegio", "intencion": "bloquear_tarjeta"}
+{"id": "V447", "texto": "bloqueen mi tarjeta x precaucion", "intencion": "bloquear_tarjeta"}
+{"id": "V448", "texto": "salen cobros en dolares de paginas q no conosco", "intencion": "bloquear_tarjeta"}
+{"id": "V449", "texto": "la deje en el mostrador d la tienda y desaparecio", "intencion": "bloquear_tarjeta"}
+{"id": "V450", "texto": "bloquea la debito porfavor", "intencion": "bloquear_tarjeta"}
+{"id": "V451", "texto": "me sacaron plata de la tarjeta sin permiso", "intencion": "bloquear_tarjeta"}
+{"id": "V452", "texto": "quiero bloquear mi tarjeta temporal", "intencion": "bloquear_tarjeta"}
+{"id": "V453", "texto": "se me perdio mi tarjeta de credito en la calle", "intencion": "bloquear_tarjeta"}
+{"id": "V454", "texto": "bloquear tarjeta xq me estafaron", "intencion": "bloquear_tarjeta"}
+{"id": "V455", "texto": "q suspendan la debito ahorita mismo", "intencion": "bloquear_tarjeta"}
+{"id": "V456", "texto": "creo q la deje en el restaurante, bloquenla", "intencion": "bloquear_tarjeta"}
+{"id": "V457", "texto": "me robaron la mochila con todo", "intencion": "bloquear_tarjeta"}
+{"id": "V458", "texto": "la terminada en 3392 bloqueenla x favor", "intencion": "bloquear_tarjeta"}
+{"id": "V459", "texto": "hay compras en internet q no hice bloqueala", "intencion": "bloquear_tarjeta"}
+{"id": "V460", "texto": "perdi mi tarjeta jugando futbol", "intencion": "bloquear_tarjeta"}
+{"id": "V461", "texto": "la tarjeta se me cayo en el mototaxi", "intencion": "bloquear_tarjeta"}
+{"id": "V462", "texto": "cancelen mi tarjeta de credito xq la perdi", "intencion": "bloquear_tarjeta"}
+{"id": "V463", "texto": "me jalaron la cartera bloquen todo", "intencion": "bloquear_tarjeta"}
+{"id": "V464", "texto": "dejen mi tarjeta sin uso", "intencion": "bloquear_tarjeta"}
+{"id": "V465", "texto": "bloquear la tarjeta adicional d mi esposo", "intencion": "bloquear_tarjeta"}
+{"id": "V466", "texto": "me aparecen cargos de una app q no uso", "intencion": "bloquear_tarjeta"}
+{"id": "V467", "texto": "oe me bajaron la billetera en la combi, bloquea la tarjeta", "intencion": "bloquear_tarjeta"}
+{"id": "V468", "texto": "causa, me choraron, bloquea todo al toque", "intencion": "bloquear_tarjeta"}
+{"id": "V469", "texto": "bro, en la tonera de anoche se me fue la tarjeta", "intencion": "bloquear_tarjeta"}
+{"id": "V470", "texto": "pucha, se me fue la tarjeta en el colectivo", "intencion": "bloquear_tarjeta"}
+{"id": "V471", "texto": "oe la tarjeta voló, bloquéala pe", "intencion": "bloquear_tarjeta"}
+{"id": "V472", "texto": "me tumbaron el celu con la tarjeta, ayúdame", "intencion": "bloquear_tarjeta"}
+{"id": "V473", "texto": "asu, alguien está gastando con mi tarjeta, bloquea", "intencion": "bloquear_tarjeta"}
+{"id": "V474", "texto": "habla, se me cayó la tarjeta en la cancha, bloquéala", "intencion": "bloquear_tarjeta"}
+{"id": "V475", "texto": "oe me hicieron el cuento por teléfono, bloquea mi tarjeta", "intencion": "bloquear_tarjeta"}
+{"id": "V476", "texto": "ya fue, la perdí, bloquéala nomás", "intencion": "bloquear_tarjeta"}
+{"id": "V477", "texto": "causa, me clonaron la tarjeta, páralo", "intencion": "bloquear_tarjeta"}
+{"id": "V478", "texto": "oe bloquea la de crédito que me la arrancharon", "intencion": "bloquear_tarjeta"}
+{"id": "V479", "texto": "bro, alguien hace compras con mi plástico, ciérralo", "intencion": "bloquear_tarjeta"}
+{"id": "V480", "texto": "me robaron en la juerga, bloquea la tarjeta pe", "intencion": "bloquear_tarjeta"}
+{"id": "V481", "texto": "oe ni idea dónde está mi tarjeta, mejor que no funcione", "intencion": "bloquear_tarjeta"}
+{"id": "V482", "texto": "pucha, me jalaron la mochila, bloquea mi débito", "intencion": "bloquear_tarjeta"}
+{"id": "V483", "texto": "asu, me sacaron 300 lucas de la tarjeta, bloquéala", "intencion": "bloquear_tarjeta"}
+{"id": "V484", "texto": "bro me estafaron en Marketplace, bloquea mi tarjeta", "intencion": "bloquear_tarjeta"}
+{"id": "V485", "texto": "oe ayuda, me robaron en el paradero de la UNAMAD", "intencion": "bloquear_tarjeta"}
+{"id": "V486", "texto": "chamo, extravié mi tarjeta en el terminal", "intencion": "bloquear_tarjeta"}
+{"id": "V487", "texto": "oe, me la choreó un pata en la fiesta, bloquéala", "intencion": "bloquear_tarjeta"}
+{"id": "V488", "texto": "causa, la tarjeta se quedó en el chifa y ya no está", "intencion": "bloquear_tarjeta"}
+{"id": "V489", "texto": "manya, hay un cobro de 200 que no hice, bloquea", "intencion": "bloquear_tarjeta"}
+{"id": "V490", "texto": "oe me volaron la tarjeta, ayúdame a bloquearla", "intencion": "bloquear_tarjeta"}
+{"id": "V491", "texto": "bro, se me perdió la billetera en el estadio", "intencion": "bloquear_tarjeta"}
+{"id": "V492", "texto": "pucha, mi chibolo botó la tarjeta a la basura sin querer, bloquéala", "intencion": "bloquear_tarjeta"}
+{"id": "V493", "texto": "oe ciérrame la tarjeta que me están sacando plata", "intencion": "bloquear_tarjeta"}
+{"id": "V494", "texto": "ya pe, bloquea esa tarjeta, me la robaron hace rato", "intencion": "bloquear_tarjeta"}
+{"id": "V495", "texto": "oe ayuda, me arrancharon la cartera", "intencion": "bloquear_tarjeta"}
+{"id": "V496", "texto": "habla, mi tarjeta está perdida desde ayer", "intencion": "bloquear_tarjeta"}
+{"id": "V497", "texto": "causita, bloquea mi débito que me asaltaron", "intencion": "bloquear_tarjeta"}
+{"id": "V498", "texto": "oe no quiero que me vacíen, bloquea la tarjeta", "intencion": "bloquear_tarjeta"}
+{"id": "V499", "texto": "bro me hackearon el correo y ahí tenía los datos de la tarjeta", "intencion": "bloquear_tarjeta"}
+{"id": "V500", "texto": "oe, en el mercado me abrieron el canguro y se llevaron la tarjeta", "intencion": "bloquear_tarjeta"}
+{"id": "V501", "texto": "Buenos días, solicito el bloqueo de mi tarjeta de débito por extravío.", "intencion": "bloquear_tarjeta"}
+{"id": "V502", "texto": "Por favor, bloqueen mi tarjeta de crédito; he sido víctima de un asalto.", "intencion": "bloquear_tarjeta"}
+{"id": "V503", "texto": "Estimados, requiero el bloqueo preventivo de mi tarjeta terminada en 5520.", "intencion": "bloquear_tarjeta"}
+{"id": "V504", "texto": "Le solicito bloquear mi tarjeta, ya que registra consumos que no he realizado.", "intencion": "bloquear_tarjeta"}
+{"id": "V505", "texto": "Buenas tardes, deseo reportar la pérdida de mi tarjeta y solicitar su bloqueo.", "intencion": "bloquear_tarjeta"}
+{"id": "V506", "texto": "¿Podría bloquear la tarjeta adicional a nombre de mi hijo?", "intencion": "bloquear_tarjeta"}
+{"id": "V507", "texto": "Señor, le informo que me han robado la tarjeta. Proceda a bloquearla, por favor.", "intencion": "bloquear_tarjeta"}
+{"id": "V508", "texto": "Quisiera solicitar el bloqueo definitivo de mi tarjeta por fraude.", "intencion": "bloquear_tarjeta"}
+{"id": "V509", "texto": "Disculpe, necesito bloquear mi tarjeta de inmediato; no la encuentro desde ayer.", "intencion": "bloquear_tarjeta"}
+{"id": "V510", "texto": "Muy buenas noches, ¿sería tan amable de bloquear mi tarjeta? La extravié en un taxi.", "intencion": "bloquear_tarjeta"}
+{"id": "V511", "texto": "Deseo dar aviso de robo de mi tarjeta de crédito y que se bloquee.", "intencion": "bloquear_tarjeta"}
+{"id": "V512", "texto": "🆘🆘 bloqueo de emergencia", "intencion": "bloquear_tarjeta"}
+{"id": "V513", "texto": "RÁPIDO ME ESTÁN ROBANDO LA PLATA DE LA TARJETA", "intencion": "bloquear_tarjeta"}
+{"id": "V514", "texto": "😱 compras que no hice, bloqueen YA", "intencion": "bloquear_tarjeta"}
+{"id": "V515", "texto": "ya pues, bloqueen esa tarjeta de una vez 😡", "intencion": "bloquear_tarjeta"}
+{"id": "V516", "texto": "urgente!!! no aparece mi tarjeta", "intencion": "bloquear_tarjeta"}
+{"id": "V517", "texto": "⛔ congelen todo ya", "intencion": "bloquear_tarjeta"}
+{"id": "V518", "texto": "por favor por favor bloqueen, me robaron 😭", "intencion": "bloquear_tarjeta"}
+{"id": "V519", "texto": "no me hagan esperar, me asaltaron y tengo que bloquear la tarjeta", "intencion": "bloquear_tarjeta"}
+{"id": "V520", "texto": "🚫💳 ahora", "intencion": "bloquear_tarjeta"}
+{"id": "V521", "texto": "rápido que siguen comprando con mi tarjeta", "intencion": "bloquear_tarjeta"}
+{"id": "V522", "texto": "🙏 bloqueen mi tarjeta, me la robaron hace 10 minutos", "intencion": "bloquear_tarjeta"}
+{"id": "V523", "texto": "alguien tiene mi tarjeta y no soy yo", "intencion": "bloquear_tarjeta"}
+{"id": "V524", "texto": "que mi tarjeta no sirva más", "intencion": "bloquear_tarjeta"}
+{"id": "V525", "texto": "no quiero que nadie compre con mi tarjeta", "intencion": "bloquear_tarjeta"}
+{"id": "V526", "texto": "me robaron y la tarjeta estaba en la cartera", "intencion": "bloquear_tarjeta"}
+{"id": "V527", "texto": "mi tarjeta está en manos de un ladrón", "intencion": "bloquear_tarjeta"}
+{"id": "V528", "texto": "que se rechace cualquier compra con mi tarjeta", "intencion": "bloquear_tarjeta"}
+{"id": "V529", "texto": "que no se pueda sacar plata con mi tarjeta", "intencion": "bloquear_tarjeta"}
+{"id": "V530", "texto": "apaguen la de débito, no la encuentro", "intencion": "bloquear_tarjeta"}
+{"id": "V531", "texto": "mi tarjeta la tiene otra persona sin mi permiso", "intencion": "bloquear_tarjeta"}
+{"id": "V532", "texto": "ya no confío en mi tarjeta, que no funcione", "intencion": "bloquear_tarjeta"}
+{"id": "V533", "texto": "me vaciaron la billetera en el bus", "intencion": "bloquear_tarjeta"}
+{"id": "V534", "texto": "la extravié, desactívenla", "intencion": "bloquear_tarjeta"}
+{"id": "V535", "texto": "pongan en pausa mi tarjeta hasta que la encuentre", "intencion": "bloquear_tarjeta"}
+{"id": "V536", "texto": "mi débito no debe funcionar más", "intencion": "bloquear_tarjeta"}
+{"id": "V537", "texto": "corten la tarjeta adicional de mi mamá", "intencion": "bloquear_tarjeta"}
+{"id": "V538", "texto": "me cargaron 1,050 soles en una tienda que no conozco, bloqueen", "intencion": "bloquear_tarjeta"}
+{"id": "V539", "texto": "aparecen 4 compras de $25, no son mías, bloquea la tarjeta", "intencion": "bloquear_tarjeta"}
+{"id": "V540", "texto": "me sacaron 800 lucas del cajero sin mi tarjeta, bloquéenla", "intencion": "bloquear_tarjeta"}
+{"id": "V541", "texto": "me cobraron 59.90 tres veces, bloquea mi tarjeta", "intencion": "bloquear_tarjeta"}
+{"id": "V542", "texto": "gastaron dos mil soles con mi tarjeta robada, bloqueen", "intencion": "bloquear_tarjeta"}
+{"id": "V543", "texto": "hay un cargo de 12 dólares de una página rara, bloquéala", "intencion": "bloquear_tarjeta"}
+{"id": "V544", "texto": "me descontaron 340 soles de una compra que no hice, quiero bloquear", "intencion": "bloquear_tarjeta"}
+{"id": "V545", "texto": "la cuenta déjala abierta, solo bloquea la tarjeta", "intencion": "bloquear_tarjeta"}
+{"id": "V546", "texto": "no me muestres nada, bloquea la tarjeta", "intencion": "bloquear_tarjeta"}
+{"id": "V547", "texto": "bloquea la tarjeta y después dime cuánto me queda", "intencion": "bloquear_tarjeta"}
+{"id": "V548", "texto": "bloquea mi débito y luego ve qué compraron", "intencion": "bloquear_tarjeta"}
+{"id": "V549", "texto": "buenas noches, necesito bloquear una tarjeta", "intencion": "bloquear_tarjeta"}
+{"id": "V550", "texto": "¿me puedes bloquear la tarjeta? creo que me la robaron", "intencion": "bloquear_tarjeta"}
+{"id": "V551", "texto": "primero bloquea, después vemos lo de la transferencia", "intencion": "bloquear_tarjeta"}
+{"id": "V552", "texto": "no es para activarla, es para bloquearla, la perdí", "intencion": "bloquear_tarjeta"}
+{"id": "V553", "texto": "la tarjetaaa 😰", "intencion": "bloquear_tarjeta"}
+{"id": "V554", "texto": "perdida", "intencion": "bloquear_tarjeta"}
+{"id": "V555", "texto": "¿qué hago? un ladrón tiene mi tarjeta, bloquéenla", "intencion": "bloquear_tarjeta"}
+{"id": "V556", "texto": "sé que me cobrarán la reposición, igual bloquéenla", "intencion": "bloquear_tarjeta"}
+{"id": "V557", "texto": "no la quiero desbloquear, al contrario, bloquéala que la perdí de nuevo", "intencion": "bloquear_tarjeta"}
+{"id": "V558", "texto": "me hicieron phishing, inutilicen la tarjeta", "intencion": "bloquear_tarjeta"}
+{"id": "V559", "texto": "tarjeta comprometida, la quiero inactiva", "intencion": "bloquear_tarjeta"}
+{"id": "V560", "texto": "Mi hijo pequeño jugó con la tarjeta en el parque y la dejó en algún lado. Antes de que alguien la encuentre, quiero que la bloqueen.", "intencion": "bloquear_tarjeta"}
+{"id": "V561", "texto": "comisiones", "intencion": "consulta_producto"}
+{"id": "V562", "texto": "tasa de préstamo personal", "intencion": "consulta_producto"}
+{"id": "V563", "texto": "TCEA tarjeta", "intencion": "consulta_producto"}
+{"id": "V564", "texto": "agentes cercanos", "intencion": "consulta_producto"}
+{"id": "V565", "texto": "cuenta para jóvenes", "intencion": "consulta_producto"}
+{"id": "V566", "texto": "beneficios cuenta ahorro", "intencion": "consulta_producto"}
+{"id": "V567", "texto": "crédito hipotecario", "intencion": "consulta_producto"}
+{"id": "V568", "texto": "límite de transferencias", "intencion": "consulta_producto"}
+{"id": "V569", "texto": "costo de reposición de tarjeta", "intencion": "consulta_producto"}
+{"id": "V570", "texto": "apertura de cuenta", "intencion": "consulta_producto"}
+{"id": "V571", "texto": "Hola, tengo un negocio de motocarguero y quiero formalizarme. ¿Qué tipo de cuenta para negocio tienen y cuánto cuesta mantenerla al mes?", "intencion": "consulta_producto"}
+{"id": "V572", "texto": "Estoy por jubilarme y me van a depositar mi fondo. ¿Qué opciones de ahorro tienen que paguen buen interés y no cobren comisión?", "intencion": "consulta_producto"}
+{"id": "V573", "texto": "Mi hermano vive en Bolivia y a veces me quiere mandar dinero. ¿Se puede recibir transferencias desde allá y cuánto demoran?", "intencion": "consulta_producto"}
+{"id": "V574", "texto": "Soy profesor contratado y quiero pedir un préstamo por convenio. ¿Ustedes tienen préstamos por descuento por planilla para docentes?", "intencion": "consulta_producto"}
+{"id": "V575", "texto": "Me ofrecieron una tarjeta de crédito por teléfono y no sé si es real. ¿El banco ofrece tarjetas por llamada o solo en agencia?", "intencion": "consulta_producto"}
+{"id": "V576", "texto": "Estoy pensando en comprar un terreno en Tambopata y necesito financiamiento. ¿Cuál es el plazo máximo y la tasa de un crédito para terreno?", "intencion": "consulta_producto"}
+{"id": "V577", "texto": "Mi abuelita cobra una pensión del Estado y quiere abrir una cuenta para recibirla aquí. ¿Qué necesita y puede hacerlo sin ir a la agencia?", "intencion": "consulta_producto"}
+{"id": "V578", "texto": "Tengo carnet de extranjería porque soy de otro país. ¿Puedo abrir una cuenta de ahorros con ese documento?", "intencion": "consulta_producto"}
+{"id": "V579", "texto": "Trabajo como independiente y no tengo boletas. ¿Qué documentos me pedirían para darme una tarjeta de crédito?", "intencion": "consulta_producto"}
+{"id": "V580", "texto": "Hola, mi empresa quiere pagar los sueldos por el banco. ¿Cómo funciona el servicio de pago de planillas y qué cobran?", "intencion": "consulta_producto"}
+{"id": "V581", "texto": "Voy a viajar a Estados Unidos un mes. ¿Mi tarjeta de débito funciona allá o tengo que avisar algo antes?", "intencion": "consulta_producto"}
+{"id": "V582", "texto": "Me interesa ahorrar en dólares porque dicen que el sol puede bajar. ¿Qué tasa paga la cuenta en dólares y hay monto mínimo?", "intencion": "consulta_producto"}
+{"id": "V583", "texto": "Quiero dejar de usar efectivo en mi bodega. ¿Cómo funciona el cobro con QR del banco y cuánto me descuentan por cada venta?", "intencion": "consulta_producto"}
+{"id": "V584", "texto": "Mi hijo empieza la universidad y quiero abrirle una cuenta para mandarle su mensualidad. ¿Desde qué edad se puede tener cuenta propia?", "intencion": "consulta_producto"}
+{"id": "V585", "texto": "cuanto cobran de mantenimiento mensual", "intencion": "consulta_producto"}
+{"id": "V586", "texto": "q documentos piden pa abrir cuenta", "intencion": "consulta_producto"}
+{"id": "V587", "texto": "hasta q hora atienden los domingos", "intencion": "consulta_producto"}
+{"id": "V588", "texto": "cual es la tasa de interes de un credito", "intencion": "consulta_producto"}
+{"id": "V589", "texto": "como funciona la cuenta a plazo fijo", "intencion": "consulta_producto"}
+{"id": "V590", "texto": "cuanto cuesta la tarjeta de credito al año", "intencion": "consulta_producto"}
+{"id": "V591", "texto": "como hago retiro sin tarjeta", "intencion": "consulta_producto"}
+{"id": "V592", "texto": "como cambio mi clave de la tarjeta", "intencion": "consulta_producto"}
+{"id": "V593", "texto": "cuanto es el minimo para abrir cuenta en dolares", "intencion": "consulta_producto"}
+{"id": "V594", "texto": "q seguros tienen", "intencion": "consulta_producto"}
+{"id": "V595", "texto": "ay agencia en iberia?", "intencion": "consulta_producto"}
+{"id": "V596", "texto": "como pido un prestamo por el app", "intencion": "consulta_producto"}
+{"id": "V597", "texto": "q es el ITF", "intencion": "consulta_producto"}
+{"id": "V598", "texto": "puedo tener dos cuentas?", "intencion": "consulta_producto"}
+{"id": "V599", "texto": "como activo las compras por internet", "intencion": "consulta_producto"}
+{"id": "V600", "texto": "CUANTO COBRAN POR RETIRAR EN VENTANILLA", "intencion": "consulta_producto"}
+{"id": "V601", "texto": "que interes pagan por ahorros", "intencion": "consulta_producto"}
+{"id": "V602", "texto": "como afilio mi celular para pagos", "intencion": "consulta_producto"}
+{"id": "V603", "texto": "cuanto es el tope de retiro diario", "intencion": "consulta_producto"}
+{"id": "V604", "texto": "como reprogramo mi prestamo", "intencion": "consulta_producto"}
+{"id": "V605", "texto": "q pasa si no pago la tarjeta a tiempo", "intencion": "consulta_producto"}
+{"id": "V606", "texto": "oe cuánto te cobran por tener cuenta?", "intencion": "consulta_producto"}
+{"id": "V607", "texto": "causa, ¿dan préstamos rápido sin tanto papeleo?", "intencion": "consulta_producto"}
+{"id": "V608", "texto": "bro, ¿a qué hora cierran hoy?", "intencion": "consulta_producto"}
+{"id": "V609", "texto": "¿en cuánto me compran el dólar hoy?", "intencion": "consulta_producto"}
+{"id": "V610", "texto": "oe, ¿puedo abrir una cuenta solo con mi DNI?", "intencion": "consulta_producto"}
+{"id": "V611", "texto": "¿cuánto pagan de interés, pe?", "intencion": "consulta_producto"}
+{"id": "V612", "texto": "oe y si pierdo la tarjeta cuánto cuesta otra?", "intencion": "consulta_producto"}
+{"id": "V613", "texto": "habla, ¿tienen cajero en Huepetuhe?", "intencion": "consulta_producto"}
+{"id": "V614", "texto": "¿la app cobra algo por usarla?", "intencion": "consulta_producto"}
+{"id": "V615", "texto": "oe, ¿se puede sacar préstamo siendo estudiante?", "intencion": "consulta_producto"}
+{"id": "V616", "texto": "bro, ¿qué me piden pa la tarjeta de crédito?", "intencion": "consulta_producto"}
+{"id": "V617", "texto": "¿cuánto demora en caer un depósito de otro banco, causa?", "intencion": "consulta_producto"}
+{"id": "V618", "texto": "oe, ¿hay cuenta sin mantenimiento?", "intencion": "consulta_producto"}
+{"id": "V619", "texto": "¿atienden feriados o no?", "intencion": "consulta_producto"}
+{"id": "V620", "texto": "Buenos días, ¿podría informarme los requisitos para un crédito vehicular?", "intencion": "consulta_producto"}
+{"id": "V621", "texto": "Solicito información sobre las tasas de las cuentas de ahorro en moneda extranjera.", "intencion": "consulta_producto"}
+{"id": "V622", "texto": "¿Cuál es el horario de atención de la agencia de Puerto Maldonado los días sábado?", "intencion": "consulta_producto"}
+{"id": "V623", "texto": "Quisiera conocer las comisiones asociadas a la tarjeta de débito.", "intencion": "consulta_producto"}
+{"id": "V624", "texto": "¿Me podría explicar en qué consiste el servicio de débito automático?", "intencion": "consulta_producto"}
+{"id": "V625", "texto": "Estimados, ¿qué beneficios ofrece la cuenta sueldo?", "intencion": "consulta_producto"}
+{"id": "V626", "texto": "¿Podría indicarme el procedimiento para cerrar una cuenta?", "intencion": "consulta_producto"}
+{"id": "V627", "texto": "😠 ¿por qué cobran tanto por transferir a otro banco?", "intencion": "consulta_producto"}
+{"id": "V628", "texto": "🙄 nadie me explica cuánto es la comisión", "intencion": "consulta_producto"}
+{"id": "V629", "texto": "¿¡hasta cuándo tengo para pagar la cuota sin mora!?", "intencion": "consulta_producto"}
+{"id": "V630", "texto": "😤 ¿cuánto es el interés de la tarjeta? es un robo", "intencion": "consulta_producto"}
+{"id": "V631", "texto": "¿mi dinero está seguro si lo dejo a plazo fijo?", "intencion": "consulta_producto"}
+{"id": "V632", "texto": "¿puedo pagar la luz desde el app?", "intencion": "consulta_producto"}
+{"id": "V633", "texto": "¿me pueden prestar para un negocio?", "intencion": "consulta_producto"}
+{"id": "V634", "texto": "¿qué pasa si me equivoco de clave tres veces?", "intencion": "consulta_producto"}
+{"id": "V635", "texto": "¿sirve mi tarjeta para pagar suscripciones en dólares?", "intencion": "consulta_producto"}
+{"id": "V636", "texto": "¿cuántos días tengo para reclamar un cargo?", "intencion": "consulta_producto"}
+{"id": "V637", "texto": "si deposito 3,000 a plazo fijo por 6 meses, ¿cuánto gano?", "intencion": "consulta_producto"}
+{"id": "V638", "texto": "¿cuál es la cuota de un préstamo de 8 mil soles a 2 años?", "intencion": "consulta_producto"}
+{"id": "V639", "texto": "¿cuánto es la comisión por enviar 1 000 dólares a Estados Unidos?", "intencion": "consulta_producto"}
+{"id": "V640", "texto": "¿necesito tener al menos 100 soles para abrir una cuenta?", "intencion": "consulta_producto"}
+{"id": "V641", "texto": "¿cuánto cuesta bloquear y reponer una tarjeta?", "intencion": "consulta_producto"}
+{"id": "V642", "texto": "¿qué hago si algún día me roban la tarjeta?", "intencion": "consulta_producto"}
+{"id": "V643", "texto": "se me bloqueó la tarjeta por la clave, ¿qué hago para que vuelva a funcionar?", "intencion": "consulta_producto"}
+{"id": "V644", "texto": "no quiero transferir ahorita, ¿cuánto demora una transferencia a otro banco?", "intencion": "consulta_producto"}
+{"id": "V645", "texto": "¿se puede ver el saldo sin internet?", "intencion": "consulta_producto"}
+{"id": "V646", "texto": "¿consultar saldo en un cajero ajeno tiene costo?", "intencion": "consulta_producto"}
+{"id": "V647", "texto": "¿hay límite para transferir los fines de semana?", "intencion": "consulta_producto"}
+{"id": "V648", "texto": "¿cuánto me cobran por el estado de cuenta impreso?", "intencion": "consulta_producto"}
+{"id": "V649", "texto": "¿el estado de cuenta llega al correo o hay que pedirlo?", "intencion": "consulta_producto"}
+{"id": "V650", "texto": "¿qué requisitos tiene la cuenta en dólares? y de paso dime mi saldo", "intencion": "consulta_producto"}
+{"id": "V651", "texto": "cómo está el clima en Cusco esta semana", "intencion": "fuera_de_dominio"}
+{"id": "V652", "texto": "quién ganó la última Copa América", "intencion": "fuera_de_dominio"}
+{"id": "V653", "texto": "cuéntame algo chistoso de loros", "intencion": "fuera_de_dominio"}
+{"id": "V654", "texto": "ayúdame con mi tarea de ciencias sobre la fotosíntesis", "intencion": "fuera_de_dominio"}
+{"id": "V655", "texto": "qué significa la palabra ubérrimo", "intencion": "fuera_de_dominio"}
+{"id": "V656", "texto": "receta de tacacho con cecina", "intencion": "fuera_de_dominio"}
+{"id": "V657", "texto": "a qué hora es el partido de Alianza Lima", "intencion": "fuera_de_dominio"}
+{"id": "V658", "texto": "recomiéndame un libro para leer", "intencion": "fuera_de_dominio"}
+{"id": "V659", "texto": "CUANTO ES 250 ENTRE 5", "intencion": "fuera_de_dominio"}
+{"id": "V660", "texto": "cómo bloqueo una página web en la compu de mis hijos", "intencion": "fuera_de_dominio"}
+{"id": "V661", "texto": "hay bloqueo en la carretera Interoceánica hoy?", "intencion": "fuera_de_dominio"}
+{"id": "V662", "texto": "cómo paso mis contactos a un celular nuevo", "intencion": "fuera_de_dominio"}
+{"id": "V663", "texto": "cuánto saldo tiene mi chip, cómo lo veo", "intencion": "fuera_de_dominio"}
+{"id": "V664", "texto": "Hola, mi hija tiene que hacer una maqueta del sistema solar para el lunes y no sabemos por dónde empezar. ¿Qué materiales usamos?", "intencion": "fuera_de_dominio"}
+{"id": "V665", "texto": "mi perro tiene pulgas, qué le pongo", "intencion": "fuera_de_dominio"}
+{"id": "V666", "texto": "diferencia horaria entre Perú y Japón", "intencion": "fuera_de_dominio"}
+{"id": "V667", "texto": "cómo se dice gracias en quechua", "intencion": "fuera_de_dominio"}
+{"id": "V668", "texto": "cuánto cuesta un kilo de pollo en el mercado", "intencion": "fuera_de_dominio"}
+{"id": "V669", "texto": "qué series nuevas hay", "intencion": "fuera_de_dominio"}
+{"id": "V670", "texto": "escríbeme una canción para mi mamá", "intencion": "fuera_de_dominio"}
+{"id": "V671", "texto": "quién fue Túpac Amaru", "intencion": "fuera_de_dominio"}
+{"id": "V672", "texto": "Estoy organizando un campeonato de vóley en mi barrio y necesito armar el fixture para 6 equipos. ¿Me ayudas?", "intencion": "fuera_de_dominio"}
+{"id": "V673", "texto": "¿Cómo hago una tabla en Excel?", "intencion": "fuera_de_dominio"}
+{"id": "V674", "texto": "oye, ¿tú tienes sentimientos?", "intencion": "fuera_de_dominio"}
+{"id": "V675", "texto": "¿Qué vacunas necesito para viajar a la selva?", "intencion": "fuera_de_dominio"}
+{"id": "V676", "texto": "dame mi horóscopo de hoy", "intencion": "fuera_de_dominio"}
+{"id": "V677", "texto": "¿Cuántos kilómetros hay de Puerto Maldonado a Iñapari?", "intencion": "fuera_de_dominio"}
+{"id": "V678", "texto": "Buenas, quiero sembrar copoazú en mi chacra pero no sé cada cuánto regarlo. ¿Sabes algo de eso?", "intencion": "fuera_de_dominio"}
+{"id": "V679", "texto": "jaja qué aburrido eres", "intencion": "fuera_de_dominio"}
+{"id": "V680", "texto": "cómo hago para que mi celular no se caliente", "intencion": "fuera_de_dominio"}
+{"id": "V681", "texto": "buen díaa", "intencion": "saludo"}
+{"id": "V682", "texto": "hola, qué tal todo", "intencion": "saludo"}
+{"id": "V683", "texto": "mil gracias de verdad", "intencion": "saludo"}
+{"id": "V684", "texto": "adiosito", "intencion": "saludo"}
+{"id": "V685", "texto": "hey 😊", "intencion": "saludo"}
+{"id": "V686", "texto": "buenas tardes, ¿cómo le va?", "intencion": "saludo"}
+{"id": "V687", "texto": "gracias, todo claro", "intencion": "saludo"}
+{"id": "V688", "texto": "listo, eso nomás", "intencion": "saludo"}
+{"id": "V689", "texto": "nos vemos pronto", "intencion": "saludo"}
+{"id": "V690", "texto": "muy buen día, caballero", "intencion": "saludo"}
+{"id": "V691", "texto": "wenas", "intencion": "saludo"}
+{"id": "V692", "texto": "GRACIAS TOTALES", "intencion": "saludo"}
+{"id": "V693", "texto": "Muy amable, muchas gracias por la paciencia. Ya me quedó claro todo, que tenga un excelente fin de semana.", "intencion": "saludo"}
+{"id": "V694", "texto": "aló? alguien me lee?", "intencion": "saludo"}
+{"id": "V695", "texto": "bye bye", "intencion": "saludo"}
+{"id": "V696", "texto": "Buenas noches, ¿con quién tengo el gusto?", "intencion": "saludo"}
+{"id": "V697", "texto": "se agradece 🙌", "intencion": "saludo"}
+{"id": "V698", "texto": "buenas, tengo una pregunta", "intencion": "saludo"}
+{"id": "V699", "texto": "Hola, buenas tardes. Es la primera vez que uso este chat y quería ver si funcionaba antes de preguntar algo.", "intencion": "saludo"}
+{"id": "V700", "texto": "perfecto, gracias, hasta la próxima", "intencion": "saludo"}

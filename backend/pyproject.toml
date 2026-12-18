@@ -1,0 +1,38 @@
+[project]
+name = "banco-asistente-ia-backend"
+version = "0.1.0"
+description = "Backend del asistente virtual bancario con IA (Banco Amazónico)"
+requires-python = ">=3.12"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["alembic/versions"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "B", "UP", "S", "C90", "SIM", "ASYNC"]
+ignore = [
+    "B008",  # Depends(...) en los parámetros por defecto es el patrón de FastAPI
+]
+
+[tool.ruff.lint.isort]
+known-third-party = ["alembic"]  # la carpeta alembic/ no es un paquete propio
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106", "S311"]  # assert, claves y datos de prueba con semilla
+"scripts/**" = ["S311"]  # la semilla usa random para datos falsos
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"
+asyncio_default_test_loop_scope = "session"
+testpaths = ["tests"]
+addopts = "--cov=app --cov-report=term-missing --cov-fail-under=80"
+
+[tool.coverage.run]
+branch = true
+source = ["app"]
+concurrency = ["greenlet", "thread"]  # SQLAlchemy async ejecuta código en greenlets

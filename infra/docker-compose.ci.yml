@@ -1,0 +1,10 @@
+# Ajustes para el CI: los runners de GitHub no tienen GPU ni Ollama, así que el chat usa LLMFalso.
+# Uso: docker compose -f infra/docker-compose.yml -f infra/docker-compose.ci.yml up -d --wait
+services:
+  backend:
+    image: banco-backend:ci  # la construye el paso anterior, con caché
+    environment:
+      LLM_PROVEEDOR: falso
+  caddy:
+    volumes:
+      - ./Caddyfile.ci:/etc/caddy/Caddyfile:ro  # lo genera calidad.yml desde el Caddyfile real

@@ -1,0 +1,11 @@
+﻿PUERTA DE CALIDAD - 2026-10-24 01:32
+--------------------------------------------------------------------------------
+ruff check: exit 0
+ruff format: exit 0
+xenon (complejidad <= 10): exit 0
+Average complexity: A (2.167539267015707)
+bandit (medio/alto): exit 0
+pip-audit: No known vulnerabilities found
+TOTAL                                  2603      4    366      5    99%
+Required test coverage of 80% reached. Total coverage: 99.70%
+379 passed in 140.11s (0:02:20)

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Banco Amazónico</string>
+    <string name="title_activity_main">Banco Amazónico</string>
+    <string name="package_name">pe.edu.unamad.bancoamazonico</string>
+    <string name="custom_url_scheme">pe.edu.unamad.bancoamazonico</string>
+</resources>

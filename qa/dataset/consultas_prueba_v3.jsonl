@@ -1,0 +1,700 @@
+{"id": "W001", "texto": "cuánto dispongo", "intencion": "consultar_saldo"}
+{"id": "W002", "texto": "saldito xfis", "intencion": "consultar_saldo"}
+{"id": "W003", "texto": "dinero actual", "intencion": "consultar_saldo"}
+{"id": "W004", "texto": "cuánto queda en ahorros", "intencion": "consultar_saldo"}
+{"id": "W005", "texto": "ver fondos", "intencion": "consultar_saldo"}
+{"id": "W006", "texto": "saldo soles", "intencion": "consultar_saldo"}
+{"id": "W007", "texto": "voy a pagar el cable del mes, primero dime con qué monto cuento en ahorros", "intencion": "consultar_saldo"}
+{"id": "W008", "texto": "cuanto llevo", "intencion": "consultar_saldo"}
+{"id": "W009", "texto": "¿y mis soles?", "intencion": "consultar_saldo"}
+{"id": "W010", "texto": "total en cuenta", "intencion": "consultar_saldo"}
+{"id": "W011", "texto": "SALDO PLS", "intencion": "consultar_saldo"}
+{"id": "W012", "texto": "Buenas, mire, mi nieto me instaló esta aplicación y no sé bien cómo se usa. Lo que quiero es saber cuánto dinero tengo guardado, nada más.", "intencion": "consultar_saldo"}
+{"id": "W013", "texto": "hola, estoy en la farmacia comprando las pastillas de mi mamá y la receta sale 186 soles, antes de pasar la tarjeta quiero saber cuanto tengo", "intencion": "consultar_saldo"}
+{"id": "W014", "texto": "Mañana es el Día de la Canción Criolla y queremos hacer una reunión en la casa. Antes de comprar las cosas, ¿cuánto dinero me queda en la cuenta?", "intencion": "consultar_saldo"}
+{"id": "W015", "texto": "Me acaban de despedir y me dijeron que me depositaron la liquidación. No quiero ver los movimientos, solo cuánto tengo en total ahora.", "intencion": "consultar_saldo"}
+{"id": "W016", "texto": "Estoy pensando renunciar a mi trabajo para poner un negocio de jugos. Para calcular cuánto puedo invertir, necesito saber mi saldo exacto.", "intencion": "consultar_saldo"}
+{"id": "W017", "texto": "Llegué recién de Iberia y me quedé sin efectivo. Antes de ir al agente quiero saber cuánta plata tengo en la cuenta de ahorros.", "intencion": "consultar_saldo"}
+{"id": "W018", "texto": "Soy guía en un albergue del río Tambopata y me pagan en dólares. ¿Me puedes decir cuántos dólares tengo en la cuenta?", "intencion": "consultar_saldo"}
+{"id": "W019", "texto": "estoy en un bote rumbo a la comunidad y la señal va y viene, rapido dime cuanto tengo en mi cuenta antes que se corte", "intencion": "consultar_saldo"}
+{"id": "W020", "texto": "Mi esposa y yo queremos comprar un horno para hacer panetones en diciembre. Cuesta 1 900 soles. ¿Tenemos eso en la cuenta mancomunada?", "intencion": "consultar_saldo"}
+{"id": "W021", "texto": "Hola, este año me tocó ser mayordomo de la fiesta del barrio y tengo que ver cuánto puedo poner. ¿Cuál es el saldo de mi cuenta?", "intencion": "consultar_saldo"}
+{"id": "W022", "texto": "Buenas tardes. Trabajo en la municipalidad y hoy debían depositarnos. No quiero el detalle, solo dígame con cuánto dinero cuento ahora.", "intencion": "consultar_saldo"}
+{"id": "W023", "texto": "mi hijo me pide plata para su viaje de promo y yo no se si tengo, me dices cuanto hay en mi cuenta sueldo porfa", "intencion": "consultar_saldo"}
+{"id": "W024", "texto": "Señor, estoy frente a un cajero en Mazuko que no imprime voucher. ¿Me dice cuánto tengo para saber cuánto retirar?", "intencion": "consultar_saldo"}
+{"id": "W025", "texto": "Llevo tres meses ahorrando para comprar un motor para mi bote. Quiero saber cuánto he logrado juntar en la cuenta.", "intencion": "consultar_saldo"}
+{"id": "W026", "texto": "Me llegó la gratificación de julio y ya pagué varias cosas. Quisiera saber con cuánto me quedé en mi cuenta.", "intencion": "consultar_saldo"}
+{"id": "W027", "texto": "Estoy haciendo la lista del mercado para la semana y no quiero gastar de más. ¿Cuánto tengo disponible en mi tarjeta de débito?", "intencion": "consultar_saldo"}
+{"id": "W028", "texto": "Hola, vivo en Lima pero mi cuenta la abrí en Puerto Maldonado. Quisiera saber desde aquí cuánto tengo, dígamelo por favor.", "intencion": "consultar_saldo"}
+{"id": "W029", "texto": "Mi negocio de delivery de juanes va bien y todo lo cobro a la cuenta. Quiero saber cuánto acumulé para comprarme otra moto.", "intencion": "consultar_saldo"}
+{"id": "W030", "texto": "kiero saber cuanto tengo disponible ahorita mismo", "intencion": "consultar_saldo"}
+{"id": "W031", "texto": "SALDO DE MI CTA DE AHORROS EN SOLES PORFAVOR", "intencion": "consultar_saldo"}
+{"id": "W032", "texto": "cuanto dinero tengo en total xfavor", "intencion": "consultar_saldo"}
+{"id": "W033", "texto": "cual es mi dinero disponible", "intencion": "consultar_saldo"}
+{"id": "W034", "texto": "nesesito saber mi saldo pa pagar el colegio", "intencion": "consultar_saldo"}
+{"id": "W035", "texto": "ola kiero mi saldo", "intencion": "consultar_saldo"}
+{"id": "W036", "texto": "cuanto me sobro del mes", "intencion": "consultar_saldo"}
+{"id": "W037", "texto": "tengo saldo suficiente pa retirar 500", "intencion": "consultar_saldo"}
+{"id": "W038", "texto": "CUANTA PLATA HAY EN LA CUENTA DE MI NEGOCIO", "intencion": "consultar_saldo"}
+{"id": "W039", "texto": "cuantos dolares me qedan", "intencion": "consultar_saldo"}
+{"id": "W040", "texto": "cuanto dinero me queda en ahorros despues de pagar", "intencion": "consultar_saldo"}
+{"id": "W041", "texto": "mi cts cuanto suma", "intencion": "consultar_saldo"}
+{"id": "W042", "texto": "cuanto ay disponible en mi tarjeta debito", "intencion": "consultar_saldo"}
+{"id": "W043", "texto": "kuanto tengo de plata en el banco", "intencion": "consultar_saldo"}
+{"id": "W044", "texto": "cuanto dinero tengo para usar", "intencion": "consultar_saldo"}
+{"id": "W045", "texto": "dime mi saldo acutal", "intencion": "consultar_saldo"}
+{"id": "W046", "texto": "ya pague el alquiler y la luz, ahora dime con q plata me kede en la cta", "intencion": "consultar_saldo"}
+{"id": "W047", "texto": "kiero ver mi plata", "intencion": "consultar_saldo"}
+{"id": "W048", "texto": "mi saldo x favor rapidito", "intencion": "consultar_saldo"}
+{"id": "W049", "texto": "porfa cuanto tengo en la cuenta corriente de soles", "intencion": "consultar_saldo"}
+{"id": "W050", "texto": "oe causa, ¿con cuántos soles ando?", "intencion": "consultar_saldo"}
+{"id": "W051", "texto": "chamo dime mi saldo porfa", "intencion": "consultar_saldo"}
+{"id": "W052", "texto": "bro cuánto money tengo jaja", "intencion": "consultar_saldo"}
+{"id": "W053", "texto": "oe estoy en las últimas, ¿cuánto me queda?", "intencion": "consultar_saldo"}
+{"id": "W054", "texto": "a ver mi billete, ¿cuánto hay?", "intencion": "consultar_saldo"}
+{"id": "W055", "texto": "habla, ¿me alcanza pa la parrillada del sábado?", "intencion": "consultar_saldo"}
+{"id": "W056", "texto": "oe ya me gasté todo o queda algo?", "intencion": "consultar_saldo"}
+{"id": "W057", "texto": "¿cuánto billete me queda, pe?", "intencion": "consultar_saldo"}
+{"id": "W058", "texto": "jaja dime si soy pobre o rico, saldo pls", "intencion": "consultar_saldo"}
+{"id": "W059", "texto": "oe pásame el dato de cuánto tengo", "intencion": "consultar_saldo"}
+{"id": "W060", "texto": "oe ¿quedan unas monedas o ya fue?", "intencion": "consultar_saldo"}
+{"id": "W061", "texto": "brother, saldo de ahorros pls", "intencion": "consultar_saldo"}
+{"id": "W062", "texto": "causa, ¿cuánto juntó mi cuenta este mes?", "intencion": "consultar_saldo"}
+{"id": "W063", "texto": "oe cuánta plata me queda pa'l pasaje", "intencion": "consultar_saldo"}
+{"id": "W064", "texto": "habla, quiero ver mi plata pe", "intencion": "consultar_saldo"}
+{"id": "W065", "texto": "oe ¿mi cuenta sigue viva o ya murió? jaja", "intencion": "consultar_saldo"}
+{"id": "W066", "texto": "pucha, ¿cuánto me dejaron las compras?", "intencion": "consultar_saldo"}
+{"id": "W067", "texto": "¿cuánto tengo pa gastar en la feria, causa?", "intencion": "consultar_saldo"}
+{"id": "W068", "texto": "oe dime mi saldo nomás, sin rollos", "intencion": "consultar_saldo"}
+{"id": "W069", "texto": "Buenos días. Le escribo para consultar el saldo disponible de mi cuenta de ahorros, por favor.", "intencion": "consultar_saldo"}
+{"id": "W070", "texto": "Solicito amablemente se me informe el saldo de mi cuenta corriente en moneda extranjera.", "intencion": "consultar_saldo"}
+{"id": "W071", "texto": "Estimado asesor, ¿podría indicarme cuál es mi saldo actual?", "intencion": "consultar_saldo"}
+{"id": "W072", "texto": "¿Me haría el favor de informarme el monto que tengo en mi cuenta sueldo?", "intencion": "consultar_saldo"}
+{"id": "W073", "texto": "Muy buenos días, quisiera conocer el saldo de todas las cuentas a mi nombre.", "intencion": "consultar_saldo"}
+{"id": "W074", "texto": "Distinguido señor, requiero saber cuánto dinero tengo disponible para hoy.", "intencion": "consultar_saldo"}
+{"id": "W075", "texto": "Por favor, indíqueme el saldo de mi cuenta de ahorros terminada en 1184.", "intencion": "consultar_saldo"}
+{"id": "W076", "texto": "Buenas tardes, ¿cuál es el saldo de mi depósito CTS a la fecha?", "intencion": "consultar_saldo"}
+{"id": "W077", "texto": "Agradecería que me confirme si cuento con saldo para un retiro de 600 soles.", "intencion": "consultar_saldo"}
+{"id": "W078", "texto": "Le pido por favor me indique mi saldo en soles y en dólares.", "intencion": "consultar_saldo"}
+{"id": "W079", "texto": "Señorita, disculpe, ¿cuánto es lo que tengo en la cuenta?", "intencion": "consultar_saldo"}
+{"id": "W080", "texto": "Quisiera, si es tan amable, saber mi saldo antes de ir a la agencia.", "intencion": "consultar_saldo"}
+{"id": "W081", "texto": "🚨 necesito saber cuánto tengo YA", "intencion": "consultar_saldo"}
+{"id": "W082", "texto": "rápido rápido, ¿cuánto hay en mi cuenta?", "intencion": "consultar_saldo"}
+{"id": "W083", "texto": "¡¿por qué no me dicen mi saldo?! 😡", "intencion": "consultar_saldo"}
+{"id": "W084", "texto": "estoy en la caja y me están mirando feo, ¿tengo plata o no? 😬", "intencion": "consultar_saldo"}
+{"id": "W085", "texto": "URGENTEEE mi saldo", "intencion": "consultar_saldo"}
+{"id": "W086", "texto": "apuren, quiero saber mi saldo antes que cierre la tienda", "intencion": "consultar_saldo"}
+{"id": "W087", "texto": "🙄 una vez más: ¿cuánto dinero tengo?", "intencion": "consultar_saldo"}
+{"id": "W088", "texto": "😟 ¿me queda algo de plata?", "intencion": "consultar_saldo"}
+{"id": "W089", "texto": "AYUDA no sé cuánto tengo y debo pagar ya", "intencion": "consultar_saldo"}
+{"id": "W090", "texto": "⏳ saldo de mi cuenta por favor, rápido", "intencion": "consultar_saldo"}
+{"id": "W091", "texto": "¿me da para pagar la mensualidad del gimnasio?", "intencion": "consultar_saldo"}
+{"id": "W092", "texto": "¿puedo darme el lujo de comprar una tele?", "intencion": "consultar_saldo"}
+{"id": "W093", "texto": "¿cuánto me falta para llegar a 3 mil?", "intencion": "consultar_saldo"}
+{"id": "W094", "texto": "¿estoy en cero o tengo algo?", "intencion": "consultar_saldo"}
+{"id": "W095", "texto": "¿mi cuenta aguanta un gasto de 700?", "intencion": "consultar_saldo"}
+{"id": "W096", "texto": "¿cuánto puedo usar hoy?", "intencion": "consultar_saldo"}
+{"id": "W097", "texto": "¿hay plata para la cuota del préstamo?", "intencion": "consultar_saldo"}
+{"id": "W098", "texto": "¿cómo estoy de plata?", "intencion": "consultar_saldo"}
+{"id": "W099", "texto": "¿cuánto conservo todavía?", "intencion": "consultar_saldo"}
+{"id": "W100", "texto": "¿sigo teniendo los ahorros del año pasado?", "intencion": "consultar_saldo"}
+{"id": "W101", "texto": "¿me queda para el pasaje a Cusco?", "intencion": "consultar_saldo"}
+{"id": "W102", "texto": "¿mi sueldo todavía está entero?", "intencion": "consultar_saldo"}
+{"id": "W103", "texto": "¿podría pagar 1 250 de matrícula con lo que tengo?", "intencion": "consultar_saldo"}
+{"id": "W104", "texto": "¿llego a 800 lucas?", "intencion": "consultar_saldo"}
+{"id": "W105", "texto": "si retiro 350, ¿cuánto me queda?", "intencion": "consultar_saldo"}
+{"id": "W106", "texto": "¿me quedan más de 100 dólares?", "intencion": "consultar_saldo"}
+{"id": "W107", "texto": "¿tengo los S/ 4,500 para la inicial del carro?", "intencion": "consultar_saldo"}
+{"id": "W108", "texto": "¿cuánto es mi saldo en dólares, aunque sea aproximado?", "intencion": "consultar_saldo"}
+{"id": "W109", "texto": "¿tengo al menos 20 soles? jaja", "intencion": "consultar_saldo"}
+{"id": "W110", "texto": "no te pido movimientos ni nada, solo el saldo", "intencion": "consultar_saldo"}
+{"id": "W111", "texto": "no transfieras nada, primero dime cuánto tengo", "intencion": "consultar_saldo"}
+{"id": "W112", "texto": "buenas noches, una consulta: ¿cuánto tengo en mi cuenta?", "intencion": "consultar_saldo"}
+{"id": "W113", "texto": "saldo y luego quiero bloquear la tarjeta del trabajo", "intencion": "consultar_saldo"}
+{"id": "W114", "texto": "dime cuánto tengo y enséñame qué gasté hoy", "intencion": "consultar_saldo"}
+{"id": "W115", "texto": "¿cuánto hay? después le mando a mi papá", "intencion": "consultar_saldo"}
+{"id": "W116", "texto": "y en la otra cuenta?", "intencion": "consultar_saldo"}
+{"id": "W117", "texto": "¿cuánto cuesta... no, mejor dime cuánto tengo", "intencion": "consultar_saldo"}
+{"id": "W118", "texto": "quiero saber cuánto tengo, no lo que me cobraron", "intencion": "consultar_saldo"}
+{"id": "W119", "texto": "olvida la tarjeta, lo que quiero es saber mi saldo", "intencion": "consultar_saldo"}
+{"id": "W120", "texto": "y el saldo?", "intencion": "consultar_saldo"}
+{"id": "W121", "texto": "quiero repasar las operaciones que hice desde el viernes", "intencion": "consultar_movimientos"}
+{"id": "W122", "texto": "abonos recibidos", "intencion": "consultar_movimientos"}
+{"id": "W123", "texto": "mis cobros", "intencion": "consultar_movimientos"}
+{"id": "W124", "texto": "detalle de cuenta", "intencion": "consultar_movimientos"}
+{"id": "W125", "texto": "salidas de dinero", "intencion": "consultar_movimientos"}
+{"id": "W126", "texto": "entradas de hoy", "intencion": "consultar_movimientos"}
+{"id": "W127", "texto": "compras recientes", "intencion": "consultar_movimientos"}
+{"id": "W128", "texto": "mi primo jura que me depositó el martes, ¿figura algo a mi nombre esa fecha?", "intencion": "consultar_movimientos"}
+{"id": "W129", "texto": "retiros de hoy", "intencion": "consultar_movimientos"}
+{"id": "W130", "texto": "operaciones recientes", "intencion": "consultar_movimientos"}
+{"id": "W131", "texto": "mis débitos", "intencion": "consultar_movimientos"}
+{"id": "W132", "texto": "Buenas, soy taxista y algunos pasajeros me pagan por transferencia. Quiero revisar todo lo que me llegó desde el lunes para cuadrar mis cuentas.", "intencion": "consultar_movimientos"}
+{"id": "W133", "texto": "Hola, la tienda donde compré mi cocina dice que el pago no les llegó, pero a mí me descontaron. Quiero ver si salió ese pago de mi cuenta.", "intencion": "consultar_movimientos"}
+{"id": "W134", "texto": "Mi mamá dice que me depositó para el pasaje de regreso desde Cusco. ¿Me puedes mostrar si entró algo hoy o ayer?", "intencion": "consultar_movimientos"}
+{"id": "W135", "texto": "Me suscribí a una plataforma de películas hace meses y creo que me siguen cobrando aunque la cancelé. Quiero ver los cobros de los últimos meses.", "intencion": "consultar_movimientos"}
+{"id": "W136", "texto": "Trabajo en una chacra de castaña y el patrón dice que me pagó la semana. Antes de reclamarle, quiero ver si de verdad entró el pago.", "intencion": "consultar_movimientos"}
+{"id": "W137", "texto": "estoy postulando a un departamento y el dueño me pide ver mis ingresos de los ultimos meses, me muestras lo que entro a mi cuenta", "intencion": "consultar_movimientos"}
+{"id": "W138", "texto": "Ayer salí a celebrar con unos amigos y usé la tarjeta varias veces. Quiero ver cuánto gasté exactamente.", "intencion": "consultar_movimientos"}
+{"id": "W139", "texto": "Buenas tardes, mi contador me pide el detalle de todos los abonos de septiembre para mi declaración. ¿Me los puede mostrar?", "intencion": "consultar_movimientos"}
+{"id": "W140", "texto": "Hace una semana devolví unas zapatillas en una tienda y me dijeron que el reembolso cae en 5 días. ¿Ya me devolvieron la plata?", "intencion": "consultar_movimientos"}
+{"id": "W141", "texto": "Mi hijo tiene una tarjeta adicional y creo que está comprando juegos en el celular. Quiero ver qué compras se hicieron con esa tarjeta.", "intencion": "consultar_movimientos"}
+{"id": "W142", "texto": "Vendí unos cerdos en la feria y el comprador me dijo que me depositaba en la noche. ¿Ya entró ese depósito?", "intencion": "consultar_movimientos"}
+{"id": "W143", "texto": "Hola, la luz me llegó cortada aunque pagué. Quiero ver si el pago del recibo salió de mi cuenta el mes pasado.", "intencion": "consultar_movimientos"}
+{"id": "W144", "texto": "Me dijeron que el banco me cobró una comisión por mantenimiento, pero no sé cuánto. ¿Me muestras los cobros del banco de este mes?", "intencion": "consultar_movimientos"}
+{"id": "W145", "texto": "Le presté plata a mi compadre y quedó en devolverme por partes. Quiero ver cuánto me ha depositado hasta ahora.", "intencion": "consultar_movimientos"}
+{"id": "W146", "texto": "kiero ver mis ultimas transacciones", "intencion": "consultar_movimientos"}
+{"id": "W147", "texto": "q me depositaron esta semana", "intencion": "consultar_movimientos"}
+{"id": "W148", "texto": "VER MIS GASTOS DEL MES", "intencion": "consultar_movimientos"}
+{"id": "W149", "texto": "ya me llego el reembolso?", "intencion": "consultar_movimientos"}
+{"id": "W150", "texto": "muestrame los pagos q hice con la tarjeta", "intencion": "consultar_movimientos"}
+{"id": "W151", "texto": "cuanto e gastado esta quincena", "intencion": "consultar_movimientos"}
+{"id": "W152", "texto": "me cayo la plata de mi tio?", "intencion": "consultar_movimientos"}
+{"id": "W153", "texto": "ver retiros del cajero de ayer", "intencion": "consultar_movimientos"}
+{"id": "W154", "texto": "q compras hize en octubre", "intencion": "consultar_movimientos"}
+{"id": "W155", "texto": "se desconto el pago del cable?", "intencion": "consultar_movimientos"}
+{"id": "W156", "texto": "lista de depositos de mi cuenta sueldo", "intencion": "consultar_movimientos"}
+{"id": "W157", "texto": "kiero el detalle de mis compras", "intencion": "consultar_movimientos"}
+{"id": "W158", "texto": "q fue lo ultimo q pague", "intencion": "consultar_movimientos"}
+{"id": "W159", "texto": "me ingreso algo hoy?", "intencion": "consultar_movimientos"}
+{"id": "W160", "texto": "MOSTRAR TRANSFERENCIAS RECIBIDAS", "intencion": "consultar_movimientos"}
+{"id": "W161", "texto": "en q gaste mi sueldo", "intencion": "consultar_movimientos"}
+{"id": "W162", "texto": "ver los abonos del ultimo mes", "intencion": "consultar_movimientos"}
+{"id": "W163", "texto": "detalle d mis consumos con debito", "intencion": "consultar_movimientos"}
+{"id": "W164", "texto": "oe ¿qué tanto he gastado en el finde?", "intencion": "consultar_movimientos"}
+{"id": "W165", "texto": "causa, ¿quién me depositó esos 50?", "intencion": "consultar_movimientos"}
+{"id": "W166", "texto": "bro muéstrame las compras que hice con la débito", "intencion": "consultar_movimientos"}
+{"id": "W167", "texto": "chamo, ¿entró el pago de mi chamba?", "intencion": "consultar_movimientos"}
+{"id": "W168", "texto": "oe dime qué compré ayer que no me acuerdo", "intencion": "consultar_movimientos"}
+{"id": "W169", "texto": "a ver los yapes que me llegaron hoy", "intencion": "consultar_movimientos"}
+{"id": "W170", "texto": "ya me abonaron la quincena, causa?", "intencion": "consultar_movimientos"}
+{"id": "W171", "texto": "¿cuánto he gastado en gasolina, pe?", "intencion": "consultar_movimientos"}
+{"id": "W172", "texto": "bro, chequea si el pata me pagó", "intencion": "consultar_movimientos"}
+{"id": "W173", "texto": "¿Podría mostrarme los abonos recibidos en mi cuenta en los últimos siete días?", "intencion": "consultar_movimientos"}
+{"id": "W174", "texto": "Quisiera verificar si se acreditó un depósito a mi nombre el día de ayer.", "intencion": "consultar_movimientos"}
+{"id": "W175", "texto": "Por favor, indíqueme los cargos realizados con mi tarjeta de débito esta semana.", "intencion": "consultar_movimientos"}
+{"id": "W176", "texto": "Requiero conocer las últimas transacciones de mi cuenta corriente.", "intencion": "consultar_movimientos"}
+{"id": "W177", "texto": "¿Me podría informar si se efectuó el pago de mi recibo de agua?", "intencion": "consultar_movimientos"}
+{"id": "W178", "texto": "Estimado, ¿cuáles fueron los retiros realizados en mi cuenta durante el fin de semana?", "intencion": "consultar_movimientos"}
+{"id": "W179", "texto": "Agradeceré me indique el historial de transferencias recibidas este mes.", "intencion": "consultar_movimientos"}
+{"id": "W180", "texto": "Le solicito el listado de compras realizadas con mi tarjeta en el extranjero.", "intencion": "consultar_movimientos"}
+{"id": "W181", "texto": "😡 me sacaron plata y no sé por qué, muéstrame todo", "intencion": "consultar_movimientos"}
+{"id": "W182", "texto": "🤬 otra vez un cobro raro, quiero ver mis movimientos", "intencion": "consultar_movimientos"}
+{"id": "W183", "texto": "¡¡muéstrenme mis gastos de hoy!!", "intencion": "consultar_movimientos"}
+{"id": "W184", "texto": "⚠️ ¿qué me cobraron anoche?", "intencion": "consultar_movimientos"}
+{"id": "W185", "texto": "😰 creo que me cobraron doble, quiero ver mis compras", "intencion": "consultar_movimientos"}
+{"id": "W186", "texto": "ya pues, ¿me pagaron o no me pagaron?", "intencion": "consultar_movimientos"}
+{"id": "W187", "texto": "URGENTE: lista de depósitos de hoy", "intencion": "consultar_movimientos"}
+{"id": "W188", "texto": "😤 quiero saber qué es ese descuento de ayer", "intencion": "consultar_movimientos"}
+{"id": "W189", "texto": "¿mi cliente cumplió con el pago?", "intencion": "consultar_movimientos"}
+{"id": "W190", "texto": "¿se cobró la cuota del celular?", "intencion": "consultar_movimientos"}
+{"id": "W191", "texto": "¿ya me reembolsaron?", "intencion": "consultar_movimientos"}
+{"id": "W192", "texto": "¿a qué hora me cayó el sueldo?", "intencion": "consultar_movimientos"}
+{"id": "W193", "texto": "¿quién me mandó plata hoy?", "intencion": "consultar_movimientos"}
+{"id": "W194", "texto": "¿pagué la luz este mes o no?", "intencion": "consultar_movimientos"}
+{"id": "W195", "texto": "¿qué hice con mi tarjeta el sábado?", "intencion": "consultar_movimientos"}
+{"id": "W196", "texto": "¿cuánto se fue en delivery esta semana?", "intencion": "consultar_movimientos"}
+{"id": "W197", "texto": "¿cuándo me depositaron por última vez?", "intencion": "consultar_movimientos"}
+{"id": "W198", "texto": "¿me llegaron los 1 750 soles de la liquidación?", "intencion": "consultar_movimientos"}
+{"id": "W199", "texto": "¿qué es ese cobro de 29.90?", "intencion": "consultar_movimientos"}
+{"id": "W200", "texto": "¿entraron 500 dólares ayer?", "intencion": "consultar_movimientos"}
+{"id": "W201", "texto": "busca un depósito de cien soles de mi hermana", "intencion": "consultar_movimientos"}
+{"id": "W202", "texto": "¿se descontaron los 120 del seguro?", "intencion": "consultar_movimientos"}
+{"id": "W203", "texto": "no me digas el saldo, quiero ver lo que entró", "intencion": "consultar_movimientos"}
+{"id": "W204", "texto": "no voy a bloquear nada, solo quiero ver los cargos de ayer", "intencion": "consultar_movimientos"}
+{"id": "W205", "texto": "muéstrame lo que gasté y después transfiere 100 a mi mamá", "intencion": "consultar_movimientos"}
+{"id": "W206", "texto": "mis movimientos y luego mi saldo", "intencion": "consultar_movimientos"}
+{"id": "W207", "texto": "¿lo que transferí ayer ya salió?", "intencion": "consultar_movimientos"}
+{"id": "W208", "texto": "hola, buenas tardes, ¿me enseñas mis últimos pagos?", "intencion": "consultar_movimientos"}
+{"id": "W209", "texto": "depósitos?", "intencion": "consultar_movimientos"}
+{"id": "W210", "texto": "¿cuánto he transferido a mi hermano este año?", "intencion": "consultar_movimientos"}
+{"id": "W211", "texto": "transferir a mi socio", "intencion": "transferir"}
+{"id": "W212", "texto": "envío urgente", "intencion": "transferir"}
+{"id": "W213", "texto": "depositar a otra cuenta", "intencion": "transferir"}
+{"id": "W214", "texto": "interbancaria a [CCI_1] por 90", "intencion": "transferir"}
+{"id": "W215", "texto": "mandar soles a mi papá", "intencion": "transferir"}
+{"id": "W216", "texto": "enviar plata a Lima", "intencion": "transferir"}
+{"id": "W217", "texto": "transferir 40 lucas", "intencion": "transferir"}
+{"id": "W218", "texto": "dinero para [CUENTA_1]", "intencion": "transferir"}
+{"id": "W219", "texto": "transferencia propia", "intencion": "transferir"}
+{"id": "W220", "texto": "pasar a ahorros", "intencion": "transferir"}
+{"id": "W221", "texto": "giro a mi mamá", "intencion": "transferir"}
+{"id": "W222", "texto": "mandar al proveedor", "intencion": "transferir"}
+{"id": "W223", "texto": "pago al gasfitero", "intencion": "transferir"}
+{"id": "W224", "texto": "pásame a mi otra cuenta", "intencion": "transferir"}
+{"id": "W225", "texto": "Hola, mi papá está internado en el hospital de Puerto y tengo que pagar unos análisis. El laboratorio me dio su cuenta [CUENTA_1], son 340 soles.", "intencion": "transferir"}
+{"id": "W226", "texto": "Buenas noches, compré un perrito a una señora de Laberinto y quedamos en que le pagaba hoy. Mándale 250 soles a [CUENTA_1], por favor.", "intencion": "transferir"}
+{"id": "W227", "texto": "Estoy organizando el almuerzo por el Día de la Madre en el colegio y me toca pagar a la cocinera. Son 480 soles a su cuenta [CCI_1].", "intencion": "transferir"}
+{"id": "W228", "texto": "Contraté a un señor para que limpie mi chacra con su motoguadaña. Ya terminó y le debo 300 soles, su cuenta es [CUENTA_1].", "intencion": "transferir"}
+{"id": "W229", "texto": "Mi primo está estudiando en Tacna y me pidió un préstamo para pagar su cuarto. Envíale 500 soles a [CUENTA_1], ya me devolverá.", "intencion": "transferir"}
+{"id": "W230", "texto": "Hoy toca pagar la junta que hacemos con mis compañeras del mercado. Me toca dar 200 soles a la cuenta de la señora Elena, [CUENTA_1].", "intencion": "transferir"}
+{"id": "W231", "texto": "Le alquilé un carro a un señor para ir a Cusco y me pide la garantía por adelantado. Transfiere 800 soles a su CCI [CCI_1].", "intencion": "transferir"}
+{"id": "W232", "texto": "Mi nuera está esperando bebé y le quiero mandar algo para la cuna. Envíale 350 soles a [CUENTA_1].", "intencion": "transferir"}
+{"id": "W233", "texto": "Pedí unas planchas de calamina para el techo y el ferretero me dijo que le adelante la mitad. Son 1 200 soles al CCI [CCI_1].", "intencion": "transferir"}
+{"id": "W234", "texto": "buenas tardes, estoy pagando un curso de cocina en Lima y la academia solo recibe transferencias, la cuota es 450 al cci [CCI_1]", "intencion": "transferir"}
+{"id": "W235", "texto": "Mi hermana me prestó su moto toda la semana y le malogré el espejo. Quiero mandarle 90 soles para que lo cambie, su cuenta es [CUENTA_1].", "intencion": "transferir"}
+{"id": "W236", "texto": "En la oficina hicimos una colecta para un compañero que se accidentó. Mi parte son 70 soles, la cuenta de su esposa es [CUENTA_1].", "intencion": "transferir"}
+{"id": "W237", "texto": "Hola, estoy haciendo una compra de ropa por mayor en Gamarra y el vendedor me pide pagar antes de enviar. Son 2 600 soles a [CCI_1].", "intencion": "transferir"}
+{"id": "W238", "texto": "Mi tío me ayudó con la mudanza en su camioneta y no quiso aceptar efectivo. Transfiérele 150 soles a [CUENTA_1] como agradecimiento.", "intencion": "transferir"}
+{"id": "W239", "texto": "Se acerca Navidad y quiero mandar un regalo en efectivo a mis dos sobrinas que viven en Arequipa. A la mayor 100 soles a [CUENTA_1].", "intencion": "transferir"}
+{"id": "W240", "texto": "Contraté a un DJ para el cumpleaños de mi esposa y me pide el adelanto para separar la fecha. Envía 200 soles a [CUENTA_1].", "intencion": "transferir"}
+{"id": "W241", "texto": "Mi hija se va de intercambio y necesita pagar la inscripción hoy. El colegio me dio el CCI [CCI_1], monto 980 soles.", "intencion": "transferir"}
+{"id": "W242", "texto": "Soy tesorera del club de madres y tengo que pagar las ollas que compramos. Transfiere 640 soles a la cuenta del proveedor [CUENTA_1].", "intencion": "transferir"}
+{"id": "W243", "texto": "El vecino me vendió leña para la parrillada del domingo y me dijo que le pase la plata a su cuenta. Son 60 soles a [CUENTA_1].", "intencion": "transferir"}
+{"id": "W244", "texto": "ayer en la noche le choqué el carro a un señor y quedamos en que le pago el arreglo sin seguro, mándale 700 soles a [CCI_1]", "intencion": "transferir"}
+{"id": "W245", "texto": "Hola, mi sobrino entró a la universidad en Puno y le prometí ayudarlo con la matrícula. Envíale 420 soles a su cuenta [CUENTA_1].", "intencion": "transferir"}
+{"id": "W246", "texto": "Estoy en Brasil por trabajo y mi esposa necesita pagar el colegio de los chicos. Pásale 1 000 soles a su cuenta [CUENTA_1].", "intencion": "transferir"}
+{"id": "W247", "texto": "Compré una lancha usada a un pescador de Iberia y le tengo que pagar la segunda cuota, 2 000 soles a [CCI_1].", "intencion": "transferir"}
+{"id": "W248", "texto": "El pintor terminó de pintar la fachada de mi casa y le falta cobrar el saldo de 380 soles. Su cuenta es [CUENTA_1].", "intencion": "transferir"}
+{"id": "W249", "texto": "Mis vecinos y yo contratamos un vigilante para la cuadra y este mes me toca pagarle a mí. Son 600 soles a [CUENTA_1].", "intencion": "transferir"}
+{"id": "W250", "texto": "Mi amiga me prestó su vestido para la boda y lo manché. Le voy a pagar la tintorería, mándale 45 soles a [CUENTA_1].", "intencion": "transferir"}
+{"id": "W251", "texto": "transferir 250 a mi hermano xfa", "intencion": "transferir"}
+{"id": "W252", "texto": "mandar plata a mi tia de cusco", "intencion": "transferir"}
+{"id": "W253", "texto": "deposita 1200 a [CCI_1] es del alquiler", "intencion": "transferir"}
+{"id": "W254", "texto": "pasale 45 a [CUENTA_1] por el pasaje", "intencion": "transferir"}
+{"id": "W255", "texto": "kiero aser una trasferencia de 600", "intencion": "transferir"}
+{"id": "W256", "texto": "enviar 300 dolares a mi hermano en españa", "intencion": "transferir"}
+{"id": "W257", "texto": "pagale a [CUENTA_1] 150 del trabajo", "intencion": "transferir"}
+{"id": "W258", "texto": "depositale 200 a mi abuela", "intencion": "transferir"}
+{"id": "W259", "texto": "manda 40 a [CUENTA_1] q es del menu", "intencion": "transferir"}
+{"id": "W260", "texto": "MANDA DOS MIL AL CCI [CCI_1] PA LA FERRETERIA", "intencion": "transferir"}
+{"id": "W261", "texto": "kiero mandarle 50 a mi sobrina", "intencion": "transferir"}
+{"id": "W262", "texto": "pagar 320 a [CUENTA_1] del curso", "intencion": "transferir"}
+{"id": "W263", "texto": "deposita 700 a mi papa en [CUENTA_1]", "intencion": "transferir"}
+{"id": "W264", "texto": "envia 2 mil a [CCI_1] del carro", "intencion": "transferir"}
+{"id": "W265", "texto": "mi hermano en la mina necesita 60 dolares, ponselos en [CUENTA_1]", "intencion": "transferir"}
+{"id": "W266", "texto": "manda 180 a mi cuñada q me presto", "intencion": "transferir"}
+{"id": "W267", "texto": "trasfiere 400 a [CCI_1] porfa", "intencion": "transferir"}
+{"id": "W268", "texto": "pagale a mi vecino 30 soles [CUENTA_1]", "intencion": "transferir"}
+{"id": "W269", "texto": "transferir 5000 a [CCI_1] urgente pago", "intencion": "transferir"}
+{"id": "W270", "texto": "deposita 140 en [CUENTA_1] pa la luz", "intencion": "transferir"}
+{"id": "W271", "texto": "pasar mi sueldo a la cuenta de ahorros", "intencion": "transferir"}
+{"id": "W272", "texto": "manda 350 a [CCI_1] del proveedor", "intencion": "transferir"}
+{"id": "W273", "texto": "kiero transferir 90 a la cuenta de mi primo", "intencion": "transferir"}
+{"id": "W274", "texto": "envia 500 soles a mi mama en puno", "intencion": "transferir"}
+{"id": "W275", "texto": "transfiere 85.50 a [CUENTA_1]", "intencion": "transferir"}
+{"id": "W276", "texto": "pasale 20 al chico del delivery [CUENTA_1]", "intencion": "transferir"}
+{"id": "W277", "texto": "deposita 650 a [CCI_1] de la pension", "intencion": "transferir"}
+{"id": "W278", "texto": "enviar 50 a mi profe de musica", "intencion": "transferir"}
+{"id": "W279", "texto": "transferi 300 a mi hermano [CUENTA_1]", "intencion": "transferir"}
+{"id": "W280", "texto": "manda 1000 dolares a [CCI_1]", "intencion": "transferir"}
+{"id": "W281", "texto": "pana, envíale 100 a [CUENTA_1]", "intencion": "transferir"}
+{"id": "W282", "texto": "chamo, transfiere 50 a mi primo", "intencion": "transferir"}
+{"id": "W283", "texto": "oe tira 80 lucas a [CUENTA_1]", "intencion": "transferir"}
+{"id": "W284", "texto": "bro manda 40 a [CUENTA_1] pa la pizza", "intencion": "transferir"}
+{"id": "W285", "texto": "habla, pásale la mitad del taxi a [CUENTA_1], 12 lucas", "intencion": "transferir"}
+{"id": "W286", "texto": "oe págale a la señito del menú, [CUENTA_1] 60", "intencion": "transferir"}
+{"id": "W287", "texto": "ya fue, envía 300 a mi viejo", "intencion": "transferir"}
+{"id": "W288", "texto": "dale causa, 150 a [CCI_1]", "intencion": "transferir"}
+{"id": "W289", "texto": "oe mándale al Brayan sus 50 lucas [CUENTA_1]", "intencion": "transferir"}
+{"id": "W290", "texto": "bro pásale lo de la chela a [CUENTA_1], 35", "intencion": "transferir"}
+{"id": "W291", "texto": "a ver, tírale 70 a mi primo [CUENTA_1]", "intencion": "transferir"}
+{"id": "W292", "texto": "causa, devuélvele los 80 al pata", "intencion": "transferir"}
+{"id": "W293", "texto": "oe envía 20 lucas a mi sobrino pa su recreo", "intencion": "transferir"}
+{"id": "W294", "texto": "pucha, págale al tío del taller, 250 a [CCI_1]", "intencion": "transferir"}
+{"id": "W295", "texto": "oe pásale 100 cocos a [CCI_1]", "intencion": "transferir"}
+{"id": "W296", "texto": "manda 45 lucas a la flaca pe [CUENTA_1]", "intencion": "transferir"}
+{"id": "W297", "texto": "oe ya cobré, mándale a mi vieja 200", "intencion": "transferir"}
+{"id": "W298", "texto": "habla, págale a mi entrenador 90", "intencion": "transferir"}
+{"id": "W299", "texto": "oe envíale los 400 a mi pata del taller [CUENTA_1]", "intencion": "transferir"}
+{"id": "W300", "texto": "pasa 30 lucas a [CUENTA_1] pa la vaca", "intencion": "transferir"}
+{"id": "W301", "texto": "causa, págale al delivery 28 lucas [CUENTA_1]", "intencion": "transferir"}
+{"id": "W302", "texto": "bro envía 250 a mi socio pe [CCI_1]", "intencion": "transferir"}
+{"id": "W303", "texto": "oe mándale 15 a la tía del quiosco", "intencion": "transferir"}
+{"id": "W304", "texto": "a ver si le pasas 300 a mi jefe, le debo", "intencion": "transferir"}
+{"id": "W305", "texto": "pana pásale 70 dólares a [CCI_1]", "intencion": "transferir"}
+{"id": "W306", "texto": "oe envía la plata del chancho, 25 a [CUENTA_1]", "intencion": "transferir"}
+{"id": "W307", "texto": "oe págale al chofer del colectivo 40 a [CUENTA_1]", "intencion": "transferir"}
+{"id": "W308", "texto": "Por favor, transfiera 180 dólares a la cuenta [CUENTA_1].", "intencion": "transferir"}
+{"id": "W309", "texto": "Solicito el envío de 760 soles a la cuenta [CUENTA_1] a nombre de mi proveedor.", "intencion": "transferir"}
+{"id": "W310", "texto": "¿Podría realizar un depósito de 95 soles a la cuenta [CUENTA_1]?", "intencion": "transferir"}
+{"id": "W311", "texto": "Quisiera trasladar 1,000 soles de mi cuenta de ahorros a mi cuenta corriente.", "intencion": "transferir"}
+{"id": "W312", "texto": "Le agradeceré efectuar un pago de 410 soles a la cuenta [CUENTA_1].", "intencion": "transferir"}
+{"id": "W313", "texto": "Buenas tardes, deseo enviar 150 soles a la cuenta [CUENTA_1] de mi señora madre.", "intencion": "transferir"}
+{"id": "W314", "texto": "Señorita, ¿podría transferir 600 dólares al CCI [CCI_1]?", "intencion": "transferir"}
+{"id": "W315", "texto": "Mediante el presente, solicito transferir 8,000 soles a la cuenta [CCI_1].", "intencion": "transferir"}
+{"id": "W316", "texto": "Deseo abonar 270 soles en la cuenta [CUENTA_1], por favor.", "intencion": "transferir"}
+{"id": "W317", "texto": "Por favor, envíe 55 soles a la cuenta [CUENTA_1] de mi sobrino.", "intencion": "transferir"}
+{"id": "W318", "texto": "🚨 manda 300 a [CUENTA_1] ya mismo", "intencion": "transferir"}
+{"id": "W319", "texto": "rápido!! 150 a [CCI_1]", "intencion": "transferir"}
+{"id": "W320", "texto": "😡 ya dije: envía 100 a [CUENTA_1]", "intencion": "transferir"}
+{"id": "W321", "texto": "URGENTE 2 000 a [CCI_1] que vence hoy", "intencion": "transferir"}
+{"id": "W322", "texto": "apura, pásale 50 a mi hijo que está esperando", "intencion": "transferir"}
+{"id": "W323", "texto": "😰 transfiere 400 a [CUENTA_1] o me cortan el agua", "intencion": "transferir"}
+{"id": "W324", "texto": "ya pues, transfiere de una vez 80 a [CUENTA_1]", "intencion": "transferir"}
+{"id": "W325", "texto": "⏰ 500 a [CCI_1] antes de las 6", "intencion": "transferir"}
+{"id": "W326", "texto": "no me hagas esperar, 1 000 a [CCI_1]", "intencion": "transferir"}
+{"id": "W327", "texto": "😭 mi mamá no tiene para comer, mándale 200", "intencion": "transferir"}
+{"id": "W328", "texto": "que le caiga 100 a mi hermano en [CUENTA_1]", "intencion": "transferir"}
+{"id": "W329", "texto": "haz que mi papá tenga sus 300 hoy", "intencion": "transferir"}
+{"id": "W330", "texto": "págale lo que le debo a la vecina, 40 a [CUENTA_1]", "intencion": "transferir"}
+{"id": "W331", "texto": "dale al proveedor lo de la semana, 900 a [CCI_1]", "intencion": "transferir"}
+{"id": "W332", "texto": "que mi hija reciba su mesada, 150 a [CUENTA_1]", "intencion": "transferir"}
+{"id": "W333", "texto": "regrésale a mi cuñado sus 200, [CUENTA_1]", "intencion": "transferir"}
+{"id": "W334", "texto": "cubre la cuota de mi hermano, 350 a [CUENTA_1]", "intencion": "transferir"}
+{"id": "W335", "texto": "liquida lo del alquiler, 600 a [CUENTA_1]", "intencion": "transferir"}
+{"id": "W336", "texto": "quiero que la plata llegue a [CCI_1], son 1 500", "intencion": "transferir"}
+{"id": "W337", "texto": "ponle 70 en la cuenta de mi esposa", "intencion": "transferir"}
+{"id": "W338", "texto": "devuelve lo que me prestaron, 250 a [CUENTA_1]", "intencion": "transferir"}
+{"id": "W339", "texto": "págale la mensualidad al profe de karate, 80", "intencion": "transferir"}
+{"id": "W340", "texto": "que mi primo tenga para su pasaje, 60 a [CUENTA_1]", "intencion": "transferir"}
+{"id": "W341", "texto": "págale al taller lo de la moto, 330 a [CCI_1]", "intencion": "transferir"}
+{"id": "W342", "texto": "cumple con mi aporte de la junta, 100 a [CUENTA_1]", "intencion": "transferir"}
+{"id": "W343", "texto": "dale su parte a mi socio, 1 200 a [CCI_1]", "intencion": "transferir"}
+{"id": "W344", "texto": "envía 200 a la cuenta 3381920475561", "intencion": "transferir"}
+{"id": "W345", "texto": "transfiere 450 al CCI 07712938465019283746", "intencion": "transferir"}
+{"id": "W346", "texto": "mándale 90 a la cuenta 6612-4409-1173", "intencion": "transferir"}
+{"id": "W347", "texto": "DEPOSITA 300 A LA CTA 5091827364401", "intencion": "transferir"}
+{"id": "W348", "texto": "pásale 120 a 2219-8831-5507-3", "intencion": "transferir"}
+{"id": "W349", "texto": "cci 04418290376512938471 monto 750", "intencion": "transferir"}
+{"id": "W350", "texto": "quiero transferir 60 a la cuenta 7702 1193 8846", "intencion": "transferir"}
+{"id": "W351", "texto": "Por favor, transfiera 1,500 soles a la cuenta 330-29187465-1-09.", "intencion": "transferir"}
+{"id": "W352", "texto": "envía 35 a 9917263540018 de mi primo", "intencion": "transferir"}
+{"id": "W353", "texto": "pagar 2 200 al CCI 05501928374651029384", "intencion": "transferir"}
+{"id": "W354", "texto": "a la cta 4482019374651 mándale 180", "intencion": "transferir"}
+{"id": "W355", "texto": "transferir 95 soles a la 8810-2293-4475", "intencion": "transferir"}
+{"id": "W356", "texto": "deposita 500 dólares al cci 06119283746510283745", "intencion": "transferir"}
+{"id": "W357", "texto": "mi casero me pasó su cuenta 1203948576612, págale 650", "intencion": "transferir"}
+{"id": "W358", "texto": "envía 47 a 3309-1182-7764-2 xfa", "intencion": "transferir"}
+{"id": "W359", "texto": "Deseo transferir 2,800 soles a la cuenta 409-3827165-0-55.", "intencion": "transferir"}
+{"id": "W360", "texto": "manda 130 a la cuenta 6019 2837 4650 11", "intencion": "transferir"}
+{"id": "W361", "texto": "pásale 70 a mi hermana, cta 7738291046652", "intencion": "transferir"}
+{"id": "W362", "texto": "págale 85 a la 5520-1983-6647", "intencion": "transferir"}
+{"id": "W363", "texto": "manda doscientos veinte soles a [CUENTA_1]", "intencion": "transferir"}
+{"id": "W364", "texto": "envía mil cien soles a [CCI_1]", "intencion": "transferir"}
+{"id": "W365", "texto": "transfiere ciento cincuenta con cincuenta a [CUENTA_1]", "intencion": "transferir"}
+{"id": "W366", "texto": "deposita USD 90 en [CCI_1]", "intencion": "transferir"}
+{"id": "W367", "texto": "pasa S/ 3,750.00 a [CCI_1]", "intencion": "transferir"}
+{"id": "W368", "texto": "envía novecientos dólares a [CUENTA_1]", "intencion": "transferir"}
+{"id": "W369", "texto": "manda 7.80 a [CUENTA_1] por la recarga", "intencion": "transferir"}
+{"id": "W370", "texto": "no quiero ver nada, solo transferir 100 a [CUENTA_1]", "intencion": "transferir"}
+{"id": "W371", "texto": "no me bloquees la tarjeta, lo que quiero es mandar 70 a [CUENTA_1]", "intencion": "transferir"}
+{"id": "W372", "texto": "envía 200 a [CUENTA_1] y después dime mi saldo", "intencion": "transferir"}
+{"id": "W373", "texto": "transfiere 150 a [CCI_1] y luego muéstrame lo último que gasté", "intencion": "transferir"}
+{"id": "W374", "texto": "hola buenas, necesito hacer un envío de dinero", "intencion": "transferir"}
+{"id": "W375", "texto": "¿puedes mandarle 60 a mi hermana? cuenta [CUENTA_1]", "intencion": "transferir"}
+{"id": "W376", "texto": "¿será posible pasarle 300 a [CUENTA_1] ahora?", "intencion": "transferir"}
+{"id": "W377", "texto": "lo mismo de siempre a mi mamá, 250", "intencion": "transferir"}
+{"id": "W378", "texto": "setenta y cinco pa la [CUENTA_1] pe", "intencion": "transferir"}
+{"id": "W379", "texto": "sé que es domingo, igual manda 90 a [CUENTA_1]", "intencion": "transferir"}
+{"id": "W380", "texto": "mi hijo tiene que pagar su préstamo, ayúdalo con 400 a [CUENTA_1]", "intencion": "transferir"}
+{"id": "W381", "texto": "lo que resta de la deuda con mi tío, 200, mándaselo a [CUENTA_1]", "intencion": "transferir"}
+{"id": "W382", "texto": "no es consulta, es pago: 120 a [CCI_1]", "intencion": "transferir"}
+{"id": "W383", "texto": "aunque cobren comisión, transfiere 500 a [CCI_1]", "intencion": "transferir"}
+{"id": "W384", "texto": "repite el envío de ayer a [CUENTA_1]", "intencion": "transferir"}
+{"id": "W385", "texto": "¿le puedo mandar 40 al Kevin ahorita?", "intencion": "transferir"}
+{"id": "W386", "texto": "bloqueo por pérdida", "intencion": "bloquear_tarjeta"}
+{"id": "W387", "texto": "perdí la débito", "intencion": "bloquear_tarjeta"}
+{"id": "W388", "texto": "la tarjeta de mi hijo, bloqueo", "intencion": "bloquear_tarjeta"}
+{"id": "W389", "texto": "posible fraude", "intencion": "bloquear_tarjeta"}
+{"id": "W390", "texto": "me clonaron la débito", "intencion": "bloquear_tarjeta"}
+{"id": "W391", "texto": "anular débito", "intencion": "bloquear_tarjeta"}
+{"id": "W392", "texto": "bloquear ya por favor", "intencion": "bloquear_tarjeta"}
+{"id": "W393", "texto": "me asaltaron anoche", "intencion": "bloquear_tarjeta"}
+{"id": "W394", "texto": "ya no quiero arriesgarme, dejen fuera de servicio mi tarjeta", "intencion": "bloquear_tarjeta"}
+{"id": "W395", "texto": "datos de tarjeta filtrados", "intencion": "bloquear_tarjeta"}
+{"id": "W396", "texto": "cargos desconocidos", "intencion": "bloquear_tarjeta"}
+{"id": "W397", "texto": "bloqueo inmediato", "intencion": "bloquear_tarjeta"}
+{"id": "W398", "texto": "cancelen la de crédito, la perdí", "intencion": "bloquear_tarjeta"}
+{"id": "W399", "texto": "bloqueen la adicional", "intencion": "bloquear_tarjeta"}
+{"id": "W400", "texto": "me sacaron la billetera", "intencion": "bloquear_tarjeta"}
+{"id": "W401", "texto": "uso no autorizado", "intencion": "bloquear_tarjeta"}
+{"id": "W402", "texto": "bloqueo preventivo", "intencion": "bloquear_tarjeta"}
+{"id": "W403", "texto": "me estafaron", "intencion": "bloquear_tarjeta"}
+{"id": "W404", "texto": "hoy perdí la tarjeta", "intencion": "bloquear_tarjeta"}
+{"id": "W405", "texto": "Buenas, estaba en el velorio de un familiar y en el alboroto se me perdió la billetera con la tarjeta. Por favor bloquéenla.", "intencion": "bloquear_tarjeta"}
+{"id": "W406", "texto": "Hola, viajé en avión a Lima y al bajar me di cuenta de que mi tarjeta se quedó en el asiento. La aerolínea no la encuentra, quiero bloquearla.", "intencion": "bloquear_tarjeta"}
+{"id": "W407", "texto": "Mi tarjeta estaba en la mochila de mi hijo porque le pedí que compre algo, y la mochila se le perdió en el colegio. Quiero bloquearla.", "intencion": "bloquear_tarjeta"}
+{"id": "W408", "texto": "Me llegó una alerta de una compra en una tienda de videojuegos en Estados Unidos. Yo no juego nada de eso. Bloqueen mi tarjeta, por favor.", "intencion": "bloquear_tarjeta"}
+{"id": "W409", "texto": "Ayer hice una compra en un puesto del mercado y el señor pasó la tarjeta dos veces en una maquinita rara. Hoy tengo cargos extraños. Quiero bloquearla.", "intencion": "bloquear_tarjeta"}
+{"id": "W410", "texto": "Estábamos en el carnaval y nos tiraron agua y espuma; en el desorden alguien me sacó la tarjeta del bolsillo. Bloquéenla.", "intencion": "bloquear_tarjeta"}
+{"id": "W411", "texto": "Mi casa se inundó con la lluvia y no encuentro mis documentos ni la tarjeta. Por si acaso, quiero que la bloqueen.", "intencion": "bloquear_tarjeta"}
+{"id": "W412", "texto": "Me escribieron por WhatsApp diciendo que gané un premio del banco y me pidieron los datos de la tarjeta. Ya los di. Bloqueen mi tarjeta ya.", "intencion": "bloquear_tarjeta"}
+{"id": "W413", "texto": "Estaba en el gimnasio y dejé mis cosas en el casillero sin candado. Cuando volví, faltaba mi billetera con la tarjeta. Quiero bloquearla.", "intencion": "bloquear_tarjeta"}
+{"id": "W414", "texto": "Hola, mi tarjeta de crédito la tenía guardada en la casa de mi mamá y ahora a su casa entraron a robar. Necesito bloquearla.", "intencion": "bloquear_tarjeta"}
+{"id": "W415", "texto": "Ayer pagué un taxi por aplicación y el conductor pidió ver la tarjeta para verificarla. Hoy veo compras que no hice. Bloquéenla.", "intencion": "bloquear_tarjeta"}
+{"id": "W416", "texto": "Fui a un concierto en Cusco y entre tanta gente me abrieron la cartera. Mi tarjeta de débito ya no está, por favor bloquéenla.", "intencion": "bloquear_tarjeta"}
+{"id": "W417", "texto": "Mi tarjeta estaba en la funda de mi celular y el celular se cayó al río cuando cruzábamos en bote. Quiero bloquear la tarjeta.", "intencion": "bloquear_tarjeta"}
+{"id": "W418", "texto": "Estoy de vacaciones en Bolivia y en el hotel desapareció mi tarjeta de la habitación. Por favor bloquéenla.", "intencion": "bloquear_tarjeta"}
+{"id": "W419", "texto": "Dejé la tarjeta prestada a mi cuñado para que pague una cuenta, y ya no me la devuelve ni me contesta. Mejor bloquéenla.", "intencion": "bloquear_tarjeta"}
+{"id": "W420", "texto": "Hace un rato hice una compra por internet en una página de ofertas y después vi que la página no existe. Por precaución, bloqueen mi tarjeta.", "intencion": "bloquear_tarjeta"}
+{"id": "W421", "texto": "En la combi a Laberinto me quedé dormido y cuando desperté ya no tenía la billetera. Ahí estaba mi tarjeta, necesito bloquearla.", "intencion": "bloquear_tarjeta"}
+{"id": "W422", "texto": "Mi tarjeta adicional la usaba mi papá, pero él falleció la semana pasada. Quiero bloquear esa tarjeta.", "intencion": "bloquear_tarjeta"}
+{"id": "W423", "texto": "Hola, encontré mi billetera abierta en el piso del carro y la tarjeta no estaba. No sé si alguien la sacó, prefiero bloquearla.", "intencion": "bloquear_tarjeta"}
+{"id": "W424", "texto": "Estaba retirando del cajero y un señor me distrajo preguntándome la hora; cuando miré, la tarjeta ya no estaba en la máquina. Bloquéenla.", "intencion": "bloquear_tarjeta"}
+{"id": "W425", "texto": "Me robaron el celular y en las notas tenía apuntado el PIN de la tarjeta, ya sé que no debía. Bloqueen la tarjeta urgente.", "intencion": "bloquear_tarjeta"}
+{"id": "W426", "texto": "Compré entradas para un partido en una página de reventa y me cobraron tres veces. Creo que robaron mis datos, bloqueen la tarjeta.", "intencion": "bloquear_tarjeta"}
+{"id": "W427", "texto": "La señora que me ayudaba en casa dejó de venir de un día para otro y ahora no encuentro mi tarjeta. No quiero acusar a nadie, pero quiero bloquearla.", "intencion": "bloquear_tarjeta"}
+{"id": "W428", "texto": "Ayer en la discoteca dejé la tarjeta en la barra para pagar la cuenta y me olvidé de recogerla. Hoy ya no está, bloquéenla.", "intencion": "bloquear_tarjeta"}
+{"id": "W429", "texto": "Estoy en el hospital y mi tarjeta quedó en la ropa que se llevaron mis familiares, pero no la encuentran. Bloquéenla por si acaso.", "intencion": "bloquear_tarjeta"}
+{"id": "W430", "texto": "Boté por error la billetera vieja a la basura y la tarjeta seguía adentro, sin cortar. Bloquéenla, por favor.", "intencion": "bloquear_tarjeta"}
+{"id": "W431", "texto": "perdi mi tarjeta en el mercado", "intencion": "bloquear_tarjeta"}
+{"id": "W432", "texto": "BLOQUEEN MI DEBITO URGENTE", "intencion": "bloquear_tarjeta"}
+{"id": "W433", "texto": "kiero anular mi tarjeta xq la perdi", "intencion": "bloquear_tarjeta"}
+{"id": "W434", "texto": "bloquear la tarjeta q se me cayo", "intencion": "bloquear_tarjeta"}
+{"id": "W435", "texto": "no encuentro mi tarjeta de debito por ningun lado", "intencion": "bloquear_tarjeta"}
+{"id": "W436", "texto": "me asaltaron y se llevaron todo bloqueen", "intencion": "bloquear_tarjeta"}
+{"id": "W437", "texto": "ay cargos q no reconozco en mi tarjeta", "intencion": "bloquear_tarjeta"}
+{"id": "W438", "texto": "bloqueo de mi tarjeta adicional xfa", "intencion": "bloquear_tarjeta"}
+{"id": "W439", "texto": "se me perdio la billetera con mi tarjeta", "intencion": "bloquear_tarjeta"}
+{"id": "W440", "texto": "kiero bloquear mi tarjeta por seguridad", "intencion": "bloquear_tarjeta"}
+{"id": "W441", "texto": "me robaron en el centro bloqueen mi tarjeta", "intencion": "bloquear_tarjeta"}
+{"id": "W442", "texto": "bloquear tarjeta xq ay compras raras", "intencion": "bloquear_tarjeta"}
+{"id": "W443", "texto": "se me cayo la billetera en el taxi", "intencion": "bloquear_tarjeta"}
+{"id": "W444", "texto": "deshabiliten mi tarjeta", "intencion": "bloquear_tarjeta"}
+{"id": "W445", "texto": "me llego un cobro de 300 q no hice", "intencion": "bloquear_tarjeta"}
+{"id": "W446", "texto": "me la clonaron en el grifo", "intencion": "bloquear_tarjeta"}
+{"id": "W447", "texto": "olvide mi tarjeta en el restaurante y no esta", "intencion": "bloquear_tarjeta"}
+{"id": "W448", "texto": "q bloqueen la tarjeta de mi hija", "intencion": "bloquear_tarjeta"}
+{"id": "W449", "texto": "me jalaron el celular y la tarjeta en la calle", "intencion": "bloquear_tarjeta"}
+{"id": "W450", "texto": "bloquear tarjeta temporalmente porfa", "intencion": "bloquear_tarjeta"}
+{"id": "W451", "texto": "mi tarjeta tiene q kedar inservible ya", "intencion": "bloquear_tarjeta"}
+{"id": "W452", "texto": "me hicieron una compra x internet q no fui yo", "intencion": "bloquear_tarjeta"}
+{"id": "W453", "texto": "la q termina en 6610 xfa bloqueala, es la debito", "intencion": "bloquear_tarjeta"}
+{"id": "W454", "texto": "me robaron la mochila en el bus con la tarjeta", "intencion": "bloquear_tarjeta"}
+{"id": "W455", "texto": "anulen mi tarjeta x fraude", "intencion": "bloquear_tarjeta"}
+{"id": "W456", "texto": "creo q perdi mi tarjeta en el colectivo", "intencion": "bloquear_tarjeta"}
+{"id": "W457", "texto": "bloqueen todo me robaron", "intencion": "bloquear_tarjeta"}
+{"id": "W458", "texto": "otra persona anda con mi tarjeta", "intencion": "bloquear_tarjeta"}
+{"id": "W459", "texto": "me estafaron x telefono bloqueen", "intencion": "bloquear_tarjeta"}
+{"id": "W460", "texto": "me llegan cobros en dolares bloquear", "intencion": "bloquear_tarjeta"}
+{"id": "W461", "texto": "la tarjeta se me perdio en la feria", "intencion": "bloquear_tarjeta"}
+{"id": "W462", "texto": "bloquear tarjeta xq la deje en el cajero", "intencion": "bloquear_tarjeta"}
+{"id": "W463", "texto": "q nadie use mi tarjeta porfavor", "intencion": "bloquear_tarjeta"}
+{"id": "W464", "texto": "me robaron en la fiesta la billetera", "intencion": "bloquear_tarjeta"}
+{"id": "W465", "texto": "bloqueo urgente de debito", "intencion": "bloquear_tarjeta"}
+{"id": "W466", "texto": "se perdio mi tarjeta en la mudanza", "intencion": "bloquear_tarjeta"}
+{"id": "W467", "texto": "oe me la volaron en la combi, bloquéala", "intencion": "bloquear_tarjeta"}
+{"id": "W468", "texto": "causa, perdí la débito en la juerga del sábado", "intencion": "bloquear_tarjeta"}
+{"id": "W469", "texto": "pana, se llevaron mi cartera con la tarjeta adentro", "intencion": "bloquear_tarjeta"}
+{"id": "W470", "texto": "chamo, un desconocido compra con mi plástico, párala", "intencion": "bloquear_tarjeta"}
+{"id": "W471", "texto": "oe ayúdame, me choraron en el mercado", "intencion": "bloquear_tarjeta"}
+{"id": "W472", "texto": "bro me asaltaron saliendo del tono, bloquea todo", "intencion": "bloquear_tarjeta"}
+{"id": "W473", "texto": "asu, busqué en toda la casa y la tarjeta no aparece", "intencion": "bloquear_tarjeta"}
+{"id": "W474", "texto": "oe me arrancharon la mochila en el paradero", "intencion": "bloquear_tarjeta"}
+{"id": "W475", "texto": "pucha, me clonaron la tarjeta en el grifo", "intencion": "bloquear_tarjeta"}
+{"id": "W476", "texto": "habla, la tarjeta se me cayó en el estadio, bloquéala", "intencion": "bloquear_tarjeta"}
+{"id": "W477", "texto": "oe que ningún POS acepte mi tarjeta desde ahora", "intencion": "bloquear_tarjeta"}
+{"id": "W478", "texto": "ya fue, me la tumbaron, bloquéala", "intencion": "bloquear_tarjeta"}
+{"id": "W479", "texto": "causa, hay cobros raros, ciérrame la tarjeta", "intencion": "bloquear_tarjeta"}
+{"id": "W480", "texto": "oe me hicieron el cuento del premio, bloquea", "intencion": "bloquear_tarjeta"}
+{"id": "W481", "texto": "bro, se me fue la tarjeta en el taxi", "intencion": "bloquear_tarjeta"}
+{"id": "W482", "texto": "oe bloquéala que la dejé en la cevichería", "intencion": "bloquear_tarjeta"}
+{"id": "W483", "texto": "asu, me sacaron 500 lucas, bloquea la tarjeta", "intencion": "bloquear_tarjeta"}
+{"id": "W484", "texto": "oe me robaron saliendo de la chamba", "intencion": "bloquear_tarjeta"}
+{"id": "W485", "texto": "pana, me hackearon la tarjeta, bloquéala", "intencion": "bloquear_tarjeta"}
+{"id": "W486", "texto": "habla causa, perdí la tarjeta jugando vóley", "intencion": "bloquear_tarjeta"}
+{"id": "W487", "texto": "oe bloquéame la débito al toque", "intencion": "bloquear_tarjeta"}
+{"id": "W488", "texto": "manya, me cobraron en Brasil y yo estoy aquí, bloquea", "intencion": "bloquear_tarjeta"}
+{"id": "W489", "texto": "oe ayuda, me robaron el canguro con todo", "intencion": "bloquear_tarjeta"}
+{"id": "W490", "texto": "bro, mi tarjeta voló en la fiesta", "intencion": "bloquear_tarjeta"}
+{"id": "W491", "texto": "causa, apaga la tarjeta que la perdí", "intencion": "bloquear_tarjeta"}
+{"id": "W492", "texto": "oe la dejé en el mototaxi, bloquéala pe", "intencion": "bloquear_tarjeta"}
+{"id": "W493", "texto": "pucha, me estafaron en Facebook, bloquea la tarjeta", "intencion": "bloquear_tarjeta"}
+{"id": "W494", "texto": "oe que no me vacíen la cuenta, bloquea", "intencion": "bloquear_tarjeta"}
+{"id": "W495", "texto": "chamo, se me cayó la tarjeta en la buseta", "intencion": "bloquear_tarjeta"}
+{"id": "W496", "texto": "oe ciérrala que me la robaron", "intencion": "bloquear_tarjeta"}
+{"id": "W497", "texto": "bro, no está mi tarjeta, bloquéala por si acaso", "intencion": "bloquear_tarjeta"}
+{"id": "W498", "texto": "habla, me jalaron la billetera en la feria", "intencion": "bloquear_tarjeta"}
+{"id": "W499", "texto": "oe causa, mi tarjeta la tiene un choro", "intencion": "bloquear_tarjeta"}
+{"id": "W500", "texto": "ya pe, la extravié, ciérrala", "intencion": "bloquear_tarjeta"}
+{"id": "W501", "texto": "oe me robaron en el carnaval, bloquéala", "intencion": "bloquear_tarjeta"}
+{"id": "W502", "texto": "Muy buenos días. A raíz de un robo, requiero que mi tarjeta de débito sea bloqueada.", "intencion": "bloquear_tarjeta"}
+{"id": "W503", "texto": "Por favor, procedan con el bloqueo de mi tarjeta de crédito; la he extraviado.", "intencion": "bloquear_tarjeta"}
+{"id": "W504", "texto": "Estimados, les solicito el bloqueo de la tarjeta adicional asociada a mi cuenta.", "intencion": "bloquear_tarjeta"}
+{"id": "W505", "texto": "Le informo que mi tarjeta presenta cargos no autorizados; solicito su bloqueo.", "intencion": "bloquear_tarjeta"}
+{"id": "W506", "texto": "Buenas tardes, deseo bloquear mi tarjeta terminada en 2207 por extravío.", "intencion": "bloquear_tarjeta"}
+{"id": "W507", "texto": "¿Sería posible bloquear mi tarjeta de inmediato? Me la han sustraído.", "intencion": "bloquear_tarjeta"}
+{"id": "W508", "texto": "Solicito el bloqueo de mi tarjeta, pues sospecho que fue clonada.", "intencion": "bloquear_tarjeta"}
+{"id": "W509", "texto": "Señor, le agradeceré bloquear mi tarjeta de débito con carácter de urgencia.", "intencion": "bloquear_tarjeta"}
+{"id": "W510", "texto": "Mediante este medio, solicito el bloqueo preventivo de mi tarjeta de crédito.", "intencion": "bloquear_tarjeta"}
+{"id": "W511", "texto": "Disculpe, ¿puede bloquear mi tarjeta? No la encuentro desde esta mañana.", "intencion": "bloquear_tarjeta"}
+{"id": "W512", "texto": "Deseo reportar mi tarjeta como extraviada y solicitar su bloqueo.", "intencion": "bloquear_tarjeta"}
+{"id": "W513", "texto": "🚨🚨 ¡CORTEN MI TARJETA!", "intencion": "bloquear_tarjeta"}
+{"id": "W514", "texto": "rápido, ahorita mismo están pasando compras con mi tarjeta", "intencion": "bloquear_tarjeta"}
+{"id": "W515", "texto": "😱 me asaltaron en la esquina, bloqueen mi plástico", "intencion": "bloquear_tarjeta"}
+{"id": "W516", "texto": "ya pues, ¿cuándo van a bloquear mi tarjeta? 😡", "intencion": "bloquear_tarjeta"}
+{"id": "W517", "texto": "AYUDA me clonaron", "intencion": "bloquear_tarjeta"}
+{"id": "W518", "texto": "⛔ bloqueen mi débito ya", "intencion": "bloquear_tarjeta"}
+{"id": "W519", "texto": "😭 se esfumó mi tarjeta, ayúdenme por favor", "intencion": "bloquear_tarjeta"}
+{"id": "W520", "texto": "por favor rápido, la tarjeta se perdió", "intencion": "bloquear_tarjeta"}
+{"id": "W521", "texto": "‼️ aparecen consumos que jamás hice, ciérrenla", "intencion": "bloquear_tarjeta"}
+{"id": "W522", "texto": "😤 me robaron y nadie me responde, bloqueen", "intencion": "bloquear_tarjeta"}
+{"id": "W523", "texto": "URGENTE bloquear tarjeta robada", "intencion": "bloquear_tarjeta"}
+{"id": "W524", "texto": "🆘 me sacaron plata, bloqueen ya", "intencion": "bloquear_tarjeta"}
+{"id": "W525", "texto": "que mi tarjeta ya no funcione", "intencion": "bloquear_tarjeta"}
+{"id": "W526", "texto": "un extraño gasta con mi débito", "intencion": "bloquear_tarjeta"}
+{"id": "W527", "texto": "ninguna compra más debe pasar con mi tarjeta", "intencion": "bloquear_tarjeta"}
+{"id": "W528", "texto": "me quitaron la billetera con todo adentro", "intencion": "bloquear_tarjeta"}
+{"id": "W529", "texto": "mi tarjeta la tiene un ladrón", "intencion": "bloquear_tarjeta"}
+{"id": "W530", "texto": "rechacen todas las compras de mi tarjeta", "intencion": "bloquear_tarjeta"}
+{"id": "W531", "texto": "que ningún cajero le dé plata a quien tenga mi tarjeta", "intencion": "bloquear_tarjeta"}
+{"id": "W532", "texto": "mi tarjeta se fue con el ladrón", "intencion": "bloquear_tarjeta"}
+{"id": "W533", "texto": "dejen inactiva mi tarjeta", "intencion": "bloquear_tarjeta"}
+{"id": "W534", "texto": "no quiero que nadie la use, la perdí", "intencion": "bloquear_tarjeta"}
+{"id": "W535", "texto": "ya no confío en esa tarjeta, que deje de servir", "intencion": "bloquear_tarjeta"}
+{"id": "W536", "texto": "me vaciaron el bolso en la combi", "intencion": "bloquear_tarjeta"}
+{"id": "W537", "texto": "inutilicen la débito", "intencion": "bloquear_tarjeta"}
+{"id": "W538", "texto": "pongan en pausa la tarjeta, no sé dónde está", "intencion": "bloquear_tarjeta"}
+{"id": "W539", "texto": "que no pase ni una compra más", "intencion": "bloquear_tarjeta"}
+{"id": "W540", "texto": "corten la adicional de mi esposo", "intencion": "bloquear_tarjeta"}
+{"id": "W541", "texto": "me cargaron 1 300 soles que no gasté, bloqueen", "intencion": "bloquear_tarjeta"}
+{"id": "W542", "texto": "hay 3 compras de $49.99 que no son mías, bloquea", "intencion": "bloquear_tarjeta"}
+{"id": "W543", "texto": "hicieron un retiro de 600 lucas que no fui yo, bloquéenla", "intencion": "bloquear_tarjeta"}
+{"id": "W544", "texto": "cinco cobros seguidos de 19.90, ciérrame la tarjeta", "intencion": "bloquear_tarjeta"}
+{"id": "W545", "texto": "se fueron tres mil soles en compras que no reconozco, bloqueen", "intencion": "bloquear_tarjeta"}
+{"id": "W546", "texto": "una web desconocida me cobró 8 dólares, bloquéala", "intencion": "bloquear_tarjeta"}
+{"id": "W547", "texto": "me descontaron 250 soles de una compra fantasma, bloquear", "intencion": "bloquear_tarjeta"}
+{"id": "W548", "texto": "la tarjeta sí, la cuenta no: bloquea solo la tarjeta", "intencion": "bloquear_tarjeta"}
+{"id": "W549", "texto": "no me muestres los cargos, bloquéala primero", "intencion": "bloquear_tarjeta"}
+{"id": "W550", "texto": "bloquea la débito y luego quiero saber mi saldo", "intencion": "bloquear_tarjeta"}
+{"id": "W551", "texto": "primero bloqueo, después reviso las compras que hicieron", "intencion": "bloquear_tarjeta"}
+{"id": "W552", "texto": "hola buen día, vengo a reportar mi tarjeta para que la bloqueen", "intencion": "bloquear_tarjeta"}
+{"id": "W553", "texto": "¿me bloqueas la tarjeta? la dejé en el bus", "intencion": "bloquear_tarjeta"}
+{"id": "W554", "texto": "antes de transferir nada, bloquea mi tarjeta", "intencion": "bloquear_tarjeta"}
+{"id": "W555", "texto": "no la actives, bloquéala, se perdió", "intencion": "bloquear_tarjeta"}
+{"id": "W556", "texto": "y ahora mi tarjeta?? 😱", "intencion": "bloquear_tarjeta"}
+{"id": "W557", "texto": "robada", "intencion": "bloquear_tarjeta"}
+{"id": "W558", "texto": "¿qué hago? perdí mi tarjeta, necesito bloquearla", "intencion": "bloquear_tarjeta"}
+{"id": "W559", "texto": "aunque cobren por la nueva, bloqueen la que perdí", "intencion": "bloquear_tarjeta"}
+{"id": "W560", "texto": "no la desbloqueen, la quiero bloqueada porque me la robaron", "intencion": "bloquear_tarjeta"}
+{"id": "W561", "texto": "requisitos tarjeta de crédito", "intencion": "consulta_producto"}
+{"id": "W562", "texto": "tasa de plazo fijo hoy", "intencion": "consulta_producto"}
+{"id": "W563", "texto": "horario del sábado", "intencion": "consulta_producto"}
+{"id": "W564", "texto": "préstamo para estudios", "intencion": "consulta_producto"}
+{"id": "W565", "texto": "cuenta sin costo", "intencion": "consulta_producto"}
+{"id": "W566", "texto": "cajeros en Puerto", "intencion": "consulta_producto"}
+{"id": "W567", "texto": "comisión interbancaria", "intencion": "consulta_producto"}
+{"id": "W568", "texto": "compra y venta de dólares", "intencion": "consulta_producto"}
+{"id": "W569", "texto": "seguro de desgravamen", "intencion": "consulta_producto"}
+{"id": "W570", "texto": "crédito mype", "intencion": "consulta_producto"}
+{"id": "W571", "texto": "apertura cuenta dólares", "intencion": "consulta_producto"}
+{"id": "W572", "texto": "agencia más cercana", "intencion": "consulta_producto"}
+{"id": "W573", "texto": "Hola, soy mototaxista y quiero comprar una moto nueva. ¿Tienen créditos para mototaxis y qué piden?", "intencion": "consulta_producto"}
+{"id": "W574", "texto": "Mi mamá tiene 80 años y quiere dejar a alguien autorizado para cobrar por ella. ¿Cómo funciona eso en el banco?", "intencion": "consulta_producto"}
+{"id": "W575", "texto": "Me voy a casar y queremos abrir una cuenta juntos. ¿Se puede tener una cuenta a nombre de los dos y qué documentos piden?", "intencion": "consulta_producto"}
+{"id": "W576", "texto": "Tengo un hospedaje en Puerto Maldonado y muchos turistas quieren pagar con tarjeta. ¿Cuánto cuesta tener un POS y cuánto me cobran por venta?", "intencion": "consulta_producto"}
+{"id": "W577", "texto": "Mi hijo de 15 años quiere aprender a ahorrar. ¿Tienen alguna cuenta para menores y cómo se abre?", "intencion": "consulta_producto"}
+{"id": "W578", "texto": "Me ofrecieron un préstamo por WhatsApp a nombre del banco, con tasa bajísima. ¿Ustedes ofrecen préstamos por WhatsApp?", "intencion": "consulta_producto"}
+{"id": "W579", "texto": "Trabajo en Brasil y quiero mandar plata a mi familia en Perú cada mes. ¿Cómo funciona recibir dinero del extranjero en su banco?", "intencion": "consulta_producto"}
+{"id": "W580", "texto": "Estoy pensando cambiar mi cuenta sueldo a este banco. ¿Qué beneficios tendría y cuánto demora el trámite?", "intencion": "consulta_producto"}
+{"id": "W581", "texto": "Soy jubilado y me dijeron que hay cuentas con mejor interés para personas mayores. ¿Es cierto? ¿Qué tasa pagan?", "intencion": "consulta_producto"}
+{"id": "W582", "texto": "Quiero construir un segundo piso en mi casa y necesito un préstamo. ¿Cuánto me pueden prestar si gano 2 000 soles al mes?", "intencion": "consulta_producto"}
+{"id": "W583", "texto": "Mi negocio vende por internet y quiero cobrar con link de pago. ¿El banco tiene ese servicio y cuánto cuesta?", "intencion": "consulta_producto"}
+{"id": "W584", "texto": "Hola, mi tarjeta vence el próximo mes. ¿Me mandan una nueva automáticamente o tengo que pedirla?", "intencion": "consulta_producto"}
+{"id": "W585", "texto": "Perdí mi DNI y tengo que ir a la agencia a hacer un trámite. ¿Me atienden con el DNI provisional o con pasaporte?", "intencion": "consulta_producto"}
+{"id": "W586", "texto": "Estoy terminando la universidad y quiero mi primera tarjeta de crédito. ¿Me la dan sin tener historial crediticio?", "intencion": "consulta_producto"}
+{"id": "W587", "texto": "cuanto es la comision por transferir a provincia", "intencion": "consulta_producto"}
+{"id": "W588", "texto": "q requisitos para un credito de consumo", "intencion": "consulta_producto"}
+{"id": "W589", "texto": "atienden sabado en la tarde?", "intencion": "consulta_producto"}
+{"id": "W590", "texto": "como abro cuenta para mi negocio", "intencion": "consulta_producto"}
+{"id": "W591", "texto": "q tasa paga el ahorro a plazo", "intencion": "consulta_producto"}
+{"id": "W592", "texto": "como recupero mi usuario del app", "intencion": "consulta_producto"}
+{"id": "W593", "texto": "cuanto cuesta un cheque de gerencia", "intencion": "consulta_producto"}
+{"id": "W594", "texto": "puedo pagar mi tarjeta en un agente", "intencion": "consulta_producto"}
+{"id": "W595", "texto": "como funcionan los puntos de la tarjeta", "intencion": "consulta_producto"}
+{"id": "W596", "texto": "cuanto es el limite de compras por internet", "intencion": "consulta_producto"}
+{"id": "W597", "texto": "como cancelo mi tarjeta de credito sin deudas", "intencion": "consulta_producto"}
+{"id": "W598", "texto": "hay prestamos para agricultores", "intencion": "consulta_producto"}
+{"id": "W599", "texto": "como cambio mi numero de celular en el banco", "intencion": "consulta_producto"}
+{"id": "W600", "texto": "cuanto es la mora x dia", "intencion": "consulta_producto"}
+{"id": "W601", "texto": "se puede depositar en dolares en el agente", "intencion": "consulta_producto"}
+{"id": "W602", "texto": "como hago para tener token digital", "intencion": "consulta_producto"}
+{"id": "W603", "texto": "q es una transferencia diferida", "intencion": "consulta_producto"}
+{"id": "W604", "texto": "cual es el horario de los agentes", "intencion": "consulta_producto"}
+{"id": "W605", "texto": "puedo tener cuenta en soles y dolares a la vez", "intencion": "consulta_producto"}
+{"id": "W606", "texto": "como solicito un aumento de linea", "intencion": "consulta_producto"}
+{"id": "W607", "texto": "oe ¿qué piden pa un préstamo chiquito?", "intencion": "consulta_producto"}
+{"id": "W608", "texto": "causa, ¿cuánto cobran por mandar a otro banco?", "intencion": "consulta_producto"}
+{"id": "W609", "texto": "bro, ¿la tarjeta de crédito tiene membresía?", "intencion": "consulta_producto"}
+{"id": "W610", "texto": "oe ¿hasta qué hora está abierto el agente?", "intencion": "consulta_producto"}
+{"id": "W611", "texto": "pana, ¿qué necesito pa abrir cuenta si soy de Venezuela?", "intencion": "consulta_producto"}
+{"id": "W612", "texto": "oe ¿el plazo fijo paga bien o no?", "intencion": "consulta_producto"}
+{"id": "W613", "texto": "habla, ¿cuánto demoran en darte la tarjeta?", "intencion": "consulta_producto"}
+{"id": "W614", "texto": "¿a cuánto compran el dólar, causa?", "intencion": "consulta_producto"}
+{"id": "W615", "texto": "oe ¿el app cobra por transferir?", "intencion": "consulta_producto"}
+{"id": "W616", "texto": "bro ¿me dan crédito si trabajo independiente?", "intencion": "consulta_producto"}
+{"id": "W617", "texto": "oe ¿qué pasa si me atraso un día en la cuota?", "intencion": "consulta_producto"}
+{"id": "W618", "texto": "causa, ¿se puede retirar en cualquier cajero?", "intencion": "consulta_producto"}
+{"id": "W619", "texto": "¿qué tan rápido sale un préstamo, pe?", "intencion": "consulta_producto"}
+{"id": "W620", "texto": "oe, ¿cuál es la tasa de la tarjeta?", "intencion": "consulta_producto"}
+{"id": "W621", "texto": "Solicito información sobre las comisiones de mantenimiento de las cuentas de ahorro.", "intencion": "consulta_producto"}
+{"id": "W622", "texto": "¿Cuál es el horario de atención de sus agencias durante los feriados?", "intencion": "consulta_producto"}
+{"id": "W623", "texto": "Quisiera saber qué documentos se requieren para abrir una cuenta para una asociación.", "intencion": "consulta_producto"}
+{"id": "W624", "texto": "¿Podría explicarme cómo se afilia un recibo de luz al pago automático?", "intencion": "consulta_producto"}
+{"id": "W625", "texto": "Estimados, ¿qué tasa de interés ofrecen para depósitos a plazo de un año?", "intencion": "consulta_producto"}
+{"id": "W626", "texto": "¿Podría indicarme el costo de emisión de un estado de cuenta físico?", "intencion": "consulta_producto"}
+{"id": "W627", "texto": "😠 ¿por qué me cobran mantenimiento? ¿cuánto es?", "intencion": "consulta_producto"}
+{"id": "W628", "texto": "🙄 ¿alguien me dice qué tasa tiene el préstamo?", "intencion": "consulta_producto"}
+{"id": "W629", "texto": "¿¡en serio cobran por usar la ventanilla!?", "intencion": "consulta_producto"}
+{"id": "W630", "texto": "😤 ¿cuánto es la mora? quiero saber ya", "intencion": "consulta_producto"}
+{"id": "W631", "texto": "¿mi plata está protegida por algún seguro?", "intencion": "consulta_producto"}
+{"id": "W632", "texto": "¿me prestan si estoy en Infocorp?", "intencion": "consulta_producto"}
+{"id": "W633", "texto": "¿qué pasa si dejo de usar mi cuenta un año?", "intencion": "consulta_producto"}
+{"id": "W634", "texto": "¿puedo tener tarjeta sin cuenta sueldo?", "intencion": "consulta_producto"}
+{"id": "W635", "texto": "¿se puede comprar dólares por el app?", "intencion": "consulta_producto"}
+{"id": "W636", "texto": "¿cuántas veces puedo retirar gratis al mes?", "intencion": "consulta_producto"}
+{"id": "W637", "texto": "si pido 15 mil soles a 3 años, ¿cuánto pago al mes?", "intencion": "consulta_producto"}
+{"id": "W638", "texto": "¿cuánto gano si dejo 10 mil soles a plazo fijo un año?", "intencion": "consulta_producto"}
+{"id": "W639", "texto": "¿cobran algo por depositar 2,000 soles en ventanilla?", "intencion": "consulta_producto"}
+{"id": "W640", "texto": "¿cuál es el monto máximo de un préstamo personal?", "intencion": "consulta_producto"}
+{"id": "W641", "texto": "¿cuánto cuesta enviar 500 soles a una cuenta de otro banco?", "intencion": "consulta_producto"}
+{"id": "W642", "texto": "si algún día bloqueo la tarjeta, ¿me cobran la nueva?", "intencion": "consulta_producto"}
+{"id": "W643", "texto": "¿cómo se bloquea la tarjeta desde el app, por si acaso?", "intencion": "consulta_producto"}
+{"id": "W644", "texto": "no voy a transferir todavía, ¿qué comisión hay a otro banco?", "intencion": "consulta_producto"}
+{"id": "W645", "texto": "me llegó la tarjeta nueva por courier, ¿cómo la habilito?", "intencion": "consulta_producto"}
+{"id": "W646", "texto": "¿se puede ver los movimientos desde la web?", "intencion": "consulta_producto"}
+{"id": "W647", "texto": "¿cuánto cobran por consultar mi saldo en ventanilla?", "intencion": "consulta_producto"}
+{"id": "W648", "texto": "olvidé la clave y se me bloqueó la tarjeta, ¿cómo la desbloqueo?", "intencion": "consulta_producto"}
+{"id": "W649", "texto": "¿el banco devuelve la plata si me roban la tarjeta?", "intencion": "consulta_producto"}
+{"id": "W650", "texto": "¿cuántas transferencias puedo hacer en un día?", "intencion": "consulta_producto"}
+{"id": "W651", "texto": "pronóstico del tiempo para mañana en Puerto", "intencion": "fuera_de_dominio"}
+{"id": "W652", "texto": "cuándo es el próximo partido de la selección", "intencion": "fuera_de_dominio"}
+{"id": "W653", "texto": "cuéntame un dato curioso de los delfines rosados", "intencion": "fuera_de_dominio"}
+{"id": "W654", "texto": "ayúdame a resolver una ecuación de segundo grado", "intencion": "fuera_de_dominio"}
+{"id": "W655", "texto": "qué es la inteligencia artificial", "intencion": "fuera_de_dominio"}
+{"id": "W656", "texto": "cómo se prepara un juane de gallina", "intencion": "fuera_de_dominio"}
+{"id": "W657", "texto": "cuál es la mejor época para ver guacamayos en la collpa", "intencion": "fuera_de_dominio"}
+{"id": "W658", "texto": "recomiéndame música para estudiar", "intencion": "fuera_de_dominio"}
+{"id": "W659", "texto": "CUANTO ES 17 X 23", "intencion": "fuera_de_dominio"}
+{"id": "W660", "texto": "cómo bloqueo los anuncios en mi celular", "intencion": "fuera_de_dominio"}
+{"id": "W661", "texto": "qué hago si se bloqueó mi computadora", "intencion": "fuera_de_dominio"}
+{"id": "W662", "texto": "cómo transfiero fotos por bluetooth", "intencion": "fuera_de_dominio"}
+{"id": "W663", "texto": "¿cuánto debe el Perú de deuda externa?", "intencion": "fuera_de_dominio"}
+{"id": "W664", "texto": "Hola, estoy escribiendo una carta para mi esposa por nuestro aniversario. ¿Me ayudas a empezar?", "intencion": "fuera_de_dominio"}
+{"id": "W665", "texto": "mi gallina no pone huevos, qué hago", "intencion": "fuera_de_dominio"}
+{"id": "W666", "texto": "en qué año llegó Colón a América", "intencion": "fuera_de_dominio"}
+{"id": "W667", "texto": "cómo se dice te quiero en inglés", "intencion": "fuera_de_dominio"}
+{"id": "W668", "texto": "cuánto cuesta un pasaje en avión a Lima", "intencion": "fuera_de_dominio"}
+{"id": "W669", "texto": "recomiéndame un anime", "intencion": "fuera_de_dominio"}
+{"id": "W670", "texto": "dame un trabalenguas", "intencion": "fuera_de_dominio"}
+{"id": "W671", "texto": "quién escribió Cien años de soledad", "intencion": "fuera_de_dominio"}
+{"id": "W672", "texto": "Mi sobrino tiene que exponer sobre la deforestación en Madre de Dios. ¿Qué ideas le doy para su presentación?", "intencion": "fuera_de_dominio"}
+{"id": "W673", "texto": "¿Cómo convierto un Word a PDF?", "intencion": "fuera_de_dominio"}
+{"id": "W674", "texto": "¿eres humano o robot?", "intencion": "fuera_de_dominio"}
+{"id": "W675", "texto": "¿Qué ropa llevo para ir a Cusco en julio?", "intencion": "fuera_de_dominio"}
+{"id": "W676", "texto": "cuál es mi signo si nací en marzo", "intencion": "fuera_de_dominio"}
+{"id": "W677", "texto": "¿Qué distancia hay entre Lima y Arequipa?", "intencion": "fuera_de_dominio"}
+{"id": "W678", "texto": "Buenas, ¿cada cuánto se fumiga un cultivo de cacao?", "intencion": "fuera_de_dominio"}
+{"id": "W679", "texto": "me aburro, juguemos algo", "intencion": "fuera_de_dominio"}
+{"id": "W680", "texto": "cómo hago que mi wifi vaya más rápido", "intencion": "fuera_de_dominio"}
+{"id": "W681", "texto": "buenas buenas", "intencion": "saludo"}
+{"id": "W682", "texto": "hola hola", "intencion": "saludo"}
+{"id": "W683", "texto": "muchísimas gracias", "intencion": "saludo"}
+{"id": "W684", "texto": "chao, cuídense", "intencion": "saludo"}
+{"id": "W685", "texto": "👋😊 hola de nuevo", "intencion": "saludo"}
+{"id": "W686", "texto": "buenas noches, ¿qué tal?", "intencion": "saludo"}
+{"id": "W687", "texto": "ya quedó, gracias por todo", "intencion": "saludo"}
+{"id": "W688", "texto": "eso sería todo, gracias", "intencion": "saludo"}
+{"id": "W689", "texto": "hasta mañana", "intencion": "saludo"}
+{"id": "W690", "texto": "saludos cordiales", "intencion": "saludo"}
+{"id": "W691", "texto": "allillanchu", "intencion": "saludo"}
+{"id": "W692", "texto": "MUCHAS GRACIAS SEÑORITA", "intencion": "saludo"}
+{"id": "W693", "texto": "Buenas tardes, gracias por atenderme tan rápido. Ya resolví mi duda, que tengan buena noche.", "intencion": "saludo"}
+{"id": "W694", "texto": "¿me escuchan? digo, ¿me leen?", "intencion": "saludo"}
+{"id": "W695", "texto": "chau, gracias", "intencion": "saludo"}
+{"id": "W696", "texto": "Buenos días, espero que se encuentre bien.", "intencion": "saludo"}
+{"id": "W697", "texto": "thanks 🙏", "intencion": "saludo"}
+{"id": "W698", "texto": "hola, ¿me puede ayudar con algo?", "intencion": "saludo"}
+{"id": "W699", "texto": "Hola, buenos días. Mi hijo me dijo que podía escribir por aquí, así que primero quería saludar.", "intencion": "saludo"}
+{"id": "W700", "texto": "nada más, muchas gracias, bendiciones", "intencion": "saludo"}

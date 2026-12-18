@@ -1,0 +1,30 @@
+# Dependencias de la aplicación (capa 1). Versiones fijas para que los 3 tengan lo mismo.
+fastapi==0.161.1
+uvicorn[standard]==0.54.0
+SQLAlchemy[asyncio]==2.1.6
+asyncpg==0.32.0
+alembic==1.20.1
+pydantic==2.14.1
+pydantic-settings==2.16.1
+pgvector==0.5.1
+sse-starlette==3.5.0
+cryptography==50.0.2
+pwdlib[argon2]==0.3.1
+PyJWT==2.15.1
+pyotp==2.10.0
+qrcode[png]==8.2
+slowapi==0.1.10
+redis==8.1.0
+httpx==0.28.1
+numpy==2.4.6
+structlog==26.1.0
+# Enmascarado de datos personales (RNF-02): Presidio + spaCy en español
+presidio-analyzer==2.2.364
+spacy==3.8.16
+# Dependencias internas de spaCy fijadas (25/10/2026): murmurhash 1.0.16, preshed 3.0.14 y
+# srsly 2.5.5 salieron ese día y el tokenizador de es_core_news_md dejó de cargar
+# (OverflowError en _flush_specials). Con estas versiones funciona; revisar antes de subirlas.
+murmurhash==1.0.15
+preshed==3.0.13
+srsly==2.5.4
+es_core_news_md @ https://github.com/explosion/spacy-models/releases/download/es_core_news_md-3.8.0/es_core_news_md-3.8.0-py3-none-any.whl

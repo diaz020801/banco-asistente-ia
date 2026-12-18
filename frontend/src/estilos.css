@@ -1,0 +1,167 @@
+@import 'tailwindcss';
+
+/* Tokens de docs/stitch_asistente_virtual_bancario_ia/banco_amaz_nico_mobile_design_system/DESIGN.md */
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --color-surface: #faf8ff;
+  --color-surface-dim: #d2d9f4;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f2f3ff;
+  --color-surface-container: #eaedff;
+  --color-surface-container-high: #e2e7ff;
+  --color-surface-container-highest: #dae2fd;
+  --color-on-surface: #131b2e;
+  --color-on-surface-variant: #444652;
+  --color-inverse-surface: #283044;
+  --color-inverse-on-surface: #eef0ff;
+  --color-outline: #757684;
+  --color-outline-variant: #c5c5d4;
+
+  --color-primary: #00185e;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #002a8f;
+  --color-on-primary-container: #7f99ff;
+  --color-primary-fixed: #dde1ff;
+  --color-primary-fixed-dim: #b7c4ff;
+
+  --color-secondary: #9a4600;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #fd7700;
+  --color-on-secondary-container: #5a2600;
+  --color-secondary-fixed: #ffdbc9;
+
+  --color-tertiary: #002616;
+  --color-tertiary-container: #003e27;
+  --color-on-tertiary-container: #45b180;
+  --color-tertiary-fixed: #8df7c1;
+
+  --color-error: #ba1a1a;
+  --color-on-error: #ffffff;
+  --color-error-container: #ffdad6;
+  --color-on-error-container: #93000a;
+
+  /* Roles del DESIGN.md (sección Colors) */
+  --color-lienzo: #f4f6fa;
+  --color-tinta: #0f172a;
+  --color-divisor: #e2e8f0;
+  --color-naranja: #ff7800;
+  /* Naranja de acción para fondos con texto blanco (botones, insignias): #FF7800 da 2,6:1 con
+     blanco y WCAG AA pide 4,5:1. #C84C00 da 4,7:1 (axe, 24/10/2026). El #FF7800 queda para
+     bordes, tintes y acentos decorativos. */
+  --color-accion: #c84c00;
+  /* Éxito, enmascarado y crítico un poco más oscuros que en el DESIGN.md (#00875A, #0284C7,
+     #DC2626) para que el texto sobre sus tintes cumpla WCAG AA (4,5:1) según axe. */
+  --color-exito: #00704a;
+  --color-mascara: #0369a1;
+  --color-biometria: #7c3aed;
+  --color-critico: #c01c1c;
+  --color-burbuja-ia: #eef2f6;
+
+  --font-titulo: 'Space Grotesk', system-ui, sans-serif;
+  --font-cuerpo: 'Hanken Grotesk', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --text-headline-xl: 32px;
+  --text-headline-xl--line-height: 40px;
+  --text-headline-xl--letter-spacing: -0.03em;
+  --text-headline-xl--font-weight: 700;
+  --text-headline-lg: 26px;
+  --text-headline-lg--line-height: 34px;
+  --text-headline-lg--letter-spacing: -0.02em;
+  --text-headline-lg--font-weight: 700;
+  --text-headline-md: 20px;
+  --text-headline-md--line-height: 28px;
+  --text-headline-md--letter-spacing: -0.01em;
+  --text-headline-md--font-weight: 600;
+  --text-headline-sm: 18px;
+  --text-headline-sm--line-height: 24px;
+  --text-headline-sm--font-weight: 600;
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 24px;
+  --text-body-md: 14px;
+  --text-body-md--line-height: 20px;
+  --text-body-sm: 12px;
+  --text-body-sm--line-height: 16px;
+  --text-monto-hero: 36px;
+  --text-monto-hero--line-height: 44px;
+  --text-monto-hero--letter-spacing: -0.02em;
+  --text-monto-hero--font-weight: 700;
+  --text-monto-tarjeta: 22px;
+  --text-monto-tarjeta--line-height: 28px;
+  --text-monto-tarjeta--font-weight: 700;
+  --text-telemetria: 11px;
+  --text-telemetria--line-height: 14px;
+  --text-telemetria--letter-spacing: 0.04em;
+  --text-telemetria--font-weight: 500;
+  --text-label-md: 13px;
+  --text-label-md--line-height: 18px;
+  --text-label-md--letter-spacing: 0.01em;
+  --text-label-md--font-weight: 600;
+  --text-label-sm: 11px;
+  --text-label-sm--line-height: 14px;
+  --text-label-sm--letter-spacing: 0.02em;
+  --text-label-sm--font-weight: 600;
+
+  --radius-sm: 0.25rem;
+  --radius: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+
+  --spacing-margen: 1rem;
+  --spacing-gutter: 1rem;
+  --spacing-gutter-sm: 0.75rem;
+
+  --shadow-nivel1: 0 2px 4px -1px rgba(0, 42, 143, 0.04), 0 4px 12px -2px rgba(15, 23, 42, 0.03);
+  --shadow-nivel2: 0 8px 24px -4px rgba(0, 42, 143, 0.16), 0 2px 6px -1px rgba(0, 0, 0, 0.04);
+  --shadow-nivel3: 0 -8px 32px 0 rgba(15, 23, 42, 0.2);
+  --shadow-cta: 0 4px 14px rgba(255, 120, 0, 0.35);
+}
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    background-color: var(--color-lienzo);
+    color: var(--color-tinta);
+    font-family: var(--font-cuerpo);
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior: none;
+  }
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@utility pt-segura {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+@utility pb-segura {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.icono {
+  font-family: 'Material Symbols Outlined Variable', sans-serif;
+  font-weight: normal;
+  font-style: normal;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  direction: ltr;
+  font-feature-settings: 'liga';
+  -webkit-font-feature-settings: 'liga';
+  font-variation-settings: 'FILL' 0;
+  user-select: none;
+}
+
+.icono-relleno {
+  font-variation-settings: 'FILL' 1;
+}

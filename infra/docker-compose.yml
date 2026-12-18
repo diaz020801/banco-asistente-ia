@@ -1,0 +1,74 @@
+# Banco Amazónico IA: base, Redis, backend y Caddy (solo TLS 1.3).
+# Ollama corre en Windows (GPU) fuera de Docker.
+#
+#   Desarrollo (backend con uvicorn local):  docker compose -f infra/docker-compose.yml up -d db redis
+#   Demo completa:                           docker compose -f infra/docker-compose.yml up -d --build
+#   API por HTTPS:                           https://localhost:8443/api/v1/...
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: banco_db
+    environment:
+      POSTGRES_USER: banco
+      # Valor local por defecto; se puede cambiar con la variable BANCO_DB_CLAVE.
+      POSTGRES_PASSWORD: ${BANCO_DB_CLAVE:-banco_local}
+      POSTGRES_DB: banco
+    ports:
+      - "5432:5432"
+    volumes:
+      - banco_db_datos:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U banco -d banco"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # Inactividad de sesión, teclados, TOTP pendientes, límite de intentos y caché (RNF-01/03).
+  # Sin persistencia: si Redis se reinicia, todas las sesiones mueren (es lo seguro).
+  redis:
+    image: redis:7-alpine
+    container_name: banco_redis
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  backend:
+    build: ../backend
+    container_name: banco_backend
+    env_file: ../backend/.env  # claves reales: nunca en el repositorio
+    environment:
+      DATABASE_URL: postgresql+asyncpg://banco@db:5432/banco  # la clave va en PGPASSWORD (asyncpg)
+      PGPASSWORD: ${BANCO_DB_CLAVE:-banco_local}
+      REDIS_URL: redis://redis:6379/0
+      LLM_PROVEEDOR: ollama
+      OLLAMA_URL: http://host.docker.internal:11434
+      CORS_ORIGENES: http://localhost:5173,https://localhost,https://localhost:8443
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    # Sin puertos publicados: solo se llega por Caddy (TLS 1.3).
+
+  caddy:
+    image: caddy:2.8.4-alpine
+    container_name: banco_caddy
+    ports:
+      - "8443:8443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_datos:/data  # CA local y certificados
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  banco_db_datos:
+  caddy_datos:
