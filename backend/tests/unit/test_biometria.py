@@ -29,7 +29,8 @@ def test_firma_valida_solo_con_la_clave_y_el_valor_correctos():
 
 def test_claves_y_valores_aleatorios():
     assert len(biometria.generar_clave_dispositivo()) == 32
-    assert biometria.generar_valor() != biometria.generar_valor()
+    primero, segundo = biometria.generar_valor(), biometria.generar_valor()
+    assert primero != segundo
     assert len(biometria.generar_valor()) == 64
 
 

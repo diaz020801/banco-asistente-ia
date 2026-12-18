@@ -49,5 +49,6 @@ def test_uri_y_qr():
 
 
 def test_secretos_distintos_cada_vez():
-    assert totp.generar_secreto() != totp.generar_secreto()
+    primero, segundo = totp.generar_secreto(), totp.generar_secreto()
+    assert primero != segundo
     assert len(totp.generar_secreto()) >= 32

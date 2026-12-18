@@ -28,7 +28,7 @@ from pathlib import Path
 import httpx
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from medir_latencia_llm import PUERTO, RAIZ, levantar_backend, percentil, token_de_carlos  # noqa: E402
+from medir_latencia_llm import PUERTO, RAIZ, detener, levantar_backend, percentil, token_de_carlos  # noqa: E402
 
 CONVERSACIONES = 50
 NUEVAS = 10
@@ -156,8 +156,7 @@ async def principal() -> str:
         async with httpx.AsyncClient(base_url=BASE, timeout=600, headers=cabeceras) as api:
             resultados, cambio = await escenario(api, clave)
     finally:
-        proceso.terminate()
-        proceso.wait()
+        await detener(proceso)
     return reporte(resultados, cambio, CONVERSACIONES)
 
 

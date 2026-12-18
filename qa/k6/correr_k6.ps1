@@ -14,7 +14,8 @@ $backend = Join-Path $raiz "backend"
 $python = Join-Path $backend ".venv\Scripts\python.exe"
 $k6 = (Get-Command k6 -ErrorAction SilentlyContinue).Source
 if (-not $k6) { $k6 = "C:\Program Files\k6\k6.exe" }
-# El JSON con el token va a la carpeta temporal del usuario, nunca al repositorio.
+# El JSON con el token va a la carpeta temporal del usuario, nunca al repositorio (misma ruta que
+# SALIDA en preparar_k6.py).
 $temporal = Join-Path $env:TEMP "banco_k6"
 New-Item -ItemType Directory -Force $temporal | Out-Null
 $datos = Join-Path $temporal "datos.json"
@@ -24,7 +25,7 @@ $version = & $k6 version
 
 function Preparar([string[]]$opciones = @()) {
     Push-Location $backend
-    try { & $python ..\qa\k6\preparar_k6.py $datos @opciones 2>&1 | ForEach-Object { "$_" } } finally { Pop-Location }
+    try { & $python ..\qa\k6\preparar_k6.py @opciones 2>&1 | ForEach-Object { "$_" } } finally { Pop-Location }
 }
 
 function Correr-K6([string]$script, [string]$nombre, [string[]]$extra) {

@@ -5,18 +5,22 @@ de Carlos igual que en las mediciones con Python y se pasa a k6 en un JSON tempo
 repositorio). Las preguntas frecuentes salen del backend: una sola fuente de verdad.
 
 Uso (desde backend/ con el entorno virtual activo; lo llama qa\\k6\\correr_k6.ps1):
-    python ..\\qa\\k6\\preparar_k6.py <archivo_salida.json> [--esperar-cache]
+    python ..\\qa\\k6\\preparar_k6.py [--esperar-cache]
 """
 
 import argparse
 import asyncio
 import json
 import sys
+import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from medir_latencia_llm import CRITICAS, token_de_carlos  # noqa: E402
 from medir_rnf01_mezcla import esperar_precalentamiento, frecuentes  # noqa: E402
+
+# Contiene un token de sesión: siempre en la carpeta temporal del usuario (la lee correr_k6.ps1).
+SALIDA = Path(tempfile.gettempdir()) / "banco_k6" / "datos.json"
 
 
 async def principal(esperar_cache: bool) -> dict:
@@ -29,11 +33,11 @@ async def principal(esperar_cache: bool) -> dict:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("salida", type=Path)
     parser.add_argument("--esperar-cache", action="store_true")
     argumentos = parser.parse_args()
     datos = asyncio.run(principal(argumentos.esperar_cache))
-    argumentos.salida.write_text(json.dumps(datos, ensure_ascii=False), encoding="utf-8")
+    SALIDA.parent.mkdir(exist_ok=True)
+    SALIDA.write_text(json.dumps(datos, ensure_ascii=False), encoding="utf-8")
 
 
 if __name__ == "__main__":

@@ -217,6 +217,7 @@ jobs:
       CONTROL: python ${{ github.workspace }}/qa/ci/control.py
       FACTOR: Mantenibilidad
       SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+      SONAR_APLICA: ${{ github.event_name == 'pull_request' || github.ref == 'refs/heads/main' }}
     defaults:
       run:
         shell: bash
@@ -282,20 +283,31 @@ jobs:
           sed -i 's#^SF:src/#SF:frontend/src/#' coverage/lcov.info
           cp -r coverage/lcov-report ../reportes/cobertura-app
 
-      - name: SonarCloud omitido (falta SONAR_TOKEN)
-        if: ${{ !cancelled() && env.SONAR_TOKEN == '' }}
+      # El plan gratuito de SonarCloud analiza los PR y la rama principal. El código que llega a
+      # develop ya se analizó en su PR.
+      - name: SonarCloud omitido
+        if: ${{ !cancelled() && (env.SONAR_TOKEN == '' || env.SONAR_APLICA != 'true') }}
         run: |
-          echo "::warning title=SonarCloud omitido::No existe el secret SONAR_TOKEN."
+          if [ "$SONAR_APLICA" = true ]; then
+            echo "::warning title=SonarCloud omitido::No existe el secret SONAR_TOKEN."
+          else
+            echo "::notice title=SonarCloud omitido::Esta rama se analiza en su pull request."
+          fi
           $CONTROL --herramienta "SonarCloud" --umbral "Quality Gate aprobado" --estado skipped
       - name: SonarCloud
         id: sonar
-        if: ${{ !cancelled() && steps.deps.outcome == 'success' && env.SONAR_TOKEN != '' }}
+        if: ${{ !cancelled() && steps.deps.outcome == 'success' && env.SONAR_TOKEN != '' && env.SONAR_APLICA == 'true' }}
         uses: SonarSource/sonarqube-scan-action@v9
       - name: Resultado de SonarCloud
         if: ${{ !cancelled() && steps.sonar.outcome != 'skipped' }}
         run: >-
           $CONTROL --herramienta "SonarCloud" --umbral "Quality Gate aprobado" --ok "Quality Gate aprobado"
           --estado ${{ steps.sonar.outcome }}
+      - name: Observaciones de SonarCloud
+        if: ${{ !cancelled() && steps.sonar.outcome != 'skipped' }}
+        env:
+          PR_NUMERO: ${{ github.event.pull_request.number }}
+        run: python ../qa/ci/reporte_sonar.py
 
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
