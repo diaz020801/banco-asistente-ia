@@ -24,7 +24,7 @@ from pathlib import Path
 import httpx
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from medir_latencia_llm import INFORMATIVAS, RAIZ, percentil  # noqa: E402
+from medir_latencia_llm import INFORMATIVAS, RAIZ, detener, percentil  # noqa: E402
 
 OLLAMA = "http://localhost:11434"
 MODELO = "llama3.1:8b"
@@ -65,7 +65,9 @@ async def iniciar_ollama(paralelo: int | None, contexto: int | None = None) -> s
         entorno["OLLAMA_NUM_PARALLEL"] = str(paralelo)
     if contexto is not None:
         entorno["OLLAMA_CONTEXT_LENGTH"] = str(contexto)
-    proceso = subprocess.Popen(  # noqa: S603, ASYNC220 - comando fijo; Popen no bloquea
+    # En otro hilo para no bloquear el event loop. Comando fijo.
+    proceso = await asyncio.to_thread(
+        subprocess.Popen,
         [ejecutable(), "serve"], env=entorno,
         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
     )  # fmt: skip
@@ -134,7 +136,7 @@ async def principal(paralelos: list[int], contexto: int | None) -> str:
             detener_ollama()
             proceso = await iniciar_ollama(paralelo, contexto)
             lineas += await medir(paralelo, contexto)
-            proceso.terminate()
+            await detener(proceso)
     finally:
         detener_ollama()
         await iniciar_ollama(None)  # dejarlo con la configuración del usuario

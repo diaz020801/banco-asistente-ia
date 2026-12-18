@@ -25,6 +25,9 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ / "backend"))
+sys.path.insert(0, str(RAIZ / "qa"))
+
+from conjuntos import conjunto  # noqa: E402
 
 from app.services.ia.clasificador import (  # noqa: E402
     INTENCIONES,
@@ -185,7 +188,7 @@ def incumplimientos(m: dict, minimo_acierto: float, minimo_correctas: int) -> li
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("dataset", type=Path)
+    parser.add_argument("dataset", type=conjunto)
     parser.add_argument("--guardar", action="store_true", help="guarda en docs/evidencias/")
     parser.add_argument("--llm", choices=["falso", "ollama"], default="falso")
     parser.add_argument("--modelo", default="llama3.1:8b", help="modelo de Ollama")

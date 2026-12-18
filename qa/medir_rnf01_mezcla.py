@@ -25,6 +25,7 @@ from medir_latencia_llm import (  # noqa: E402
     CRITICAS,
     PUERTO,
     RAIZ,
+    detener,
     levantar_backend,
     percentil,
     token_de_carlos,
@@ -176,8 +177,7 @@ async def principal() -> str:
                 print(f"{usuarios} usuarios...", file=sys.stderr)  # noqa: T201
                 lineas += filas(usuarios, await nivel(api, usuarios))
     finally:
-        proceso.terminate()
-        proceso.wait()
+        await detener(proceso)
     return "\n".join(lineas) + "\n"
 
 

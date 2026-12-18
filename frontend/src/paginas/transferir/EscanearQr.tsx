@@ -30,7 +30,7 @@ export function EscanearQr() {
         setAviso(AVISOS.ajeno)
         return false
       }
-      navegar(`/transferir?cci=${destino.cci}&moneda=${destino.moneda}`, { replace: true })
+      void navegar(`/transferir?cci=${destino.cci}&moneda=${destino.moneda}`, { replace: true })
       return true
     },
     [navegar],

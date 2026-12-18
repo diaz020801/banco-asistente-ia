@@ -10,7 +10,8 @@ services:
     container_name: banco_db
     environment:
       POSTGRES_USER: banco
-      POSTGRES_PASSWORD: banco_local  # solo desarrollo local; no es un secreto real
+      # Valor local por defecto; se puede cambiar con la variable BANCO_DB_CLAVE.
+      POSTGRES_PASSWORD: ${BANCO_DB_CLAVE:-banco_local}
       POSTGRES_DB: banco
     ports:
       - "5432:5432"
@@ -41,7 +42,8 @@ services:
     container_name: banco_backend
     env_file: ../backend/.env  # claves reales: nunca en el repositorio
     environment:
-      DATABASE_URL: postgresql+asyncpg://banco:banco_local@db:5432/banco
+      DATABASE_URL: postgresql+asyncpg://banco@db:5432/banco  # la clave va en PGPASSWORD (asyncpg)
+      PGPASSWORD: ${BANCO_DB_CLAVE:-banco_local}
       REDIS_URL: redis://redis:6379/0
       LLM_PROVEEDOR: ollama
       OLLAMA_URL: http://host.docker.internal:11434

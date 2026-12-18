@@ -81,7 +81,7 @@ export function FormularioTransferencia({
               <Monto valor={c.saldo} moneda={c.moneda} />
             </label>
           ))}
-          {errores.origen && <Error>{errores.origen}</Error>}
+          {errores.origen && <TextoError>{errores.origen}</TextoError>}
         </fieldset>
 
         <fieldset className="flex flex-col gap-2">
@@ -112,7 +112,7 @@ export function FormularioTransferencia({
             />
           </label>
           <EstadoTitular titular={titular} tipo={f.tipoDestino} />
-          {errores.destino && <Error>{errores.destino}</Error>}
+          {errores.destino && <TextoError>{errores.destino}</TextoError>}
         </fieldset>
 
         <div className="flex flex-col gap-2">
@@ -138,7 +138,7 @@ export function FormularioTransferencia({
               }
             />
           </span>
-          {errores.monto && <Error id={`${idMonto}-error`}>{errores.monto}</Error>}
+          {errores.monto && <TextoError id={`${idMonto}-error`}>{errores.monto}</TextoError>}
         </div>
       </Tarjeta>
       <Boton type="submit" ancho icono="arrow_forward">
@@ -156,7 +156,7 @@ function useEnfoque<T extends HTMLElement>(enfocar: boolean) {
   return ref
 }
 
-function Error({ children, id }: { children: ReactNode; id?: string }) {
+function TextoError({ children, id }: { children: ReactNode; id?: string }) {
   return (
     <span id={id} className="text-body-sm text-critico">
       {children}
@@ -228,10 +228,10 @@ function EstadoTitular({ titular, tipo }: { titular: EstadoDeTitular; tipo: Tipo
     return <span className="text-body-sm text-on-surface-variant">Buscando al titular…</span>
   }
   if (titular.noExiste) {
-    return <Error>No encontramos una cuenta con ese CCI</Error>
+    return <TextoError>No encontramos una cuenta con ese CCI</TextoError>
   }
   if (titular.fallo) {
-    return <Error>No se pudo consultar el titular. Revisa tu conexión.</Error>
+    return <TextoError>No se pudo consultar el titular. Revisa tu conexión.</TextoError>
   }
   if (!titular.nombre) return null
   return (

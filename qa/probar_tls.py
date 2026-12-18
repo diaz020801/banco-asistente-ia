@@ -44,16 +44,13 @@ def raiz_de_caddy() -> Path:
     return destino
 
 
-def contexto(version: ssl.TLSVersion, ca: Path | None) -> ssl.SSLContext:
-    ctx = ssl.create_default_context(cafile=str(ca)) if ca else ssl.create_default_context()
-    if ca is None:
-        ctx.check_hostname = False
-        ctx.verify_mode = ssl.CERT_NONE
+def contexto(version: ssl.TLSVersion, ca: Path) -> ssl.SSLContext:
+    ctx = ssl.create_default_context(cafile=str(ca))
     ctx.minimum_version = ctx.maximum_version = version
     return ctx
 
 
-def conectar(version: ssl.TLSVersion, ca: Path | None) -> tuple[bool, str]:
+def conectar(version: ssl.TLSVersion, ca: Path) -> tuple[bool, str]:
     try:
         with (
             socket.create_connection((HOST, PUERTO), timeout=5) as crudo,
@@ -98,15 +95,15 @@ async def chat_por_caddy(ca: Path) -> str:
 
 
 def comprobaciones(ca: Path) -> list[tuple[str, bool, str]]:
-    ok12, detalle12 = conectar(ssl.TLSVersion.TLSv1_2, None)
-    ok13, detalle13 = conectar(ssl.TLSVersion.TLSv1_3, None)
-    okca, detalleca = conectar(ssl.TLSVersion.TLSv1_3, ca)
+    ok12, detalle12 = conectar(ssl.TLSVersion.TLSv1_2, ca)
+    # La conexión verifica el certificado y el nombre del servidor con la CA de Caddy.
+    ok13, detalle13 = conectar(ssl.TLSVersion.TLSv1_3, ca)
     salud = httpx.get(f"https://{HOST}:{PUERTO}/health", verify=str(ca))
     cabeceras = {k: salud.headers.get(k) for k in ("strict-transport-security", "server")}
     return [
         ("1. TLS 1.2 forzado se rechaza", not ok12, detalle12),
         ("2. TLS 1.3 conecta", ok13 and "TLSv1.3" in detalle13, detalle13),
-        ("3. Certificado válido para localhost (CA de Caddy)", okca, detalleca),
+        ("3. Certificado válido para localhost (CA de Caddy)", ok13, detalle13),
         ("4. /health por HTTPS", salud.status_code == 200, f"HTTP {salud.status_code}"),
         ("7. Headers de seguridad (HSTS, sin Server)", bool(cabeceras["strict-transport-security"])
          and cabeceras["server"] is None, str(cabeceras)),

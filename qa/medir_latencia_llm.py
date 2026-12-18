@@ -148,11 +148,22 @@ async def nombre_modelo_activo() -> str:
     return nombre
 
 
+def terminar(proceso: subprocess.Popen) -> None:
+    proceso.terminate()
+    proceso.wait()
+
+
+async def detener(proceso: subprocess.Popen) -> None:
+    """Termina el proceso y espera a que salga, sin bloquear el event loop."""
+    await asyncio.to_thread(terminar, proceso)
+
+
 async def levantar_backend(**entorno_extra: str) -> subprocess.Popen:
     """uvicorn REAL: el ASGITransport de httpx junta toda la respuesta y ocultaría el streaming."""
     entorno = os.environ | {"LLM_PROVEEDOR": "ollama"} | entorno_extra
-    # S603: comando fijo, sin entrada externa. ASYNC220: Popen no bloquea, solo lanza el proceso.
-    proceso = subprocess.Popen(  # noqa: S603, ASYNC220
+    # En otro hilo para no bloquear el event loop. Comando fijo, sin entrada externa.
+    proceso = await asyncio.to_thread(
+        subprocess.Popen,
         [sys.executable, "-m", "uvicorn", "app.main:app", "--port", str(PUERTO), "--log-level",
          "warning"],
         cwd=RAIZ / "backend", env=entorno,
@@ -164,7 +175,7 @@ async def levantar_backend(**entorno_extra: str) -> subprocess.Popen:
                     return proceso
             except httpx.TransportError:
                 await asyncio.sleep(0.5)
-    proceso.terminate()
+    await detener(proceso)
     raise SystemExit("El backend no levantó")
 
 
@@ -187,8 +198,7 @@ async def medir_api(modelo: str, n: int) -> list[Medicion]:
                 ruta = f"/conversaciones/{conversacion}/mensajes"
                 mediciones.append(await medir_sse(api, ruta, lista[i % len(lista)], critica))
     finally:
-        proceso.terminate()
-        proceso.wait()
+        await detener(proceso)
     return mediciones
 
 

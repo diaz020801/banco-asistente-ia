@@ -23,6 +23,9 @@ from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from conjuntos import conjunto  # noqa: E402
+
 RAIZ = Path(__file__).resolve().parent.parent
 # Sets con los que ya se ajustó el clasificador: un set nuevo no puede repetir sus frases.
 # v1 y v2 fueron sets de prueba: midieron 93 % y 95 % y desde entonces son de desarrollo.
@@ -161,7 +164,7 @@ def imprimir(reporte: Reporte) -> str:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("archivo", type=Path)
+    parser.add_argument("archivo", type=conjunto)
     archivo = parser.parse_args().archivo
     reporte = validar(archivo.read_text(encoding="utf-8").splitlines(), textos_de_desarrollo())
     sys.stdout.buffer.write(imprimir(reporte).encode("utf-8"))

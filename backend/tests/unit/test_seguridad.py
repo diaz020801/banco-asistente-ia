@@ -30,7 +30,8 @@ def test_descifrar_dato_alterado_falla():
 
 
 def test_hmac_es_determinista_y_depende_de_la_clave():
-    assert hmac_busqueda("45678912") == hmac_busqueda("45678912")
+    primero, segundo = hmac_busqueda("45678912"), hmac_busqueda("45678912")
+    assert primero == segundo
     assert hmac_busqueda("45678912") != hmac_busqueda("45678913")
     assert hmac_busqueda("45678912") != hmac_busqueda("45678912", clave=os.urandom(32))
     assert len(hmac_busqueda("45678912")) == 64

@@ -15,6 +15,9 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ / "backend"))
+sys.path.insert(0, str(RAIZ / "qa"))
+
+from conjuntos import conjunto  # noqa: E402
 
 from app.services.ia.clasificador import (  # noqa: E402
     INTENCIONES_CRITICAS,
@@ -57,7 +60,7 @@ def analizar(rutas: list[Path]) -> tuple[Counter, list[str]]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("sets", type=Path, nargs="+")
+    parser.add_argument("sets", type=conjunto, nargs="+")
     parser.add_argument("--solo-resumen", action="store_true")
     argumentos = parser.parse_args()
     resumen, fallas = analizar(argumentos.sets)

@@ -132,6 +132,9 @@ que actualizarlo: `Get-Content infra\caddy_root.crt -Raw | gh variable set CADDY
   `localhost`. Solo indica qué certificado usar; la política TLS es la misma.
 - **Vitest y Playwright usan un solo worker y ningún reintento.** En paralelo fallaban por falta de
   CPU; los reintentos ocultarían pruebas inestables.
+- **SonarCloud analiza los PR y `main`, no los push a `develop`.** Es lo que permite el plan gratuito,
+  y ese código ya se analizó en su PR. La lista de observaciones queda en el artefacto
+  `reporte-cobertura` (`sonarcloud.md`).
 - **pytest y Vitest corren en dos jobs.** Mantenibilidad mide cobertura y Adecuación funcional mide
   resultados. Cuesta unos minutos, pero cada factor se aprueba o falla por su cuenta.
 - **El APK es debug.** La clave de firma no está en GitHub. Cada ejecución lo firma con una clave
@@ -146,3 +149,4 @@ que actualizarlo: `Get-Content infra\caddy_root.crt -Raw | gh variable set CADDY
 | La prueba "si la clave deja de valer" del panel del asesor dependía de la prueba anterior y fallaba sola | Adecuación funcional | Vitest en CI | La prueba revoca la clave de forma explícita |
 | Scripts del pipeline que usaban argumentos sin validar | Mantenibilidad (SonarCloud) | Quality Gate | Rutas fijas e id numérico |
 | La app no se revisaba en el CI: solo el servidor | Los tres | Diagnóstico inicial | Jobs por factor |
+| 8 vulnerabilidades y 16 errores de fiabilidad en el primer análisis completo (contraseña local escrita en Compose, verificación TLS desactivada en un script, procesos que bloqueaban el event loop, entre otros) | Mantenibilidad (SonarCloud) | Quality Gate del PR #14 | Corregidos en el código, sin excluir archivos ni marcar falsos positivos |
