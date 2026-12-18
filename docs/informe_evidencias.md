@@ -142,7 +142,7 @@ de recibir el set, el set se selló en un commit propio sin leerlo y se midió *
 
 ruff sin errores · complejidad ciclomática promedio 2,06 y ninguna función > 10 (xenon) · bandit
 sin hallazgos medios ni altos · pip-audit sin vulnerabilidades · **379 pruebas, cobertura 99,70 %**
-(`calidad_2026-10-24.txt`). El mismo control corre en GitHub Actions (`.github/workflows/ci.yml`).
+(`calidad_2026-10-24.txt`). El mismo control corre en GitHub Actions (`.github/workflows/calidad.yml`).
 
 ## Pendientes para la entrega
 
