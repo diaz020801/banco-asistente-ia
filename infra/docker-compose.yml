@@ -42,7 +42,8 @@ services:
     container_name: banco_backend
     env_file: ../backend/.env  # claves reales: nunca en el repositorio
     environment:
-      DATABASE_URL: postgresql+asyncpg://banco:${BANCO_DB_CLAVE:-banco_local}@db:5432/banco
+      DATABASE_URL: postgresql+asyncpg://banco@db:5432/banco  # la clave va en PGPASSWORD (asyncpg)
+      PGPASSWORD: ${BANCO_DB_CLAVE:-banco_local}
       REDIS_URL: redis://redis:6379/0
       LLM_PROVEEDOR: ollama
       OLLAMA_URL: http://host.docker.internal:11434
