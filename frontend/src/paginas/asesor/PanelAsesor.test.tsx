@@ -165,21 +165,25 @@ describe('panel del asesor (F-08)', () => {
   })
 
   it('si la clave deja de valer, vuelve a pedirla', async () => {
-    let llamadas = 0
+    let vigente = true
     servidor.use(
-      http.get(api('/asesor/derivaciones'), () => {
-        llamadas++
-        return llamadas === 1
+      http.get(api('/asesor/derivaciones'), () =>
+        vigente
           ? HttpResponse.json([DERIVACION])
-          : HttpResponse.json({ detail: 'Se requiere la clave de asesor' }, { status: 403 })
-      }),
+          : HttpResponse.json({ detail: 'Se requiere la clave de asesor' }, { status: 403 }),
+      ),
     )
     claveDelAsesor.fijar(CLAVE)
     iniciarSesionDePrueba()
     renderizarRuta('/asesor')
-    expect(await screen.findByText('La clave de asesor ya no es válida.')).toBeInTheDocument()
+    expect(await screen.findByText('1 conversación abierta')).toBeInTheDocument()
+    vigente = false
+    // El rechazo llega con el siguiente sondeo de la bandeja (SONDEO_BANDEJA_MS = 5 s).
+    expect(
+      await screen.findByText('La clave de asesor ya no es válida.', {}, { timeout: 8000 }),
+    ).toBeInTheDocument()
     expect(screen.getByLabelText('Clave de asesor')).toBeInTheDocument()
-  })
+  }, 12_000)
 
   it('error de red en la bandeja con reintento', async () => {
     servidor.use(http.get(api('/asesor/derivaciones'), () => HttpResponse.error()))

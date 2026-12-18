@@ -679,7 +679,7 @@ banco-asistente-ia/
 │   ├── matriz_trazabilidad.md
 │   └── evidencias/              ← reportes de cada RNF para la entrega
 ├── .github/
-│   ├── workflows/ci.yml
+│   ├── workflows/calidad.yml
 │   ├── ISSUE_TEMPLATE/defecto.md
 │   └── pull_request_template.md
 ├── .gitignore

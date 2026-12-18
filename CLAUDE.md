@@ -11,6 +11,7 @@ que debe cumplir los 5 requisitos no funcionales (RNF) de nuestra exposición. C
 
 | Archivo | Para qué sirve |
 |---|---|
+| `AGENTS.md` | **Guía para otro asistente de IA (Codex)** que recibe la carpeta: instalación paso a paso, verificaciones, cuentas de prueba y problemas conocidos |
 | `docs/estado_frontend.md` | **Traspaso del frontend (25/10/2026):** fases hechas, decisiones, mapa del código y qué sigue. Leerlo para retomar el frontend |
 | `docs/estado_backend.md` | **Traspaso (24/10/2026):** qué está hecho, resultados de los 5 RNF, cómo levantar todo y cómo retomar RNF-05. Leerlo al empezar una sesión nueva |
 | `docs/especificacion_rnf.md` | **La especificación.** Los 5 RNF, el trade-off y la propuesta técnica. Si algo choca con otro documento, manda este |

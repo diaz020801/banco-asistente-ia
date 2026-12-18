@@ -1,0 +1,145 @@
+# Entrega continua (docs/calidad/PIPELINE.md): solo publica si pasan los jobs de calidad.
+#   push a main → APK (artefacto) + imagen en ghcr.io (latest)
+#   tag v*      → lo mismo + GitHub Release con el APK adjunto
+# No despliega a un servidor: el modelo corre en la GPU de la laptop.
+name: CD
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cd-${{ github.ref }}
+  cancel-in-progress: false  # no cortar una publicación a medias
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  calidad:
+    name: Calidad
+    uses: ./.github/workflows/calidad.yml
+    secrets:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+
+  apk:
+    name: APK de Android
+    needs: calidad
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"  # Capacitor 8
+          cache: gradle
+      # La app solo confía en la CA de Caddy de la laptop de la demo. Es un certificado público
+      # (no una clave), guardado como variable del repositorio porque cambia en cada laptop.
+      - name: Certificado raíz de Caddy
+        env:
+          CADDY_ROOT_CRT: ${{ vars.CADDY_ROOT_CRT }}
+        run: |
+          if [ -z "$CADDY_ROOT_CRT" ]; then
+            echo "::error::Falta la variable CADDY_ROOT_CRT (docs/calidad/PIPELINE.md)"; exit 1
+          fi
+          mkdir -p frontend/android/app/src/main/res/raw
+          echo "$CADDY_ROOT_CRT" > frontend/android/app/src/main/res/raw/caddy_root.crt
+          openssl x509 -in frontend/android/app/src/main/res/raw/caddy_root.crt -noout -subject -enddate
+      - name: Compilar la web y el APK debug
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
+          npx cap sync android
+          cd android && bash ./gradlew assembleDebug --no-daemon
+      - name: Nombrar el APK con la versión
+        run: |
+          mkdir salida
+          version=$([ "$GITHUB_REF_TYPE" = tag ] && echo "$GITHUB_REF_NAME" || echo "${GITHUB_SHA::7}")
+          cp frontend/android/app/build/outputs/apk/debug/app-debug.apk "salida/banco-amazonico-$version-debug.apk"
+          (cd salida && sha256sum *.apk | tee SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v7
+        with:
+          name: apk
+          path: salida/
+          if-no-files-found: error
+
+  imagen:
+    name: Imagen Docker en ghcr.io
+    needs: calidad
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+      - name: Etiquetas
+        id: etiquetas
+        run: |
+          imagen="ghcr.io/${GITHUB_REPOSITORY,,}/backend"
+          movil=$([ "$GITHUB_REF_TYPE" = tag ] && echo "$GITHUB_REF_NAME" || echo latest)
+          echo "tags=$imagen:${GITHUB_SHA::7},$imagen:$movil" >> "$GITHUB_OUTPUT"
+          echo "Imagen publicada: \`$imagen:$movil\`" >> "$GITHUB_STEP_SUMMARY"
+      - uses: docker/build-push-action@v7
+        with:
+          context: backend
+          push: true
+          tags: ${{ steps.etiquetas.outputs.tags }}
+          labels: org.opencontainers.image.source=https://github.com/${{ github.repository }}
+          cache-from: type=gha,scope=backend
+
+  release:
+    name: GitHub Release
+    if: github.ref_type == 'tag'
+    needs: [apk, imagen]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: apk
+          path: salida
+      - name: Publicar con notas automáticas
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          gh release create "$GITHUB_REF_NAME" salida/* --repo "$GITHUB_REPOSITORY"
+          --verify-tag --generate-notes --title "Banco Amazónico $GITHUB_REF_NAME"
+
+  # Fase 4: un issue por factor que falló, abierto o actualizado.
+  defectos:
+    name: Registro de defectos
+    if: ${{ failure() && github.ref == 'refs/heads/main' }}
+    needs: [calidad, apk, imagen]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Abrir o actualizar los issues
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 qa/ci/registrar_defectos.py

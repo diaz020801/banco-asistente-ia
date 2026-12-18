@@ -99,6 +99,17 @@ CLIENTES = [
         "973604958", "455789235711131", "193-23571113-0-17", "193-19232931-1-37",
         Decimal("1800.00"), Decimal("75.00"), "735164",
     ),
+    ClientePrueba(
+        "DNI", "75741698", "William Dani", "Puma Mamani", "william.puma@example.com",
+        "984715263", "455789577215664", "193-57721566-0-49", "193-66943029-1-71",
+        Decimal("1200.00"), Decimal("80.00"), "619283",
+    ),
+    # Docente del curso, para que pruebe la app en la exposición (datos inventados).
+    ClientePrueba(
+        "DNI", "76852709", "Denys Alberto", "Jaramillo Peralta", "denys.jaramillo@example.com",
+        "995826174", "455789662607015", "193-66260701-0-55", "193-29979245-1-80",
+        Decimal("2500.00"), Decimal("100.00"), "590417",
+    ),
 ]  # fmt: skip
 
 
