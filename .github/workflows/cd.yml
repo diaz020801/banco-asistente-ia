@@ -142,4 +142,4 @@ jobs:
       - name: Abrir o actualizar los issues
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 qa/ci/registrar_defectos.py "$GITHUB_RUN_ID"
+        run: python3 qa/ci/registrar_defectos.py

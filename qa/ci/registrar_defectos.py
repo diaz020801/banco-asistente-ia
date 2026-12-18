@@ -4,7 +4,7 @@ Lee los jobs de la ejecución, agrupa los que fallaron por factor y abre un issu
 `factor:*`. Si ya hay uno abierto para ese factor, agrega un comentario en lugar de duplicarlo.
 Usa la CLI `gh` (GH_TOKEN con actions: read e issues: write).
 
-    python qa/ci/registrar_defectos.py <id de la ejecución>
+La ejecución se toma de GITHUB_RUN_ID.
 """
 
 import json
@@ -81,7 +81,7 @@ def registrar(etiqueta: str, texto: str) -> None:
     )
 
 
-def main(id_ejecucion: str) -> None:
+def main(id_ejecucion: int) -> None:
     base = f"repos/{REPO}/actions/runs/{id_ejecucion}"
     ejecucion = json.loads(gh("api", base))
     jobs = json.loads(gh("api", f"{base}/jobs?per_page=100"))["jobs"]
@@ -90,4 +90,4 @@ def main(id_ejecucion: str) -> None:
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(int(os.environ["GITHUB_RUN_ID"]))
