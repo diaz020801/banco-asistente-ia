@@ -60,10 +60,10 @@ def analizar(rutas: list[Path]) -> tuple[Counter, list[str]]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("sets", type=conjunto, nargs="+")
+    parser.add_argument("sets", nargs="+")
     parser.add_argument("--solo-resumen", action="store_true")
     argumentos = parser.parse_args()
-    resumen, fallas = analizar(argumentos.sets)
+    resumen, fallas = analizar([conjunto(s) for s in argumentos.sets])
     salida = [] if argumentos.solo_resumen else sorted(fallas, key=lambda f: f[2:40])
     criticas = {k: v for k, v in resumen.items() if k[0] in INTENCIONES_CRITICAS}
     total = sum(criticas.values())

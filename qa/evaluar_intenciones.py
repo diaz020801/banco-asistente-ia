@@ -188,7 +188,7 @@ def incumplimientos(m: dict, minimo_acierto: float, minimo_correctas: int) -> li
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("dataset", type=conjunto)
+    parser.add_argument("dataset", help="nombre del archivo en qa/dataset/")
     parser.add_argument("--guardar", action="store_true", help="guarda en docs/evidencias/")
     parser.add_argument("--llm", choices=["falso", "ollama"], default="falso")
     parser.add_argument("--modelo", default="llama3.1:8b", help="modelo de Ollama")
@@ -196,13 +196,14 @@ def main() -> int:
     parser.add_argument("--minimo-correctas", type=int, default=0, help="gate del CI (críticas)")
     argumentos = parser.parse_args()
 
+    dataset = conjunto(argumentos.dataset)
     llm, modo, sufijo = None, MODO_FALSO, ""
     if argumentos.llm == "ollama":
         llm = ClienteOllama("http://localhost:11434", argumentos.modelo)
         modo = f"reglas + {argumentos.modelo} (Ollama, JSON con esquema, temperatura 0)"
         sufijo = "_" + argumentos.modelo.replace(":", "-").replace(".", "")
-    resultados = asyncio.run(evaluar(cargar(argumentos.dataset), llm))
-    nombre = argumentos.dataset.stem + sufijo
+    resultados = asyncio.run(evaluar(cargar(dataset), llm))
+    nombre = dataset.stem + sufijo
     texto = reporte(nombre, resultados, modo)
     sys.stdout.buffer.write(texto.encode("utf-8"))
     if argumentos.guardar:

@@ -164,8 +164,8 @@ def imprimir(reporte: Reporte) -> str:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("archivo", type=conjunto)
-    archivo = parser.parse_args().archivo
+    parser.add_argument("archivo")
+    archivo = conjunto(parser.parse_args().archivo)
     reporte = validar(archivo.read_text(encoding="utf-8").splitlines(), textos_de_desarrollo())
     sys.stdout.buffer.write(imprimir(reporte).encode("utf-8"))
     sys.exit(1 if reporte.errores else 0)
