@@ -3,7 +3,7 @@
 ZAP no usa el nivel "crítico": su máximo es "alto" (riskcode 3). Las medias y bajas se informan,
 pero no bloquean (umbral del encargo: 0 hallazgos altos o críticos).
 
-    python qa/ci/gate_zap.py zap/baseline.json zap/api.json
+Se ejecuta desde la raíz del repositorio y lee todos los .json de reportes/zap/.
 """
 
 import json
@@ -11,6 +11,7 @@ import sys
 from pathlib import Path
 
 ALTO = 3
+CARPETA = Path("reportes/zap")
 NIVELES = {3: "altas", 2: "medias", 1: "bajas", 0: "informativas"}
 
 
@@ -27,8 +28,11 @@ def alertas(rutas: list[Path]) -> dict[str, dict]:
     return unicas
 
 
-def main(argv: list[str]) -> int:
-    halladas = alertas([Path(a) for a in argv]).values()
+def main() -> int:
+    reportes = sorted(CARPETA.glob("*.json"))
+    if not reportes:
+        raise SystemExit(f"No hay reportes de ZAP en {CARPETA}")
+    halladas = alertas(reportes).values()
     for a in sorted(halladas, key=lambda a: -int(a["riskcode"])):
         sys.stdout.write(f"- [{a['riskdesc']}] {a['name']} ({a['count']} casos)\n")
     cuenta = {n: sum(int(a["riskcode"]) == n for a in halladas) for n in NIVELES}
@@ -37,4 +41,4 @@ def main(argv: list[str]) -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main(sys.argv[1:]))
+    raise SystemExit(main())

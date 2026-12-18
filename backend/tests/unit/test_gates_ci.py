@@ -53,19 +53,26 @@ def test_paso_omitido_no_cuenta_como_cumplido(control):
     assert (codigo, fila["estado"], fila["resultado"]) == (0, "omitido", "omitido")
 
 
+@pytest.fixture
+def reporte_zap(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / "reportes" / "zap").mkdir(parents=True)
+    return tmp_path / "reportes" / "zap" / "api.json"
+
+
 @pytest.mark.parametrize(("riesgo", "esperado"), [("3", 1), ("2", 0)])
-def test_zap_solo_bloquea_con_alertas_altas(tmp_path, riesgo, esperado):
+def test_zap_solo_bloquea_con_alertas_altas(reporte_zap, riesgo, esperado):
     alerta = {"alertRef": "1", "riskcode": riesgo, "riskdesc": "x", "name": "n", "count": "1"}
-    reporte = tmp_path / "zap.json"
-    reporte.write_text(json.dumps({"site": [{"alerts": [alerta]}]}), "utf-8")
-    assert cargar("ci/gate_zap.py").main([str(reporte)]) == esperado
+    reporte_zap.write_text(json.dumps({"site": [{"alerts": [alerta]}]}), "utf-8")
+    assert cargar("ci/gate_zap.py").main() == esperado
 
 
-def test_zap_sin_sitio_analizado_falla(tmp_path):
-    reporte = tmp_path / "zap.json"
-    reporte.write_text('{"site": []}', "utf-8")
+@pytest.mark.parametrize("contenido", ['{"site": []}', None])
+def test_zap_sin_analisis_falla(reporte_zap, contenido):
+    if contenido:
+        reporte_zap.write_text(contenido, "utf-8")
     with pytest.raises(SystemExit):
-        cargar("ci/gate_zap.py").main([str(reporte)])
+        cargar("ci/gate_zap.py").main()
 
 
 @pytest.mark.parametrize(("job", "esperado"), [("success", 0), ("failure", 1), ("skipped", 1)])
@@ -79,3 +86,24 @@ def test_derivar_todo_no_pasa_el_gate_de_intenciones():
     assert gate({"acierto": 97.0, "correctas": 472}, 95.7, 472) == []
     assert gate({"acierto": 100.0, "correctas": 0}, 95.7, 472)
     assert gate({"acierto": 95.0, "correctas": 480}, 95.7, 472)
+
+
+def test_defectos_agrupa_por_factor_los_jobs_que_fallaron():
+    def job(nombre: str, conclusion: str) -> dict:
+        pasos = [{"name": "bandit", "conclusion": conclusion}]
+        return {"name": nombre, "conclusion": conclusion, "html_url": "https://j", "steps": pasos}
+
+    modulo = cargar("ci/registrar_defectos.py")
+    grupos = modulo.agrupar(
+        [
+            job("Calidad / Seguridad", "failure"),
+            job("Calidad / Seguridad (TLS y OWASP ZAP)", "failure"),
+            job("Calidad / Mantenibilidad", "success"),
+            job("Calidad / Puerta de calidad", "failure"),
+            job("APK de Android", "skipped"),
+        ]
+    )
+    assert {e: len(j) for e, j in grupos.items()} == {"factor:seguridad": 2}
+    ejecucion = {"head_branch": "main", "head_sha": "a" * 40, "html_url": "https://ejecucion"}
+    texto = modulo.cuerpo(grupos["factor:seguridad"], ejecucion)
+    assert "https://ejecucion" in texto and "bandit" in texto

@@ -163,6 +163,10 @@ jobs:
         id: servidor
         run: |
           cp backend/.env.example backend/.env   # claves de ejemplo: base desechable
+          # ZAP (Java) no envía el nombre del servidor (SNI) si es "localhost" y Caddy cortaría la
+          # conexión. Solo se le indica qué certificado usar; la política TLS es la misma.
+          sed 's/^\tadmin off$/\tadmin off\n\tdefault_sni localhost/' infra/Caddyfile > infra/Caddyfile.ci
+          grep -q default_sni infra/Caddyfile.ci
           $COMPOSE up -d --wait --wait-timeout 180 --no-build
           $COMPOSE exec -T backend python -m scripts.semilla
           for i in $(seq 30); do curl -fsSk https://localhost:8443/health && exit 0; sleep 1; done
@@ -186,7 +190,7 @@ jobs:
           zap zap-baseline.py -t https://localhost:8443/docs -I -J baseline.json -r baseline.html
           zap zap-api-scan.py -t https://localhost:8443/openapi.json -f openapi -S -I -J api.json -r api.html
           $CONTROL --herramienta "OWASP ZAP (baseline)" --umbral "0 alertas altas" \
-            --extraer "ZAP: (.*)" -- python qa/ci/gate_zap.py reportes/zap/baseline.json reportes/zap/api.json
+            --extraer "ZAP: (.*)" -- python qa/ci/gate_zap.py
 
       - name: Logs del servidor si algo falló
         if: ${{ failure() }}
@@ -328,12 +332,13 @@ jobs:
           pip install -r requirements-dev.txt
           npm ci --prefix ../frontend
           mkdir -p ../reportes
+          cp .env.example .env   # claves de ejemplo: evaluar_intenciones lee la configuración
 
       - name: pytest (servidor)
         if: ${{ !cancelled() && steps.deps.outcome == 'success' }}
         run: |
           $CONTROL --herramienta "pytest (servidor)" --umbral "100 % de pruebas pasan" \
-            --extraer "=+ (.*(?:passed|failed|error).*) in " \
+            --extraer "(\d+ (?:passed|failed|error).*) in [\d.]+s" \
             -- pytest -q --no-cov --junitxml=../reportes/pytest.xml
 
       - name: Vitest + MSW (app)

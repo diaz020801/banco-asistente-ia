@@ -5,3 +5,6 @@ services:
     image: banco-backend:ci  # la construye el paso anterior, con caché
     environment:
       LLM_PROVEEDOR: falso
+  caddy:
+    volumes:
+      - ./Caddyfile.ci:/etc/caddy/Caddyfile:ro  # lo genera calidad.yml desde el Caddyfile real
