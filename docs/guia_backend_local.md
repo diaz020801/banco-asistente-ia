@@ -120,6 +120,7 @@ Para apagar: `Ctrl + C` en la terminal de uvicorn. Docker puede quedar prendido.
 | Mark Anthony Villasante Aracayo | DNI 73529476 | 4557 8916 1803 3980 | 222210 |
 | Korven Joshua Pereira Rampas | DNI 74630587 | 4557 8923 5711 1318 | 735164 |
 | William Dani Puma Mamani | DNI 75741698 | 4557 8957 7215 6644 | 619283 |
+| Denys Alberto Jaramillo Peralta (docente) | DNI 76852709 | 4557 8966 2607 0155 | 590417 |
 
 El primer login de cada cliente pide **enrolar el TOTP**: la API devuelve un QR que se escanea con
 Google Authenticator (o similar) en tu celular; desde ahí el código de 6 dígitos sale de esa app.
