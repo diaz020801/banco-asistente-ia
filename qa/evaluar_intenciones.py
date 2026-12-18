@@ -172,12 +172,25 @@ def reporte(nombre: str, resultados: list[Resultado], modo: str = MODO_FALSO) ->
     return "\n".join(lineas) + "\n"
 
 
-def main() -> None:
+def incumplimientos(m: dict, minimo_acierto: float, minimo_correctas: int) -> list[str]:
+    """Gate del CI. Se exigen las dos cosas porque una derivación cuenta como acierto: sin el
+    mínimo de correctas, un clasificador que derivara todo al asesor "acertaría" el 100 %."""
+    fallas = []
+    if m["acierto"] < minimo_acierto:
+        fallas.append(f"acierto {m['acierto']:.1f} % < {minimo_acierto} %")
+    if m["correctas"] < minimo_correctas:
+        fallas.append(f"correctas {m['correctas']} < {minimo_correctas}")
+    return fallas
+
+
+def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("dataset", type=Path)
     parser.add_argument("--guardar", action="store_true", help="guarda en docs/evidencias/")
     parser.add_argument("--llm", choices=["falso", "ollama"], default="falso")
     parser.add_argument("--modelo", default="llama3.1:8b", help="modelo de Ollama")
+    parser.add_argument("--minimo-acierto", type=float, default=0.0, help="gate del CI (%%)")
+    parser.add_argument("--minimo-correctas", type=int, default=0, help="gate del CI (críticas)")
     argumentos = parser.parse_args()
 
     llm, modo, sufijo = None, MODO_FALSO, ""
@@ -193,7 +206,14 @@ def main() -> None:
         destino = RAIZ / "docs" / "evidencias" / f"rnf05_{nombre}_{datetime.now():%Y-%m-%d}.md"
         destino.write_text(texto, encoding="utf-8")
         print(f"\nGuardado en {destino}")  # noqa: T201
+    m = metricas(resultados)
+    fallas = incumplimientos(m, argumentos.minimo_acierto, argumentos.minimo_correctas)
+    print(  # noqa: T201
+        f"\nRNF-05: acierto {m['acierto']:.1f} %, {m['correctas']} de {m['criticas']} correctas"
+        + (f" | NO CUMPLE EL GATE: {'; '.join(fallas)}" if fallas else "")
+    )
+    return 1 if fallas else 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

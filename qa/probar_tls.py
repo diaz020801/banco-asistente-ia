@@ -130,7 +130,7 @@ def reporte(resultados: list[tuple[str, bool, str]], extras: list[str]) -> str:
     return "\n".join(lineas) + "\n"
 
 
-def main() -> None:
+def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--guardar", action="store_true")
     argumentos = parser.parse_args()
@@ -146,7 +146,8 @@ def main() -> None:
     if argumentos.guardar:
         nombre = f"rnf02_tls13_{datetime.now():%Y-%m-%d}.txt"
         (RAIZ / "docs" / "evidencias" / nombre).write_text(texto, encoding="utf-8")
+    return 0 if all(ok for _, ok, _ in resultados) else 1
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
