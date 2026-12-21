@@ -32,12 +32,14 @@ flowchart LR
 
     subgraph CD["Entrega continua (cd.yml)"]
         direction TB
-        APK["APK de Android"]
+        APK["APK firmado de Android"]
         IMG["Imagen Docker en ghcr.io"]
-        REL["GitHub Release, solo con tag v*"]
+        REL["GitHub Release con el APK"]
         APK --> REL
         IMG --> REL
     end
+
+    REL --> AVISO["La app avisa: «Hay una versión nueva»"]
 ```
 
 ## 2. Factores, herramientas y umbrales
@@ -75,9 +77,9 @@ la ejecución → *Summary*) y en el artefacto `tabla-de-calidad`.
 | **Mantenibilidad** | Estilo, complejidad, tipos, cobertura y SonarCloud | `reporte-cobertura` |
 | **Adecuación funcional** | Pruebas del servidor, de la app y de flujos en modo celular, y acierto de intenciones | `reporte-pruebas` |
 | **Puerta de calidad** | Arma la tabla y falla si algún job no fue exitoso | `tabla-de-calidad` |
-| **APK de Android** | Compila el APK debug con JDK 21 | `apk` |
+| **APK de Android** | Compila el APK release con JDK 21, firmado siempre con la misma clave y con `versionCode` = número de ejecución | `apk` |
 | **Imagen Docker en ghcr.io** | Publica `ghcr.io/diaz020801/banco-asistente-ia/backend` | (paquete) |
-| **GitHub Release** | Solo con un tag `v*`: adjunta el APK y genera las notas | (release) |
+| **GitHub Release** | En cada cambio a `main` (`v1.0.<ejecución>`) o con un tag `v*`: adjunta el APK, genera las notas y agrega `versionCode: N` | (release) |
 | **Registro de defectos** | Si algo falla en `main`, abre un issue por factor, o comenta el que ya está abierto | (issue) |
 
 Dentro de un job, cada control corre aunque falle el anterior, para ver todos los problemas de una
@@ -104,6 +106,8 @@ vez. Si uno falla, el job termina en rojo.
 |---|---|---|
 | `SONAR_TOKEN` | Secret | SonarCloud. Si falta, ese control se omite con un aviso |
 | `CADDY_ROOT_CRT` | Variable | Certificado raíz **público** de Caddy en el que confía el APK. Sin él, el APK no se compila |
+| `APK_API_URL` | Variable | Dirección del servidor que lleva el APK: `https://banco.bpskdigital.com/api/v1` |
+| `ANDROID_KEYSTORE_B64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD` | Secrets | Clave de firma del APK. Si cambia, los celulares no pueden actualizar encima |
 
 El bloqueo del merge lo da el *ruleset* `Puerta de calidad` (Settings → Rules), que exige los jobs de
 calidad en `develop` y `main`.
@@ -137,8 +141,14 @@ que actualizarlo: `Get-Content infra\caddy_root.crt -Raw | gh variable set CADDY
   `reporte-cobertura` (`sonarcloud.md`).
 - **pytest y Vitest corren en dos jobs.** Mantenibilidad mide cobertura y Adecuación funcional mide
   resultados. Cuesta unos minutos, pero cada factor se aprueba o falla por su cuenta.
-- **El APK es debug.** La clave de firma no está en GitHub. Cada ejecución lo firma con una clave
-  temporal: para instalarlo sobre otra versión, primero hay que desinstalar la app.
+- **La app avisa sola de las versiones nuevas.** Al abrirse consulta el último Release en GitHub y,
+  si su `versionCode` es mayor, muestra «Hay una versión nueva» con el enlace al APK. Android pide
+  confirmar y la instala encima, sin perder datos. No es una actualización silenciosa: bajar código
+  de internet sin que el usuario lo autorice sería un mal ejemplo en un banco. El aviso aparece al
+  abrir la app; para avisar con la app cerrada harían falta notificaciones push (Firebase).
+- **Dirección fija.** El APK apunta a `https://banco.bpskdigital.com`, un túnel fijo de Cloudflare
+  hacia la laptop (`infra/tunel-fijo.ps1`). Cada versión nueva sigue llegando al mismo servidor.
+  Cloudflare exige TLS 1.3 mínimo en ese dominio y verifica el certificado de Caddy con su CA.
 
 ## 6. Defectos encontrados al construir el pipeline
 
