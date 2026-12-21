@@ -1,6 +1,8 @@
 # Entrega continua (docs/calidad/PIPELINE.md): solo publica si pasan los jobs de calidad.
-#   push a main → APK (artefacto) + imagen en ghcr.io (latest)
-#   tag v*      → lo mismo + GitHub Release con el APK adjunto
+#   push a main → APK firmado + imagen en ghcr.io (latest) + GitHub Release v1.0.<ejecución>
+#   tag v*      → lo mismo, con el Release a nombre del tag
+# Cada Release lleva "versionCode: N" en sus notas: la app lo compara con el suyo y avisa que hay
+# una versión nueva (frontend/src/lib/actualizacion.ts).
 # No despliega a un servidor: el modelo corre en la GPU de la laptop.
 name: CD
 
@@ -32,7 +34,18 @@ jobs:
     needs: calidad
     runs-on: ubuntu-24.04
     timeout-minutes: 25
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    env:
+      VERSION_CODE: ${{ github.run_number }}
     steps:
+      - name: Versión
+        id: version
+        run: |
+          if [ "$GITHUB_REF_TYPE" = tag ]; then v="$GITHUB_REF_NAME"; else v="v1.0.$VERSION_CODE"; fi
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+          echo "VERSION_NAME=${v#v}" >> "$GITHUB_ENV"
+          echo "APK $v (versionCode $VERSION_CODE)" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
@@ -56,19 +69,45 @@ jobs:
           mkdir -p frontend/android/app/src/main/res/raw
           echo "$CADDY_ROOT_CRT" > frontend/android/app/src/main/res/raw/caddy_root.crt
           openssl x509 -in frontend/android/app/src/main/res/raw/caddy_root.crt -noout -subject -enddate
-      - name: Compilar la web y el APK debug
-        working-directory: frontend
+      # Siempre la misma clave: Android solo instala una versión encima de otra con la misma firma.
+      # build.gradle la lee de ~/.banco-amazonico/firma.properties, igual que en la laptop.
+      - name: Clave de firma
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+          STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
+          if [ -z "$KEYSTORE_B64" ]; then
+            echo "::error::Faltan los secrets ANDROID_* (docs/calidad/PIPELINE.md)"; exit 1
+          fi
+          carpeta="$HOME/.banco-amazonico" && mkdir -p "$carpeta" && umask 077
+          echo "$KEYSTORE_B64" | base64 -d > "$carpeta/banco-amazonico.jks"
+          printf 'storeFile=%s\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' \
+            "$carpeta/banco-amazonico.jks" "$STORE_PASSWORD" "$KEY_ALIAS" "$KEY_PASSWORD" \
+            > "$carpeta/firma.properties"
+      - name: Compilar la web y el APK firmado
+        working-directory: frontend
+        env:
+          VITE_API_URL: ${{ vars.APK_API_URL }}
+          VITE_VERSION_CODE: ${{ github.run_number }}
+        run: |
+          if [ -z "$VITE_API_URL" ]; then
+            echo "::error::Falta la variable APK_API_URL (docs/calidad/PIPELINE.md)"; exit 1
+          fi
           npm ci
           npm run build
           npx cap sync android
-          cd android && bash ./gradlew assembleDebug --no-daemon
-      - name: Nombrar el APK con la versión
+          cd android && bash ./gradlew assembleRelease --no-daemon
+      - name: Verificar la firma y nombrar el APK
         run: |
           mkdir salida
-          version=$([ "$GITHUB_REF_TYPE" = tag ] && echo "$GITHUB_REF_NAME" || echo "${GITHUB_SHA::7}")
-          cp frontend/android/app/build/outputs/apk/debug/app-debug.apk "salida/banco-amazonico-$version-debug.apk"
+          apk="salida/banco-amazonico-${{ steps.version.outputs.version }}.apk"
+          cp frontend/android/app/build/outputs/apk/release/app-release.apk "$apk"
+          apksigner=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          "$apksigner" verify --print-certs "$apk" | grep -E "Signer #1 certificate (DN|SHA-256)"
           (cd salida && sha256sum *.apk | tee SHA256SUMS.txt)
+          rm -f "$HOME/.banco-amazonico/firma.properties" "$HOME/.banco-amazonico/banco-amazonico.jks"
       - uses: actions/upload-artifact@v7
         with:
           name: apk
@@ -108,7 +147,6 @@ jobs:
 
   release:
     name: GitHub Release
-    if: github.ref_type == 'tag'
     needs: [apk, imagen]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -122,9 +160,15 @@ jobs:
       - name: Publicar con notas automáticas
         env:
           GH_TOKEN: ${{ github.token }}
-        run: >-
-          gh release create "$GITHUB_REF_NAME" salida/* --repo "$GITHUB_REPOSITORY"
-          --verify-tag --generate-notes --title "Banco Amazónico $GITHUB_REF_NAME"
+          VERSION: ${{ needs.apk.outputs.version }}
+        run: |
+          # En main el tag se crea aquí, sobre el commit probado. "versionCode" lo lee la app.
+          opciones=$([ "$GITHUB_REF_TYPE" = tag ] && echo "--verify-tag" || echo "--target $GITHUB_SHA")
+          gh release create "$VERSION" salida/* --repo "$GITHUB_REPOSITORY" $opciones --latest \
+            --generate-notes --title "Banco Amazónico $VERSION" \
+            --notes "Instalar: descargar el APK en el celular. Si ya tienes la app, se instala encima.
+
+          versionCode: $GITHUB_RUN_NUMBER"
 
   # Fase 4: un issue por factor que falló, abierto o actualizado.
   defectos:
