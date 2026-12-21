@@ -38,6 +38,8 @@ jobs:
       version: ${{ steps.version.outputs.version }}
     env:
       VERSION_CODE: ${{ github.run_number }}
+      # Huella pública del certificado de firma (keytool -list -v o apksigner --print-certs).
+      FIRMA_SHA256: 81c0314ab6af59dd15a1224cc3562761a3746de975c616e8813b8a3cd54dec44
     steps:
       - name: Versión
         id: version
@@ -105,7 +107,12 @@ jobs:
           apk="salida/banco-amazonico-${{ steps.version.outputs.version }}.apk"
           cp frontend/android/app/build/outputs/apk/release/app-release.apk "$apk"
           apksigner=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
-          "$apksigner" verify --print-certs "$apk" | grep -E "Signer #1 certificate (DN|SHA-256)"
+          # Además de validar la firma, exige que sea la clave de siempre: con otra, Android no
+          # instalaría la versión nueva encima de la anterior.
+          "$apksigner" verify --print-certs "$apk" | tee firma.txt
+          grep -qi "SHA-256 digest: $FIRMA_SHA256" firma.txt || {
+            echo "::error::El APK no está firmado con la clave de siempre"; exit 1; }
+          rm firma.txt
           (cd salida && sha256sum *.apk | tee SHA256SUMS.txt)
           rm -f "$HOME/.banco-amazonico/firma.properties" "$HOME/.banco-amazonico/banco-amazonico.jks"
       - uses: actions/upload-artifact@v7
