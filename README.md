@@ -18,5 +18,4 @@ Cada cambio pasa por una puerta de calidad con tres factores de ISO/IEC 25010: *
 ## Empezar
 
 - [Levantar el servidor en local](docs/guia_backend_local.md)
-- [Guía completa de instalación](AGENTS.md)
 - [Versiones publicadas con el APK](https://github.com/diaz020801/banco-asistente-ia/releases)
