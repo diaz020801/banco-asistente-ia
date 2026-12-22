@@ -93,6 +93,7 @@ jobs:
         env:
           VITE_API_URL: ${{ vars.APK_API_URL }}
           VITE_VERSION_CODE: ${{ github.run_number }}
+          VITE_VERSION_NAME: ${{ env.VERSION_NAME }}
         run: |
           if [ -z "$VITE_API_URL" ]; then
             echo "::error::Falta la variable APK_API_URL (docs/calidad/PIPELINE.md)"; exit 1
