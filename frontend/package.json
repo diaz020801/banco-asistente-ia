@@ -62,5 +62,8 @@
     "workerDirectory": [
       "public"
     ]
+  },
+  "overrides": {
+    "plist": "^5.2.2"
   }
 }
