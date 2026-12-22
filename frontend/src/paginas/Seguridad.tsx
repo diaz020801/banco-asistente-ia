@@ -10,6 +10,7 @@ import { Chip } from '../componentes/ui/Chip'
 import { EntradaCodigo } from '../componentes/ui/EntradaCodigo'
 import { Icono } from '../componentes/ui/Icono'
 import { Tarjeta } from '../componentes/ui/Tarjeta'
+import { NOMBRE_VERSION_APP } from '../lib/actualizacion'
 import { dispositivos, ErrorHuella, obtenerHuella, type Huella } from '../lib/huella'
 import { salir } from '../sesion/ganchos'
 
@@ -36,6 +37,9 @@ export function Seguridad() {
         <Icono nombre="support_agent" className="text-[18px]" />
         Panel del asesor (personal del banco)
       </Link>
+      <p className="text-center text-label-md text-on-surface-variant">
+        Versión de la app: {NOMBRE_VERSION_APP}
+      </p>
     </Plantilla>
   )
 }

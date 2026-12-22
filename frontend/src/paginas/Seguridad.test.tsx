@@ -92,3 +92,11 @@ describe('Seguridad: activar la huella en este celular', () => {
     expect(sesion.token()).toBeNull()
   })
 })
+
+describe('Seguridad: versión de la app', () => {
+  it('muestra la versión instalada (fuera del APK de la CD dice "desarrollo")', async () => {
+    iniciarSesionDePrueba(REF)
+    renderizarRuta('/seguridad')
+    expect(await screen.findByText('Versión de la app: desarrollo')).toBeInTheDocument()
+  })
+})

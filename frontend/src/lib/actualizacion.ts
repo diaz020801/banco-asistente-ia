@@ -9,6 +9,9 @@ export const URL_ULTIMA_VERSION =
 // Lo fija la CD al compilar el APK. En desarrollo y en las pruebas vale 0: no se busca nada.
 export const VERSION_APP = Number(import.meta.env.VITE_VERSION_CODE ?? 0)
 
+// Nombre visible de la versión ("1.0.5"); también lo fija la CD. Fuera del APK de la CD: "desarrollo".
+export const NOMBRE_VERSION_APP: string = import.meta.env.VITE_VERSION_NAME || 'desarrollo'
+
 export interface Actualizacion {
   version: string
   url: string
