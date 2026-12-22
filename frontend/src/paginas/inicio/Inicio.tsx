@@ -19,7 +19,7 @@ export function Inicio() {
     <Plantilla titulo="Inicio">
       <div className="flex flex-col">
         <span className="text-label-sm tracking-wider text-on-surface-variant uppercase">
-          Bienvenido de nuevo
+          Bienvenido otra vez
         </span>
         <h1 className="font-titulo text-headline-lg text-primary">
           {posicion.data ? `Hola, ${primerNombre(posicion.data.nombres)}` : 'Hola'}
